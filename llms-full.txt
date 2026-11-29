@@ -1,0 +1,491 @@
+# Hmob
+
+> Hmob is an iPhone and iPad app for herdr agent sessions. A small self-hosted gateway, hmob, runs on your own Mac or Linux server; the app connects straight to it over Tailscale or WireGuard, paired once by QR code and pinned to the gateway's certificate. There is no Hmob account, server or subscription.
+
+# Overview
+
+Source: https://hmob-app.github.io/
+
+Manage your herdr sessions from your iPhone. Self-hosted, no subscription, no account.
+
+## How it works
+
+```
+Your Mac or cloud server                      iPhone / iPad
+┌──────────────────────────────┐             ┌─────────────────────┐
+│ herdr (your agent sessions)  │             │ Hmob app            │
+│        ▲                     │             │  scan QR → pin cert │
+│ hmob gateway (one binary) ◄──┼─ Tailscale ─┤  terminal + control │
+│  TLS, one-time pairing code  │ / WireGuard │                     │
+└──────────────────────────────┘             └─────────────────────┘
+```
+
+### Self-hosted
+		The gateway runs on your machine. There is no Hmob account and no Hmob server in between.
+
+### Private network
+		Reach it over Tailscale or your own WireGuard tunnel. No port is opened to the internet.
+
+### Pinned certificate
+		The pairing QR code carries the gateway's certificate fingerprint. The app trusts that one certificate and nothing else.
+
+### One static binary
+		Linux x86_64 / aarch64 and macOS on Apple silicon. No root, no Python, no OpenSSL.
+
+## Install in one line
+
+```sh
+curl -fsSL https://hmob-app.github.io/install.sh | sh
+```
+
+Then follow the guide for your setup: [Mac with Tailscale](/install/mac-tailscale/), [cloud server with Tailscale](/install/vps-tailscale/) or [cloud server with WireGuard](/install/vps-wireguard/).
+
+Hmob is an independent project and is not affiliated with herdr. The iPhone app will be listed on the App Store as **Hmob**.
+
+---
+
+# Choose a setup
+
+Source: https://hmob-app.github.io/install/
+
+Pick how your iPhone reaches the hmob gateway.
+
+The hmob gateway runs next to [herdr](https://herdr.dev) on the machine that hosts your sessions. Your iPhone connects to it over a private network, so the gateway never listens on the public internet.
+
+| Where herdr runs | Network | Guide |
+|---|---|---|
+| Your Mac | Tailscale | [Mac with Tailscale](/install/mac-tailscale/) |
+| A cloud server (EC2, VPS, …) | Tailscale | [Cloud server with Tailscale](/install/vps-tailscale/) |
+| A cloud server | Your own WireGuard tunnel | [Cloud server with WireGuard](/install/vps-wireguard/) |
+
+**Tailscale** is the quickest route: install it on both ends and sign in to the same account. **WireGuard** needs no third-party coordination service, but you set up the tunnel and the firewall yourself.
+
+## What every setup has in common
+
+1. **Install herdr** on the host, if it is not there yet.
+2. **Install the gateway**:
+
+   ```sh
+   curl -fsSL https://hmob-app.github.io/install.sh | sh
+   ```
+
+   The script picks the binary for your platform, verifies it against the release's `SHA256SUMS` and installs it to `~/.local/bin/hmob`. It needs no root.
+3. **Run it at boot** with `hmob install-service --bind <private address>`: a launchd agent on macOS, a systemd user service on Linux.
+4. **Pair** with `hmob pair --url https://<private address>:8443` and scan the QR code in the app.
+
+The QR code holds a one-time code (valid for 5 minutes) and the SHA-256 fingerprint of the gateway's certificate. The app accepts that certificate only, so a self-signed certificate works without any warning. Always pair by scanning: manual entry has no fingerprint and fails against a self-signed certificate.
+
+## Supported platforms
+
+| Host | Binary |
+|---|---|
+| macOS on Apple silicon | `darwin-arm64` |
+| Linux x86_64 (any distribution, static musl build) | `linux-x86_64` |
+| Linux aarch64 / arm64 | `linux-aarch64` |
+
+Intel Macs are not supported.
+
+## Upgrade and uninstall
+
+Upgrade by running the install command again, then your `hmob install-service …` command with the same `--bind`, so the service restarts on the new binary.
+
+Uninstall with:
+
+```sh
+hmob uninstall-service --all
+rm ~/.local/bin/hmob
+rm -r ~/.config/herdr-mobile      # pairing state and certificates
+```
+
+---
+
+# Mac with Tailscale
+
+Source: https://hmob-app.github.io/install/mac-tailscale/
+
+Run the hmob gateway on your Mac and reach it from your iPhone over Tailscale.
+
+Your Mac runs herdr and the hmob gateway. Your iPhone reaches the gateway over your tailnet, so nothing is exposed to your local network or the internet.
+
+## Before you start
+
+- A Mac with Apple silicon, with [herdr](https://herdr.dev) installed.
+- [Tailscale](https://tailscale.com/download) on the Mac **and** on the iPhone, both signed in to the same tailnet.
+- The Hmob app on the iPhone.
+
+## 1. Install the gateway
+
+```sh
+curl -fsSL https://hmob-app.github.io/install.sh | sh
+```
+
+If the script says `~/.local/bin` is not on your `PATH`, add it (for zsh):
+
+```sh
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && exec zsh
+```
+
+## 2. Find the Mac's Tailscale address
+
+The Tailscale app for macOS ships its command-line tool inside the app bundle:
+
+```sh
+TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+command -v tailscale >/dev/null && TS=tailscale
+TS_IP="$("$TS" ip -4)"
+echo "$TS_IP"          # 100.x.y.z
+```
+
+## 3. Run the gateway at login
+
+Listen on the Tailscale address only:
+
+```sh
+hmob install-service --bind "$TS_IP"
+hmob status
+```
+
+This installs a launchd agent that starts at login and restarts if it stops. Logs go to `~/Library/Logs/`.
+
+## 4. Pair your iPhone
+
+```sh
+hmob pair --url "https://$TS_IP:8443"
+```
+
+With Tailscale turned on in the iPhone, open the Hmob app, tap **Scan pairing QR code** and scan the code in your terminal. The code is valid for 5 minutes and can be used once.
+
+:::note[Why the IP address?]
+The gateway uses a self-signed certificate, which the app trusts through the fingerprint in the QR code. iOS applies extra system trust checks to host names, but not to IP addresses, so pairing by the Tailscale IP works without a publicly trusted certificate.
+:::
+
+## Keep the Mac reachable
+
+The iPhone can only reach the gateway while the Mac is awake and online. For long agent runs, prevent sleep while on power (**System Settings → Battery → Options**, or **Energy** on a desktop Mac), or run `caffeinate -s` in a terminal.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| Pairing times out | Tailscale is on in the iPhone; `hmob status` shows the service running; `"$TS" ping <iphone-name>` reaches the phone. |
+| "A TLS error caused the secure connection to fail" | You entered the address by hand, or paired by host name. Pair again by scanning a QR code made with `--url https://$TS_IP:8443`. |
+| Terminals open a plain shell | herdr is not found. Reinstall the service after installing herdr: `hmob install-service --bind "$TS_IP"`. |
+
+---
+
+# Cloud server with Tailscale
+
+Source: https://hmob-app.github.io/install/vps-tailscale/
+
+Run the hmob gateway on a Linux cloud server and reach it from your iPhone over Tailscale.
+
+Your cloud server (EC2, a VPS, any Linux machine) runs herdr and the hmob gateway. Your iPhone reaches it over your tailnet. The server needs **no inbound port** for hmob: no security group or firewall rule to open.
+
+## Before you start
+
+- A Linux server (x86_64 or aarch64) with [herdr](https://herdr.dev) installed, and SSH access to it.
+- [Tailscale](https://tailscale.com/download) on the iPhone, signed in.
+- The Hmob app on the iPhone.
+
+## 1. Join the server to your tailnet
+
+```sh
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up            # open the printed link and sign in to the same tailnet
+TS_IP="$(tailscale ip -4)"
+echo "$TS_IP"                # 100.x.y.z
+```
+
+## 2. Install the gateway
+
+As the user who runs herdr (not root):
+
+```sh
+curl -fsSL https://hmob-app.github.io/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"    # if the script says it is not on PATH
+```
+
+## 3. Run the gateway at boot
+
+Listen on the Tailscale address only:
+
+```sh
+hmob install-service --bind "$TS_IP"
+hmob status
+ss -ltn | grep 8443          # only 100.x.y.z:8443
+```
+
+This installs a systemd user service and enables lingering, so it runs at boot without you logging in. Follow its log with `journalctl --user -u hmob -f`.
+
+## 4. Pair your iPhone
+
+```sh
+hmob pair --url "https://$TS_IP:8443"
+```
+
+With Tailscale on in the iPhone, open the Hmob app, tap **Scan pairing QR code** and scan the code in your SSH terminal. The code is valid for 5 minutes and can be used once.
+
+:::note[Why the IP address?]
+The gateway uses a self-signed certificate, which the app trusts through the fingerprint in the QR code. iOS applies extra system trust checks to host names, but not to IP addresses, so pairing by the Tailscale IP works without a publicly trusted certificate.
+:::
+
+## Firewall
+
+Keep TCP 8443 closed to the internet; Tailscale carries the traffic. Tailscale connects without any inbound rule. Allowing inbound UDP 41641 is optional and only helps it make direct (rather than relayed) connections.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| Pairing times out | Tailscale is on in the iPhone; `tailscale status` lists the phone; `hmob status` shows the service running. |
+| "A TLS error caused the secure connection to fail" | You entered the address by hand, or paired by host name. Pair again by scanning a QR code made with `--url https://$TS_IP:8443`. |
+| The service does not start after a reboot | `systemctl --user status hmob` and `journalctl --user -u hmob`. If it started before Tailscale had its address, it retries on its own within seconds. |
+
+---
+
+# Cloud server with WireGuard
+
+Source: https://hmob-app.github.io/install/vps-wireguard/
+
+Run the hmob gateway on a Linux cloud server and reach it from your iPhone through your own WireGuard tunnel.
+
+Like the Tailscale setup, the gateway does **not** listen on the public internet: it listens only on the server's WireGuard address, and the iPhone reaches it through the tunnel. The difference is that you run the tunnel yourself, with no third-party coordination service. The server opens one UDP port for WireGuard and nothing for hmob.
+
+The examples use these addresses; replace them with your own:
+
+| | Address |
+|---|---|
+| WireGuard network | `10.8.0.0/24` |
+| Server (WireGuard endpoint) | `10.8.0.1`, listening on UDP `51820` |
+| iPhone | `10.8.0.2` |
+
+## Before you start
+
+- A Linux server (x86_64 or aarch64) with [herdr](https://herdr.dev) installed, root access, and `wireguard-tools`, `nftables` and `qrencode` installed (for example `sudo apt install wireguard-tools nftables qrencode`).
+- The official [WireGuard app](https://apps.apple.com/app/wireguard/id1441195209) and the Hmob app on the iPhone.
+
+## 1. Server: WireGuard endpoint
+
+Create keys for the server and the phone:
+
+```sh
+sudo sh -c 'umask 077; cd /etc/wireguard &&
+  wg genkey | tee server.key | wg pubkey > server.pub &&
+  wg genkey | tee phone.key  | wg pubkey > phone.pub'
+```
+
+Create `/etc/wireguard/hmobwg.conf`:
+
+```ini
+[Interface]
+Address = 10.8.0.1/32
+ListenPort = 51820
+PostUp = wg set %i private-key /etc/wireguard/server.key
+PreUp = nft -f /etc/wireguard/hmobwg.nft
+PostDown = nft delete table inet hmobwg
+
+[Peer]
+# iPhone: the contents of /etc/wireguard/phone.pub
+PublicKey = <phone public key>
+AllowedIPs = 10.8.0.2/32
+```
+
+## 2. Server: let the phone reach hmob only
+
+By default a WireGuard peer can reach every service on the server. Allow only hmob and drop everything else from the tunnel. Create `/etc/wireguard/hmobwg.nft`:
+
+```text
+table inet hmobwg {
+  chain input {
+    type filter hook input priority filter - 5; policy accept;
+    iifname "hmobwg" ip saddr 10.8.0.2 ip daddr 10.8.0.1 tcp dport 8443 accept comment "hmob"
+    iifname "hmobwg" drop
+  }
+}
+```
+
+Start the tunnel:
+
+```sh
+sudo systemctl enable --now wg-quick@hmobwg
+sudo wg show hmobwg
+```
+
+In your cloud firewall or security group, allow **inbound UDP 51820** (narrow the source to the networks you use if you can). Do **not** open TCP 8443.
+
+## 3. Phone: import the tunnel
+
+Generate the phone's configuration on the server and show it as a QR code:
+
+```sh
+SERVER_PUBLIC_IP=203.0.113.10     # your server's public address
+sudo sh -c "umask 077; cat > /etc/wireguard/phone.conf" <<EOF
+[Interface]
+PrivateKey = $(sudo cat /etc/wireguard/phone.key)
+Address = 10.8.0.2/32
+
+[Peer]
+PublicKey = $(sudo cat /etc/wireguard/server.pub)
+Endpoint = $SERVER_PUBLIC_IP:51820
+AllowedIPs = 10.8.0.1/32
+PersistentKeepalive = 25
+EOF
+sudo qrencode -t ansiutf8 < /etc/wireguard/phone.conf
+```
+
+In the WireGuard app, tap **+ → Create from QR code**, scan it and turn the tunnel on. Then delete the phone's key material from the server:
+
+```sh
+sudo rm /etc/wireguard/phone.conf /etc/wireguard/phone.key
+```
+
+`AllowedIPs = 10.8.0.1/32` sends only traffic for the server through the tunnel; the rest of the phone's traffic is unaffected.
+
+## 4. Server: install the gateway
+
+As the user who runs herdr (not root):
+
+```sh
+curl -fsSL https://hmob-app.github.io/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"    # if the script says it is not on PATH
+hmob install-service --bind 10.8.0.1
+ss -ltn | grep 8443                     # only 10.8.0.1:8443
+```
+
+This installs a systemd user service and enables lingering, so it runs at boot without you logging in.
+
+## 5. Pair your iPhone
+
+```sh
+hmob pair --url https://10.8.0.1:8443
+```
+
+With the WireGuard tunnel on, open the Hmob app, tap **Scan pairing QR code** and scan the code. Always scan: manual entry has no certificate fingerprint and fails against the gateway's self-signed certificate.
+
+## Rule-based VPN clients (Stash, Clash and similar)
+
+Rule-based clients send private address ranges such as `10.0.0.0/8` outside their tunnel by default, so connecting to `10.8.0.1` times out. Use a private host name instead:
+
+- Pick a name ending in **`.test`** or **`.internal`**, for example `hmob.wg.test`. The app relaxes iOS's system trust check only for these reserved suffixes; the QR fingerprint still decides trust.
+- Run a small DNS server on the server's WireGuard address that answers that name with `10.8.0.1` and forwards everything else (for example `dnsmasq --host-record=hmob.wg.test,10.8.0.1 --listen-address=10.8.0.1 --bind-interfaces --server=1.1.1.1`), and allow TCP/UDP 53 from the phone in `hmobwg.nft` before the drop rule.
+- In the client, use fake-ip DNS, set the WireGuard outbound's `dns` to `10.8.0.1`, and put `DOMAIN,hmob.wg.test,<your WireGuard outbound>` before any LAN-direct rule.
+- Pair with `hmob pair --url https://hmob.wg.test:8443`.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| Pairing times out | The tunnel is on in the WireGuard app and `sudo wg show hmobwg` shows a recent handshake; UDP 51820 is open; `sudo tcpdump -ni hmobwg port 8443` sees packets. |
+| Packets arrive but nothing connects | `sudo nft list table inet hmobwg`: the accept rule is before the drop; `ss -ltn` shows hmob on `10.8.0.1:8443`. |
+| "A TLS error caused the secure connection to fail" | You entered the address by hand, or used a host name not ending in `.test` / `.internal`. Pair again by scanning. |
+| Large screens stall | Lower the tunnel MTU to 1280–1380 (`MTU = 1380` in the phone's `[Interface]`). |
+
+---
+
+# Download
+
+Source: https://hmob-app.github.io/download/
+
+hmob gateway releases for Linux and macOS, with SHA-256 checksums.
+
+The easiest way to install or upgrade is the install script. It picks the right file for your machine and checks it against `SHA256SUMS` before installing:
+
+```sh
+curl -fsSL https://hmob-app.github.io/install.sh | sh
+# a specific version:
+curl -fsSL https://hmob-app.github.io/install.sh | sh -s -- --version v0.2.0
+```
+
+## Releases
+
+## Install a downloaded file
+
+Put the tarball and its `SHA256SUMS` in the same directory, then:
+
+```sh
+curl -fsSLO https://hmob-app.github.io/install.sh
+sh install.sh --file ./hmob-<version>-<platform>.tar.gz
+```
+
+To check a file by hand: `shasum -a 256 hmob-*.tar.gz` (macOS) or `sha256sum hmob-*.tar.gz` (Linux), and compare with `SHA256SUMS`.
+
+---
+
+# Support
+
+Source: https://hmob-app.github.io/support/
+
+Get help with Hmob.
+
+## Ask a question or report a problem
+
+Open an issue at **[github.com/hmob-app/support/issues](https://github.com/hmob-app/support/issues)**. Please include:
+
+- the host platform (macOS, or the Linux distribution and architecture) and the network setup (Tailscale or WireGuard);
+- the output of `hmob --version` and `hmob status`;
+- what the app shows, and the gateway log: `~/Library/Logs/hmob.log` on macOS, `journalctl --user -u hmob` on Linux.
+
+Remove host names, IP addresses and anything else you consider private before posting. **Never post a pairing QR code or its link**: it grants access to your sessions until it expires.
+
+## Frequently asked questions
+
+**Do I need an account?**
+No. There is no Hmob account and no Hmob server. The app talks only to the gateway you install.
+
+**Is there a subscription?**
+No.
+
+**Why does the app need the camera?**
+Only to scan the pairing QR code shown by `hmob pair`.
+
+**I lost my phone. How do I lock it out?**
+On the host, run `hmob devices` to list paired devices and `hmob devices --revoke <id>` to remove one. A revoked device can no longer connect.
+
+**Can I pair more than one device?**
+Yes. Run `hmob pair` again for each device.
+
+**Which hosts are supported?**
+macOS on Apple silicon, and Linux on x86_64 or aarch64. See [Choose a setup](/install/).
+
+---
+
+# Privacy policy
+
+Source: https://hmob-app.github.io/privacy/
+
+What the Hmob app and gateway do with your data.
+
+_Last updated: 28 November 2026_
+
+Hmob consists of an iOS app and a gateway program that you install on your own computer or server. This policy covers both.
+
+## The short version
+
+We do not collect, receive, store or sell any personal data. Hmob has no accounts, no analytics, no advertising and no tracking. The app connects only to the gateway you pair it with.
+
+## What stays on your iPhone
+
+- **Pairing credentials**: the address of each gateway you pair with, its certificate fingerprint and the device token it issued. They are stored in the iOS Keychain, readable only on this device and not included in backups. Remove a host in the app, or revoke the device on the gateway with `hmob devices --revoke <id>`.
+- **Settings** you choose in the app.
+
+## What goes between your iPhone and your gateway
+
+Terminal content, session names and the commands you send travel only between the app and your own gateway, encrypted with TLS. The app trusts only the certificate whose fingerprint was in the pairing QR code. We have no access to this traffic.
+
+The camera is used only to scan pairing QR codes. Images are not stored or sent anywhere.
+
+## Notifications
+
+If you allow notifications, iOS may give the app a push token. The app sends it only to a gateway you have paired with, so that gateway can tell you when an agent needs you. Push notifications are delivered by Apple's push service.
+
+## Third-party services
+
+Hmob does not include third-party SDKs. The network you choose to reach your gateway, such as Tailscale or WireGuard, is run by you or its provider under their own terms. This website is hosted on GitHub Pages; GitHub may log visits under the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+
+## Children
+
+Hmob is a developer tool and is not directed at children.
+
+## Changes and contact
+
+We will update this page if this policy changes. Questions: open an issue at [github.com/hmob-app/support/issues](https://github.com/hmob-app/support/issues).

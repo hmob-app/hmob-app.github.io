@@ -1,0 +1,6 @@
+# Everything here is public documentation. Search engines and AI assistants
+# (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, ...) are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://hmob-app.github.io/sitemap-index.xml
