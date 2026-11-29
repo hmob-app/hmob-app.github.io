@@ -1,12 +1,12 @@
 # Hmob
 
-> Hmob is an iPhone and iPad app for herdr agent sessions. A small self-hosted gateway, hmob, runs on your own Mac or Linux server; the app connects straight to it over Tailscale or WireGuard, paired once by QR code and pinned to the gateway's certificate. There is no Hmob account, server or subscription.
+> Hmob is an iPhone, iPad and iPhone Duo app for herdr agent sessions, free on the App Store (https://apps.apple.com/app/id6839903081). A small self-hosted gateway, hmob, runs on your own Mac or Linux server; the app connects straight to it over Tailscale or WireGuard, paired once by QR code and pinned to the gateway's certificate. There is no Hmob account, server or subscription.
 
 The site is available in English, Deutsch, Español, Français, Português (Brasil), Русский, 日本語, 한국어, 简体中文 and 繁體中文. The full English text is at https://hmob-app.github.io/llms-full.txt.
 
 ## Docs
 
-- [Overview](https://hmob-app.github.io/): Manage your herdr sessions from your iPhone. Self-hosted, no subscription, no account.
+- [Overview](https://hmob-app.github.io/): Manage your herdr sessions from your iPhone, iPad or iPhone Duo. Self-hosted, no subscription, no account.
 - [Choose a setup](https://hmob-app.github.io/install/): Pick how your iPhone reaches the hmob gateway.
 - [Mac with Tailscale](https://hmob-app.github.io/install/mac-tailscale/): Run the hmob gateway on your Mac and reach it from your iPhone over Tailscale.
 - [Cloud server with Tailscale](https://hmob-app.github.io/install/vps-tailscale/): Run the hmob gateway on a Linux cloud server and reach it from your iPhone over Tailscale.

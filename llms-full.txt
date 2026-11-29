@@ -1,12 +1,12 @@
 # Hmob
 
-> Hmob is an iPhone and iPad app for herdr agent sessions. A small self-hosted gateway, hmob, runs on your own Mac or Linux server; the app connects straight to it over Tailscale or WireGuard, paired once by QR code and pinned to the gateway's certificate. There is no Hmob account, server or subscription.
+> Hmob is an iPhone, iPad and iPhone Duo app for herdr agent sessions, free on the App Store (https://apps.apple.com/app/id6839903081). A small self-hosted gateway, hmob, runs on your own Mac or Linux server; the app connects straight to it over Tailscale or WireGuard, paired once by QR code and pinned to the gateway's certificate. There is no Hmob account, server or subscription.
 
 # Overview
 
 Source: https://hmob-app.github.io/
 
-Manage your herdr sessions from your iPhone. Self-hosted, no subscription, no account.
+Manage your herdr sessions from your iPhone, iPad or iPhone Duo. Self-hosted, no subscription, no account.
 
 ## See it in action
 
@@ -35,8 +35,8 @@ Manage your herdr sessions from your iPhone. Self-hosted, no subscription, no ac
 ### No open port, no SSH keys
 		Reach the gateway over Tailscale or WireGuard. Pair once with a QR code; the app then trusts only your gateway's certificate.
 
-### iPhone and iPad, 10 languages
-		Split View and Stage Manager on iPad. English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어 and Chinese.
+### iPhone, iPad and iPhone Duo, 10 languages
+		Split View and Stage Manager on iPad. On iPhone Duo the inner display gets the roomier layout, and the key rows keep clear of the fold. English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어 and Chinese.
 
 ## Made for iPad too
 
@@ -72,7 +72,9 @@ curl -fsSL https://hmob-app.github.io/install.sh | sh
 
 Then follow the guide for your setup: [Mac with Tailscale](/install/mac-tailscale/), [cloud server with Tailscale](/install/vps-tailscale/) or [cloud server with WireGuard](/install/vps-wireguard/).
 
-Hmob is an independent project and is not affiliated with herdr. The iPhone app will be listed on the App Store as **Hmob**.
+Get the app: **[Hmob on the App Store](https://apps.apple.com/app/id6839903081)**, free, for iPhone, iPad and iPhone Duo.
+
+Hmob is an independent project and is not affiliated with herdr.
 
 ---
 
@@ -473,6 +475,15 @@ Only to scan the pairing QR code shown by `hmob pair`.
 **I lost my phone. How do I lock it out?**
 On the host, run `hmob devices` to list paired devices and `hmob devices --revoke <id>` to remove one. A revoked device can no longer connect.
 
+**Where do I get the app?**
+On the App Store: [Hmob](https://apps.apple.com/app/id6839903081). It is free, and the same app runs on iPhone, iPad and iPhone Duo. It is not available in mainland China.
+
+**Can I try it without a host?**
+Yes. On the pairing screen, tap **Try the demo (no host needed)**. The demo runs entirely on your iPhone, with a pretend host and agents, and uses no network.
+
+**Does Hmob work on iPhone Duo?**
+Yes. On the inner display Hmob uses the roomier layout it has on iPad; on the outer display it uses the iPhone layout. When the fold divides the screen, the key rows split their keys either side of it.
+
 **Can I pair more than one device?**
 Yes. Run `hmob pair` again for each device.
 
@@ -487,32 +498,36 @@ Source: https://hmob-app.github.io/privacy/
 
 What the Hmob app and gateway do with your data.
 
-_Last updated: 28 November 2026_
+_Last updated: 29 November 2026_
 
 Hmob consists of an iOS app and a gateway program that you install on your own computer or server. This policy covers both.
 
 ## The short version
 
-We do not collect, receive, store or sell any personal data. Hmob has no accounts, no analytics, no advertising and no tracking. The app connects only to the gateway you pair it with.
+We do not collect, receive, store or sell any personal data. Hmob has no accounts, no analytics, no advertising and no tracking. The app connects only to the hosts you pair it with: your own gateway, directly or through a relay you deploy yourself.
 
 ## What stays on your iPhone
 
-- **Pairing credentials**: the address of each gateway you pair with, its certificate fingerprint and the device token it issued. They are stored in the iOS Keychain, readable only on this device and not included in backups. Remove a host in the app, or revoke the device on the gateway with `hmob devices --revoke <id>`.
+- **Pairing credentials**: the address of each gateway you pair with, its certificate fingerprint and the device token it issued. They are stored in the iOS Keychain, readable only on this device and never moved to another device, not even by restoring a backup. Remove a host in the app, or revoke the device on the gateway with `hmob devices --revoke <id>`.
 - **Settings** you choose in the app.
 
 ## What goes between your iPhone and your gateway
 
 Terminal content, session names and the commands you send travel only between the app and your own gateway, encrypted with TLS. The app trusts only the certificate whose fingerprint was in the pairing QR code. We have no access to this traffic.
 
+If you pair through a relay that you deploy in your own cloud account, the same traffic passes through that relay end-to-end encrypted (ChaCha20-Poly1305). The key comes from the pairing QR code and exists only on your iPhone and your host, so the relay sees only ciphertext.
+
 The camera is used only to scan pairing QR codes. Images are not stored or sent anywhere.
 
 ## Notifications
 
-If you allow notifications, iOS may give the app a push token. The app sends it only to a gateway you have paired with, so that gateway can tell you when an agent needs you. Push notifications are delivered by Apple's push service.
+While the app is running, it shows notifications itself when an agent needs you or finishes.
+
+If you pair through your own relay and allow notifications, the app also sends the push token iOS gives it to that relay, and to nothing else; with a direct connection the token never leaves your iPhone. When an agent needs you, the relay asks Apple's push service, through Amazon SNS in your own cloud account, to notify your iPhone. The relay learns only the push token, whether an agent is blocked or done, and how many; never agent names, output or working directories.
 
 ## Third-party services
 
-Hmob does not include third-party SDKs. The network you choose to reach your gateway, such as Tailscale or WireGuard, is run by you or its provider under their own terms. This website is hosted on GitHub Pages; GitHub may log visits under the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+Hmob does not include third-party SDKs. The network you choose to reach your gateway, such as Tailscale or WireGuard, is run by you or its provider under their own terms. A relay runs in your own AWS account, under your agreement with AWS. This website is hosted on GitHub Pages; GitHub may log visits under the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Children
 
