@@ -393,7 +393,7 @@ The easiest way to install or upgrade is the install script. It picks the right 
 ```sh
 curl -fsSL https://hmob-app.github.io/install.sh | sh
 # a specific version:
-curl -fsSL https://hmob-app.github.io/install.sh | sh -s -- --version v0.2.0
+curl -fsSL https://hmob-app.github.io/install.sh | sh -s -- --version v1.0.0
 ```
 
 ## Releases

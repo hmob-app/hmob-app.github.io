@@ -2,8 +2,8 @@
 # Install the hmob gateway for the current user.
 #
 #   curl -fsSL https://hmob-app.github.io/install.sh | sh
-#   curl -fsSL https://hmob-app.github.io/install.sh | sh -s -- --version v0.2.0
-#   sh install.sh --file hmob-v0.2.0-linux-x86_64.tar.gz   (a tarball you already have)
+#   curl -fsSL https://hmob-app.github.io/install.sh | sh -s -- --version v1.0.0
+#   sh install.sh --file hmob-v1.0.0-linux-x86_64.tar.gz   (a tarball you already have)
 #
 # Installs one static binary to ~/.local/bin/hmob. Needs no root, no python3 and
 # no openssl. Every download is checked against the release's SHA256SUMS; an
@@ -50,7 +50,7 @@ valid_version() {
   esac
 }
 
-[ -z "$VERSION" ] || valid_version "$VERSION" || die "a version looks like v0.2.0, not $VERSION"
+[ -z "$VERSION" ] || valid_version "$VERSION" || die "a version looks like v1.0.0, not $VERSION"
 
 # The release asset name for this machine: hmob-<tag>-<os>-<arch>.tar.gz
 platform() {
