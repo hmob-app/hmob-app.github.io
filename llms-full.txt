@@ -8,6 +8,50 @@ Source: https://hmob-app.github.io/
 
 Manage your herdr sessions from your iPhone. Self-hosted, no subscription, no account.
 
+## See it in action
+
+*Video: Hmob on iPhone: an agent waiting for approval is listed under Needs attention, approved by typing y in its pane, and finishes.*
+
+1. **Find the agent that needs you.** Spaces lists blocked and finished agents first, across all your spaces.
+2. **Answer in its own terminal.** Open the pane and type `y`, or anything else the agent asks for.
+3. **Watch it finish.** The agent goes back to work; Hmob shows when it is done.
+
+<small>Recorded in the app's built-in demo, which needs no host.</small>
+
+## Why Hmob
+
+### herdr, native on your phone
+		Spaces, tabs and panes open as native tiles, with each agent's status. Works with herdr TUI sessions and with the Herdr app.
+
+### What needs you comes first
+		Blocked and finished agents sit at the top of the list. Tap one and answer it in its own terminal.
+
+### Made for a touch screen
+		A key bar with Esc, Ctrl, Tab, arrows and herdr shortcuts; swipe between tabs and panes; write long prompts in a compose panel; browse and read the project's files.
+
+### Nothing in between
+		The gateway is one binary on your own Mac or Linux server. No Hmob account, no Hmob server, no subscription.
+
+### No open port, no SSH keys
+		Reach the gateway over Tailscale or WireGuard. Pair once with a QR code; the app then trusts only your gateway's certificate.
+
+### iPhone and iPad, 10 languages
+		Split View and Stage Manager on iPad. English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어 and Chinese.
+
+## Made for iPad too
+
+*Video: The same flow on iPad, with the spaces rail beside the panes.*
+
+## How Hmob compares
+
+|  | Hmob | SSH terminal apps | Cloud remote-control apps |
+| --- | --- | --- | --- |
+| Shows herdr spaces, panes and agent status | Yes, as native views | No, a plain terminal | Only the vendor's own agent |
+| Terminal content passes through a third-party server | No | No | Yes, the vendor's relay |
+| Account or subscription | None | Often a subscription | Required |
+| Set up on the host | One binary, then scan a QR code | An SSH server and keys | The vendor's CLI and a sign-in |
+| Port open to the internet | None (Tailscale or WireGuard) | SSH, unless you add a VPN | None |
+
 ## How it works
 
 ```
@@ -19,18 +63,6 @@ Your Mac or cloud server                      iPhone / iPad
 │  TLS, one-time pairing code  │ / WireGuard │                     │
 └──────────────────────────────┘             └─────────────────────┘
 ```
-
-### Self-hosted
-		The gateway runs on your machine. There is no Hmob account and no Hmob server in between.
-
-### Private network
-		Reach it over Tailscale or your own WireGuard tunnel. No port is opened to the internet.
-
-### Pinned certificate
-		The pairing QR code carries the gateway's certificate fingerprint. The app trusts that one certificate and nothing else.
-
-### One static binary
-		Linux x86_64 / aarch64 and macOS on Apple silicon. No root, no Python, no OpenSSL.
 
 ## Install in one line
 
