@@ -63,7 +63,9 @@ Não. Não existe conta Hmob nem servidor Hmob. O app se comunica apenas com o g
 <p><strong>Existe assinatura?</strong>
 Não.</p>
 <p><strong>Por que o app precisa da câmera?</strong>
-Apenas para escanear o QR code de pareamento exibido por <code dir="auto">hmob pair</code>.</p>
+Para escanear o QR code de pareamento exibido por <code dir="auto">hmob pair</code> e para tirar uma foto quando você decide enviá-la a um agente. Escolher uma imagem em Fotos não exige permissão de acesso à fototeca.</p>
+<p><strong>Quais recursos precisam de um gateway mais novo?</strong>
+Enviar imagens, os comandos com barra do host e iniciar um novo agente precisam do hmob 1.2.0 ou posterior no host; iniciar um agente também precisa do herdr 0.9.5 ou posterior. Qualquer versão do app funciona com qualquer versão do gateway: com um gateway mais antigo, o botão de imagem pede para atualizar o hmob, a lista de comandos mostra só os integrados e a opção de iniciar um agente não aparece. Para atualizar, execute o comando de instalação de novo (veja <a href="/pt-br/install/">Escolha uma configuração</a>).</p>
 <p><strong>Perdi meu telefone. Como bloqueio o acesso dele?</strong>
 No host, execute <code dir="auto">hmob devices</code> para listar os dispositivos pareados e <code dir="auto">hmob devices --revoke &lt;id&gt;</code> para remover um. Um dispositivo revogado não consegue mais se conectar.</p>
 <p><strong>Onde consigo o app?</strong>

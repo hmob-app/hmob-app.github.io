@@ -63,7 +63,9 @@
 <p><strong>需要訂閱嗎？</strong>
 不需要。</p>
 <p><strong>為什麼 App 需要使用相機？</strong>
-只用來掃描 <code dir="auto">hmob pair</code> 顯示的配對 QR 碼。</p>
+用來掃描 <code dir="auto">hmob pair</code> 顯示的配對 QR 碼，以及在你選擇傳照片給 agent 時拍照。從照片圖庫選擇圖片不需要圖庫存取權限。</p>
+<p><strong>哪些功能需要較新的閘道？</strong>
+傳送圖片、主機上的斜線指令和啟動新 agent 需要主機上的 hmob 1.2.0 或更新版本；啟動 agent 還需要 herdr 0.9.5 或更新版本。任何版本的 App 都能搭配任何版本的閘道：閘道較舊時，圖片按鈕會提示你更新 hmob，斜線指令清單只顯示內建指令，也不會出現啟動 agent 的選項。要升級，重新執行安裝指令即可（請參閱<a href="/zh-tw/install/">選擇設定方式</a>）。</p>
 <p><strong>手機遺失了，要如何封鎖它？</strong>
 在主機上執行 <code dir="auto">hmob devices</code> 列出已配對的裝置，再用 <code dir="auto">hmob devices --revoke &lt;id&gt;</code> 移除其中一台。被撤銷的裝置將無法再連線。</p>
 <p><strong>要去哪裡下載 App？</strong>

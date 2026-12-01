@@ -34,6 +34,15 @@ Blocked and finished agents sit at the top of the list. Tap one and answer it in
 ### Made for a touch screen
 A key bar with Esc, Ctrl, Tab, arrows and herdr shortcuts; swipe between tabs and panes; write long prompts in a compose panel; browse and read the project's files.
 
+### Send a screenshot or photo
+Pick an image from Photos or take a photo while you write a prompt. The phone shrinks it and strips its metadata, location included, saves it on your host and puts its path in the prompt, where Claude Code and Codex read it.
+
+### Slash commands, suggested as you type
+Type / for the pane agent's commands: the built-in ones of Claude Code and Codex, plus the custom commands and skills on your host. The list narrows as you type, and the key bars have a / key.
+
+### Start a new agent from the phone
+In herdr TUI sessions, pick an agent installed on the host, a folder, and a new tab or a split. The host opens the pane, starts the agent and takes you to it.
+
 ### Nothing in between
 The gateway is one binary on your own Mac or Linux server. No Hmob account, no Hmob server, no subscription.
 
@@ -471,7 +480,10 @@ No. There is no Hmob account and no Hmob server. The app talks only to the gatew
 No.
 
 **Why does the app need the camera?**
-Only to scan the pairing QR code shown by `hmob pair`.
+To scan the pairing QR code shown by `hmob pair`, and to take a photo when you choose to send one to an agent. Picking an image from Photos needs no photo library permission.
+
+**Which features need a newer gateway?**
+Sending images, slash commands from the host and starting a new agent need hmob 1.2.0 or later on the host; starting an agent also needs herdr 0.9.5 or later. Any app version works with any gateway version: with an older gateway the image button asks you to update hmob, the slash list shows only the built-in commands, and the option to start an agent is not shown. To upgrade, run the install command again (see [Choose a setup](/install/)).
 
 **I lost my phone. How do I lock it out?**
 On the host, run `hmob devices` to list paired devices and `hmob devices --revoke <id>` to remove one. A revoked device can no longer connect.
@@ -499,7 +511,7 @@ Source: https://hmob-app.github.io/privacy/
 
 What the Hmob app and gateway do with your data.
 
-_Last updated: 29 November 2026_
+_Last updated: 1 December 2026_
 
 Hmob consists of an iOS app and a gateway program that you install on your own computer or server. This policy covers both.
 
@@ -518,7 +530,7 @@ Terminal content, session names and the commands you send travel only between th
 
 If you pair through a relay that you deploy in your own cloud account, the same traffic passes through that relay end-to-end encrypted (ChaCha20-Poly1305). The key comes from the pairing QR code and exists only on your iPhone and your host, so the relay sees only ciphertext.
 
-The camera is used only to scan pairing QR codes. Images are not stored or sent anywhere.
+The camera is used to scan pairing QR codes, and to take a photo when you choose to send one to an agent. The app sees only the photos you pick and needs no access to your photo library. An image you send goes only to your own gateway, the same way as terminal content; before it leaves your iPhone, the app shrinks it and removes its metadata, including location. The gateway saves it in a private cache folder on your host (by default `~/.cache/herdr-mobile/uploads`, or `~/Library/Caches/herdr-mobile/uploads` on macOS) and deletes images older than 24 hours when the next one arrives. Camera images of QR codes are not stored or sent anywhere.
 
 ## Notifications
 
