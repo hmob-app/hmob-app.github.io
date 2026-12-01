@@ -483,7 +483,7 @@ No.
 To scan the pairing QR code shown by `hmob pair`, and to take a photo when you choose to send one to an agent. Picking an image from Photos needs no photo library permission.
 
 **Which features need a newer gateway?**
-Sending images, slash commands from the host and starting a new agent need hmob 1.2.0 or later on the host; starting an agent also needs herdr 0.9.5 or later. Any app version works with any gateway version: with an older gateway the image button asks you to update hmob, the slash list shows only the built-in commands, and the option to start an agent is not shown. To upgrade, run the install command again (see [Choose a setup](/install/)).
+Sending images, slash commands from the host and starting a new agent need hmob 1.2 or later on the host; starting an agent also needs herdr 0.9.5 or later. Any app version works with any gateway version: with an older gateway the image button asks you to update hmob, the slash list shows only the built-in commands, and the option to start an agent is not shown. To upgrade, run the install command again (see [Choose a setup](/install/)).
 
 **I lost my phone. How do I lock it out?**
 On the host, run `hmob devices` to list paired devices and `hmob devices --revoke <id>` to remove one. A revoked device can no longer connect.
