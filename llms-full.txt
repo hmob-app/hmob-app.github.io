@@ -1,6 +1,6 @@
 # Hmob
 
-> Hmob is an iPhone, iPad and iPhone Duo app for herdr agent sessions, free on the App Store (https://apps.apple.com/app/id6839903081). A small self-hosted gateway, hmob, runs on your own Mac or Linux server; the app connects straight to it over Tailscale or WireGuard, paired once by QR code and pinned to the gateway's certificate. There is no Hmob account, server or subscription.
+> Hmob is an iPhone, iPad and iPhone Duo app for herdr agent sessions, free on the App Store (https://apps.apple.com/us/app/hmob/id6839903081). A small self-hosted gateway, hmob, runs on your own Mac or Linux server; the app connects straight to it over Tailscale or WireGuard, paired once by QR code and pinned to the gateway's certificate. There is no Hmob account, server or subscription.
 
 # Overview
 
@@ -469,7 +469,7 @@ Only to scan the pairing QR code shown by `hmob pair`.
 On the host, run `hmob devices` to list paired devices and `hmob devices --revoke <id>` to remove one. A revoked device can no longer connect.
 
 **Where do I get the app?**
-On the App Store: [Hmob](https://apps.apple.com/app/id6839903081). It is free, and the same app runs on iPhone, iPad and iPhone Duo. It is not available in mainland China.
+On the App Store: [Hmob](https://apps.apple.com/us/app/hmob/id6839903081). It is free, and the same app runs on iPhone, iPad and iPhone Duo. It is not available in mainland China.
 
 **Can I try it without a host?**
 Yes. On the pairing screen, tap **Try the demo (no host needed)**. The demo runs entirely on your iPhone, with a pretend host and agents, and uses no network.
