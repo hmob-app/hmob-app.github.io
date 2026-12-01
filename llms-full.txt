@@ -8,9 +8,7 @@ Source: https://hmob-app.github.io/
 
 Manage your herdr sessions from your iPhone, iPad or iPhone Duo. Self-hosted, no subscription, no account.
 
-## See it in action
-
-*Video: Hmob on iPhone: an agent waiting for approval is listed under Needs attention, approved by typing y in its pane, and finishes.*
+## When an agent needs you
 
 1. **Find the agent that needs you.** Spaces lists blocked and finished agents first, across all your spaces.
 2. **Answer in its own terminal.** Open the pane and type `y`, or anything else the agent asks for.
@@ -40,6 +38,8 @@ Manage your herdr sessions from your iPhone, iPad or iPhone Duo. Self-hosted, no
 
 ## Made for iPad too
 
+Split View, Stage Manager and every orientation, with the spaces rail beside the panes.
+
 *Video: The same flow on iPad, with the spaces rail beside the panes.*
 
 ## How Hmob compares
@@ -54,15 +54,7 @@ Manage your herdr sessions from your iPhone, iPad or iPhone Duo. Self-hosted, no
 
 ## How it works
 
-```
-Your Mac or cloud server                      iPhone / iPad
-┌──────────────────────────────┐             ┌─────────────────────┐
-│ herdr (your agent sessions)  │             │ Hmob app            │
-│        ▲                     │             │  scan QR → pin cert │
-│ hmob gateway (one binary) ◄──┼─ Tailscale ─┤  terminal + control │
-│  TLS, one-time pairing code  │ / WireGuard │                     │
-└──────────────────────────────┘             └─────────────────────┘
-```
+Your Mac or cloud server: herdr, your agent sessions, hmob gateway (One binary. TLS and a one-time pairing code.) ⇄ Tailscale or WireGuard ⇄ iPhone, iPad or iPhone Duo: Hmob app (Scan the QR code once; from then on it trusts only your gateway’s certificate.)
 
 ## Install in one line
 
@@ -71,8 +63,9 @@ curl -fsSL https://hmob-app.github.io/install.sh | sh
 ```
 
 Then follow the guide for your setup: [Mac with Tailscale](/install/mac-tailscale/), [cloud server with Tailscale](/install/vps-tailscale/) or [cloud server with WireGuard](/install/vps-wireguard/).
+## Try it before you set anything up
 
-Get the app: **[Hmob on the App Store](https://apps.apple.com/app/id6839903081)**, free, for iPhone, iPad and iPhone Duo.
+Install Hmob and tap **Try the demo (no host needed)**. A pretend host and agents run on the phone, with no network, so you can see the whole flow first.
 
 Hmob is an independent project and is not affiliated with herdr.
 
