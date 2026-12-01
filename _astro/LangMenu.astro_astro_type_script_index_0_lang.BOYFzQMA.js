@@ -1,0 +1,1 @@
+import{r as e,t}from"./popover.D6dAd2nK.js";var n=class extends HTMLElement{async connectedCallback(){await t();let n=this.querySelector(`.trigger`),r=this.querySelector(`[popover]`);e(n,r,this.dataset.align??`end`)}};customElements.get(`hm-lang`)||customElements.define(`hm-lang`,n);

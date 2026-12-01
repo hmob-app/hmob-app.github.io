@@ -8,39 +8,46 @@ Source: https://hmob-app.github.io/
 
 Manage your herdr sessions from your iPhone, iPad or iPhone Duo. Self-hosted, no subscription, no account.
 
+Answer your agents from your phone.
+
+Your herdr agent sessions, on your iPhone, iPad or iPhone Duo. A small gateway runs on your own Mac or server; the app connects straight to it.
+
+Free on the App Store, for iPhone, iPad and iPhone Duo.
+
 ## When an agent needs you
+### Find the agent that needs you.
+Spaces lists blocked and finished agents first, across all your spaces.
 
-1. **Find the agent that needs you.** Spaces lists blocked and finished agents first, across all your spaces.
-2. **Answer in its own terminal.** Open the pane and type `y`, or anything else the agent asks for.
-3. **Watch it finish.** The agent goes back to work; Hmob shows when it is done.
+### Answer in its own terminal.
+Open the pane and type `y`, or anything else the agent asks for.
 
-<small>Recorded in the app's built-in demo, which needs no host.</small>
+### Watch it finish.
+The agent goes back to work; Hmob shows when it is done.
 
 ## Why Hmob
-
 ### herdr, native on your phone
-		Spaces, tabs and panes open as native tiles, with each agent's status. Works with herdr TUI sessions and with the Herdr app.
+Spaces, tabs and panes open as native tiles, with each agent's status. Works with herdr TUI sessions and with the Herdr app.
 
 ### What needs you comes first
-		Blocked and finished agents sit at the top of the list. Tap one and answer it in its own terminal.
+Blocked and finished agents sit at the top of the list. Tap one and answer it in its own terminal.
 
 ### Made for a touch screen
-		A key bar with Esc, Ctrl, Tab, arrows and herdr shortcuts; swipe between tabs and panes; write long prompts in a compose panel; browse and read the project's files.
+A key bar with Esc, Ctrl, Tab, arrows and herdr shortcuts; swipe between tabs and panes; write long prompts in a compose panel; browse and read the project's files.
 
 ### Nothing in between
-		The gateway is one binary on your own Mac or Linux server. No Hmob account, no Hmob server, no subscription.
+The gateway is one binary on your own Mac or Linux server. No Hmob account, no Hmob server, no subscription.
 
 ### No open port, no SSH keys
-		Reach the gateway over Tailscale or WireGuard. Pair once with a QR code; the app then trusts only your gateway's certificate.
+Reach the gateway over Tailscale or WireGuard. Pair once with a QR code; the app then trusts only your gateway's certificate.
 
 ### iPhone, iPad and iPhone Duo, 10 languages
-		Split View and Stage Manager on iPad. On iPhone Duo the inner display gets the roomier layout, and the key rows keep clear of the fold. English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어 and Chinese.
+Split View and Stage Manager on iPad. On iPhone Duo the inner display gets the roomier layout, and the key rows keep clear of the fold. English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어 and Chinese.
 
 ## Made for iPad too
 
-Split View, Stage Manager and every orientation, with the spaces rail beside the panes.
-
 *Video: The same flow on iPad, with the spaces rail beside the panes.*
+
+Split View, Stage Manager and every orientation, with the spaces rail beside the panes.
 
 ## How Hmob compares
 
@@ -63,6 +70,7 @@ curl -fsSL https://hmob-app.github.io/install.sh | sh
 ```
 
 Then follow the guide for your setup: [Mac with Tailscale](/install/mac-tailscale/), [cloud server with Tailscale](/install/vps-tailscale/) or [cloud server with WireGuard](/install/vps-wireguard/).
+
 ## Try it before you set anything up
 
 Install Hmob and tap **Try the demo (no host needed)**. A pretend host and agents run on the phone, with no network, so you can see the whole flow first.
