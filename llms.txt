@@ -14,6 +14,8 @@ The site is available in English, Deutsch, Español, Français, Português (Bras
 - [Download](https://hmob-app.github.io/download/): hmob gateway releases for Linux and macOS, with SHA-256 checksums.
 - [Support](https://hmob-app.github.io/support/): Get help with Hmob.
 - [Privacy policy](https://hmob-app.github.io/privacy/): What the Hmob app and gateway do with your data.
+- [Blog](https://hmob-app.github.io/blog/): Notes on working with herdr and AI coding agents on remote hosts.
+- [Open a cloud host's files on your Mac from herdr](https://hmob-app.github.io/blog/open-remote-files-on-your-mac/): Your agents run on a remote Linux host and write PDFs, slide decks, spreadsheets, images and videos. herdr-open sends them over SSH to your Mac and opens them in Preview, Keynote, Excel or QuickTime, as if they were local.
 
 ## Optional
 
