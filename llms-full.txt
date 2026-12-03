@@ -34,8 +34,11 @@ Blocked and finished agents sit at the top of the list. Tap one and answer it in
 ### Made for a touch screen
 A key bar with Esc, Ctrl, Tab, arrows and herdr shortcuts; swipe between tabs and panes; write long prompts in a compose panel; browse and read the project's files.
 
-### Send a screenshot or photo
-Pick an image from Photos or take a photo while you write a prompt. The phone shrinks it and strips its metadata, location included, saves it on your host and puts its path in the prompt, where Claude Code and Codex read it.
+### Send images and documents
+While you write a prompt, pick an image from Photos or take a photo, or attach a PDF, Word, Excel, PowerPoint or text file. Images are shrunk and stripped of their metadata, location included. The file is saved on your host and its path goes into the prompt, where Claude Code and Codex read it.
+
+### Open what your agents make
+The file browser opens any file in the project, not only text and images: PDFs, Office and Keynote documents, audio and video. On iPhone and iPad they open in Quick Look, on Android in the app you choose; share them, save them or pass them to another app. Needs gateway 1.3 or later.
 
 ### Slash commands, suggested as you type
 Type / for the pane agent's commands: the built-in ones of Claude Code and Codex, plus the custom commands and skills on your host. The list narrows as you type, and the key bars have a / key.
