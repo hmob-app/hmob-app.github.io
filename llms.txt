@@ -1,6 +1,6 @@
 # Hmob
 
-> Hmob is an iPhone, iPad and iPhone Duo app for herdr agent sessions, free on the App Store (https://apps.apple.com/us/app/hmob/id6839903081), with an Android app (Android 10 or later) in beta as a free APK from https://hmob-app.github.io/download/#android. A small self-hosted gateway, hmob, runs on your own Mac or Linux server; the app connects straight to it over Tailscale or WireGuard, paired once by QR code and pinned to the gateway's certificate. There is no Hmob account, server or subscription.
+> Hmob is an iPhone, iPad and iPhone Duo app for herdr agent sessions, free on the App Store (https://apps.apple.com/us/app/hmob/id6839903081), with an Android app (Android 10 or later) in beta as a free APK from https://hmob-app.github.io/download/#android. A small self-hosted gateway, hmob, runs on your own Mac or Linux server; the app connects to it over Tailscale or WireGuard, paired once by QR code and pinned to the gateway's certificate, or through a relay you deploy to your own Cloudflare account on the free plan (https://hmob-app.github.io/install/cloudflare-relay/), which sees only end-to-end encrypted messages. There is no Hmob account, server or subscription.
 
 The site is available in English, Deutsch, Español, Français, Português (Brasil), Русский, 日本語, 한국어, 简体中文 and 繁體中文. The full English text is at https://hmob-app.github.io/llms-full.txt.
 
@@ -11,6 +11,7 @@ The site is available in English, Deutsch, Español, Français, Português (Bras
 - [Mac with Tailscale](https://hmob-app.github.io/install/mac-tailscale/): Run the hmob gateway on your Mac and reach it from your phone over Tailscale.
 - [Cloud server with Tailscale](https://hmob-app.github.io/install/vps-tailscale/): Run the hmob gateway on a Linux cloud server and reach it from your phone over Tailscale.
 - [Cloud server with WireGuard](https://hmob-app.github.io/install/vps-wireguard/): Run the hmob gateway on a Linux cloud server and reach it from your phone through your own WireGuard tunnel.
+- [Any host with a Cloudflare relay](https://hmob-app.github.io/install/cloudflare-relay/): Reach the hmob gateway through a relay you deploy to your own Cloudflare account, on the free plan. No open port, no VPN, on any network.
 - [Download](https://hmob-app.github.io/download/): Hmob for Android (APK) and the hmob gateway for Linux and macOS, with SHA-256 checksums.
 - [Support](https://hmob-app.github.io/support/): Get help with Hmob.
 - [Privacy policy](https://hmob-app.github.io/privacy/): What the Hmob app and gateway do with your data.

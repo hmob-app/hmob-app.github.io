@@ -1,6 +1,6 @@
 # Hmob
 
-> Hmob is an iPhone, iPad and iPhone Duo app for herdr agent sessions, free on the App Store (https://apps.apple.com/us/app/hmob/id6839903081), with an Android app (Android 10 or later) in beta as a free APK from https://hmob-app.github.io/download/#android. A small self-hosted gateway, hmob, runs on your own Mac or Linux server; the app connects straight to it over Tailscale or WireGuard, paired once by QR code and pinned to the gateway's certificate. There is no Hmob account, server or subscription.
+> Hmob is an iPhone, iPad and iPhone Duo app for herdr agent sessions, free on the App Store (https://apps.apple.com/us/app/hmob/id6839903081), with an Android app (Android 10 or later) in beta as a free APK from https://hmob-app.github.io/download/#android. A small self-hosted gateway, hmob, runs on your own Mac or Linux server; the app connects to it over Tailscale or WireGuard, paired once by QR code and pinned to the gateway's certificate, or through a relay you deploy to your own Cloudflare account on the free plan (https://hmob-app.github.io/install/cloudflare-relay/), which sees only end-to-end encrypted messages. There is no Hmob account, server or subscription.
 
 # Overview
 
@@ -47,7 +47,7 @@ In herdr TUI sessions, pick an agent installed on the host, a folder, and a new 
 The gateway is one binary on your own Mac or Linux server. No Hmob account, no Hmob server, no subscription.
 
 ### No open port, no SSH keys
-Reach the gateway over Tailscale or WireGuard. Pair once with a QR code; the app then trusts only your gateway's certificate.
+Reach the gateway over Tailscale or WireGuard, or through a relay in your own Cloudflare account. Pair once with a QR code; the app then trusts only your gateway's certificate.
 
 ### iPhone, iPad, iPhone Duo and Android, 10 languages
 Split View and Stage Manager on iPad. On iPhone Duo the inner display gets the roomier layout, and the key rows keep clear of the fold. English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어 and Chinese. On Android 10 or later as a beta; some iPhone features are not there yet ([see which](/blog/hmob-for-android-beta/)).
@@ -63,14 +63,14 @@ Split View, Stage Manager and every orientation, with the spaces rail beside the
 |  | Hmob | SSH terminal apps | Cloud remote-control apps |
 | --- | --- | --- | --- |
 | Shows herdr spaces, panes and agent status | Yes, as native views | No, a plain terminal | Only the vendor's own agent |
-| Terminal content passes through a third-party server | No | No | Yes, the vendor's relay |
+| Terminal content passes through a third-party server | No; your own relay sees only ciphertext | No | Yes, the vendor's relay |
 | Account or subscription | None | Often a subscription | Required |
 | Set up on the host | One binary, then scan a QR code | An SSH server and keys | The vendor's CLI and a sign-in |
-| Port open to the internet | None (Tailscale or WireGuard) | SSH, unless you add a VPN | None |
+| Port open to the internet | None (Tailscale, WireGuard or a relay) | SSH, unless you add a VPN | None |
 
 ## How it works
 
-Your Mac or cloud server: herdr, your agent sessions, hmob gateway (One binary. TLS and a one-time pairing code.) ⇄ Tailscale or WireGuard ⇄ iPhone, iPad, iPhone Duo or Android: Hmob app (Scan the QR code once; from then on it trusts only your gateway’s certificate.)
+Your Mac or cloud server: herdr, your agent sessions, hmob gateway (One binary. TLS and a one-time pairing code.) ⇄ Tailscale, WireGuard or a relay ⇄ iPhone, iPad, iPhone Duo or Android: Hmob app (Scan the QR code once; from then on it trusts only your gateway’s certificate.)
 
 ## Install in one line
 
@@ -78,7 +78,7 @@ Your Mac or cloud server: herdr, your agent sessions, hmob gateway (One binary. 
 curl -fsSL https://hmob-app.github.io/install.sh | sh
 ```
 
-Then follow the guide for your setup: [Mac with Tailscale](/install/mac-tailscale/), [cloud server with Tailscale](/install/vps-tailscale/) or [cloud server with WireGuard](/install/vps-wireguard/).
+Then follow the guide for your setup: [Mac with Tailscale](/install/mac-tailscale/), [cloud server with Tailscale](/install/vps-tailscale/), [cloud server with WireGuard](/install/vps-wireguard/) or [a Cloudflare relay](/install/cloudflare-relay/).
 
 ## Try it before you set anything up
 
@@ -94,15 +94,16 @@ Source: https://hmob-app.github.io/install/
 
 Pick how your phone reaches the hmob gateway.
 
-The hmob gateway runs next to [herdr](https://herdr.dev) on the machine that hosts your sessions. Your iPhone, iPad or Android phone connects to it over a private network, so the gateway never listens on the public internet.
+The hmob gateway runs next to [herdr](https://herdr.dev) on the machine that hosts your sessions. Your iPhone, iPad or Android phone connects to it over a private network, or through a relay you deploy yourself, so the gateway never listens on the public internet.
 
 | Where herdr runs | Network | Guide |
 |---|---|---|
 | Your Mac | Tailscale | [Mac with Tailscale](/install/mac-tailscale/) |
 | A cloud server (EC2, VPS, …) | Tailscale | [Cloud server with Tailscale](/install/vps-tailscale/) |
 | A cloud server | Your own WireGuard tunnel | [Cloud server with WireGuard](/install/vps-wireguard/) |
+| Your Mac or a cloud server | A relay in your own Cloudflare account | [Cloudflare relay](/install/cloudflare-relay/) |
 
-**Tailscale** is the quickest route: install it on both ends and sign in to the same account. **WireGuard** needs no third-party coordination service, but you set up the tunnel and the firewall yourself.
+**Tailscale** is the quickest route: install it on both ends and sign in to the same account. **WireGuard** needs no third-party coordination service, but you set up the tunnel and the firewall yourself. **A Cloudflare relay** needs nothing on the phone but the app and no open port on the host: both dial out to a relay you deploy on Cloudflare's free plan, which sees only end-to-end encrypted messages. It has no lock-screen notifications.
 
 ## What every setup has in common
 
@@ -116,6 +117,8 @@ The hmob gateway runs next to [herdr](https://herdr.dev) on the machine that hos
    The script picks the binary for your platform, verifies it against the release's `SHA256SUMS` and installs it to `~/.local/bin/hmob`. It needs no root.
 3. **Run it at boot** with `hmob install-service --bind <private address>`: a launchd agent on macOS, a systemd user service on Linux.
 4. **Pair** with `hmob pair --url https://<private address>:8443` and scan the QR code in the app.
+
+   With a relay, steps 3 and 4 are one command, `hmob add`: see the [Cloudflare relay guide](/install/cloudflare-relay/).
 
 The QR code holds a one-time code (valid for 5 minutes) and the SHA-256 fingerprint of the gateway's certificate. The app accepts that certificate only, so a self-signed certificate works without any warning. Always pair by scanning: manual entry has no fingerprint and fails against a self-signed certificate.
 
@@ -131,7 +134,7 @@ Intel Macs are not supported.
 
 ## Upgrade and uninstall
 
-Upgrade by running the install command again, then your `hmob install-service …` command with the same `--bind`, so the service restarts on the new binary.
+Upgrade by running the install command again, then your `hmob install-service …` command with the same `--bind` (or `hmob install-service --relay` with a relay), so the service restarts on the new binary.
 
 Uninstall with:
 
@@ -426,6 +429,105 @@ Rule-based clients send private address ranges such as `10.0.0.0/8` outside thei
 
 ---
 
+# Any host with a Cloudflare relay
+
+Source: https://hmob-app.github.io/install/cloudflare-relay/
+
+Reach the hmob gateway through a relay you deploy to your own Cloudflare account, on the free plan. No open port, no VPN, on any network.
+
+The host and the phone both dial out to a small relay in your own Cloudflare account, and the relay passes their messages along. The host needs no open port and no VPN, and the phone connects from any network. It works the same for a Mac at home and for a cloud server.
+
+The relay only ever handles ciphertext. The phone and the host seal every message end to end (ChaCha20-Poly1305) with a key from the pairing QR code, and that key never reaches the relay. The relay's code is open source under the MIT license: [hmob-app/cloudflare-relay](https://github.com/hmob-app/cloudflare-relay).
+
+## Is it the right setup?
+
+Choose it when you cannot or do not want to install Tailscale or WireGuard on the phone. Keep in mind:
+
+- **It runs on Cloudflare's free plan**, which has daily allowances that reset at 00:00 UTC. One person watching agents for eight hours a day stays well inside them; the [relay's README](https://github.com/hmob-app/cloudflare-relay#what-it-costs) has the numbers.
+- **No notifications on the lock screen.** The app still notifies you while it is open and connected.
+- **`workers.dev` addresses are unreliable from some networks**, mainland China among them. If you have a domain on Cloudflare, serve the relay from it (step 3).
+- **The relay is for your own devices.** Do not share it with other people: each person deploys their own.
+
+## Before you start
+
+- A host with [herdr](https://herdr.dev): a Mac with Apple silicon or a Linux server (x86_64 or aarch64).
+- [Node.js](https://nodejs.org/) 24 and `git` on the host.
+- A Cloudflare account (the free plan is enough) with a `workers.dev` subdomain: the dashboard offers one the first time you open **Workers & Pages**.
+- The Hmob app on the phone: from the App Store on iPhone and iPad, or the [Android APK](/download/#android).
+
+## 1. Install the gateway
+
+```sh
+curl -fsSL https://hmob-app.github.io/install.sh | sh
+```
+
+## 2. Sign in to Cloudflare
+
+On the host:
+
+```sh
+git clone https://github.com/hmob-app/cloudflare-relay.git && cd cloudflare-relay
+npm ci
+npx wrangler login
+```
+
+`wrangler login` opens a browser to grant access to your Cloudflare account. On a server you reach over SSH, run `npx wrangler login --device` instead: it prints a link and a code to enter in the browser on your computer.
+
+## 3. Deploy the relay
+
+```sh
+scripts/deploy.sh --location apac
+```
+
+Pick the location nearest your host: `wnam` (western North America), `enam` (eastern North America), `sam` (South America), `weur` (western Europe), `eeur` (eastern Europe), `apac` (Asia-Pacific), `oc` (Oceania), `afr` (Africa) or `me` (Middle East). It applies only when the relay first starts; later deployments do not move it.
+
+To serve the relay from a hostname in one of your Cloudflare zones, add `--domain relay.example.com` (run it in a terminal, so wrangler can ask before it takes over an existing DNS record), and pass it again on every later deployment.
+
+The script creates a credential for the relay, uploads it to Cloudflare as a secret with the relay, and stores the relay's address and credential in the host's hmob configuration. It never prints the credential. Check the result with:
+
+```sh
+hmob relay status
+```
+
+## 4. Pair your phone
+
+```sh
+hmob add "My phone"
+```
+
+This prints a QR code, and the first time it also installs the relay service and starts it at boot: a launchd agent on macOS, a systemd user service on Linux (with lingering enabled, so it runs without you logging in). Open the Hmob app, tap **Scan pairing QR code** and scan the code.
+
+:::caution[Treat the QR code like a password]
+The relay's QR code holds the key to this pairing, and it does not expire after the first scan. Do not photograph it or paste it anywhere. If someone else may have seen it, revoke the device (below) and add the phone again.
+:::
+
+For a second phone or an iPad, run `hmob add` again with another name. The running service picks it up within a few seconds.
+
+```sh
+hmob devices                     # the paired devices and their ids
+hmob devices --revoke <id>       # unpair one; it is cut off at once
+```
+
+## Update, rotate, remove
+
+- **Update the relay** after a new version: `git pull && scripts/deploy.sh`, with the same `--domain` if you used one. The credential stays the same.
+- **Replace the credential** if it may have leaked: `scripts/deploy.sh --rotate`. Then restart the relay service (`hmob install-service --relay`), and pair every phone again.
+- **Remove the relay** from Cloudflare: `scripts/deploy.sh --delete`.
+
+Several of your own hosts can share one relay; the [relay's README](https://github.com/hmob-app/cloudflare-relay#deploy) explains how to configure the others.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| `hmob add` says no relay is configured | Step 3 did not finish. Run `scripts/deploy.sh` again and check `hmob relay status`. |
+| The phone stays on "Connecting" | The relay service is running: `systemctl --user status hmob-relay` on Linux, `~/Library/Logs/hmob-relay.log` on macOS. |
+| The phone cannot connect from some networks or countries | The network blocks `workers.dev`. Deploy with `--domain` and pair again. |
+| It stops working, then works again after 00:00 UTC | The free plan's daily allowance is used up; it comes back at 00:00 UTC. The Workers Paid plan lifts the limit. |
+| The app asks you to pair again | The credential was rotated or the device revoked. Run `hmob add` and scan the new code. |
+
+---
+
 # Download
 
 Source: https://hmob-app.github.io/download/
@@ -491,7 +593,7 @@ Get help with Hmob.
 
 Open an issue at **[github.com/hmob-app/support/issues](https://github.com/hmob-app/support/issues)**. Please include:
 
-- the host platform (macOS, or the Linux distribution and architecture) and the network setup (Tailscale or WireGuard);
+- the host platform (macOS, or the Linux distribution and architecture) and the network setup (Tailscale, WireGuard or a Cloudflare relay);
 - the output of `hmob --version` and `hmob status`;
 - what the app shows, and the gateway log: `~/Library/Logs/hmob.log` on macOS, `journalctl --user -u hmob` on Linux.
 
@@ -525,7 +627,7 @@ Yes. On the pairing screen, tap **Try the demo (no host needed)**. The demo runs
 Yes. On the inner display Hmob uses the roomier layout it has on iPad; on the outer display it uses the iPhone layout. When the fold divides the screen, the key rows split their keys either side of it.
 
 **Can I pair more than one device?**
-Yes. Run `hmob pair` again for each device.
+Yes. Run `hmob pair` again for each device, or `hmob add` with a relay.
 
 **Which hosts are supported?**
 macOS on Apple silicon, and Linux on x86_64 or aarch64. See [Choose a setup](/install/).
@@ -538,7 +640,7 @@ Source: https://hmob-app.github.io/privacy/
 
 What the Hmob app and gateway do with your data.
 
-_Last updated: 2 December 2026_
+_Last updated: 3 December 2026_
 
 Hmob consists of an iOS app, an Android app and a gateway program that you install on your own computer or server. This policy covers all three.
 
@@ -560,7 +662,7 @@ We do not collect, receive, store or sell any personal data. Hmob has no account
 
 Terminal content, session names and the commands you send travel only between the app and your own gateway, encrypted with TLS. The app trusts only the certificate whose fingerprint was in the pairing QR code. We have no access to this traffic.
 
-If you pair through a relay that you deploy in your own cloud account, the same traffic passes through that relay end-to-end encrypted (ChaCha20-Poly1305). The key comes from the pairing QR code and exists only on your iPhone and your host, so the relay sees only ciphertext.
+If you pair through a relay that you deploy in your own cloud account (AWS or Cloudflare), the same traffic passes through that relay end-to-end encrypted (ChaCha20-Poly1305). The key comes from the pairing QR code and exists only on your iPhone and your host, so the relay sees only ciphertext.
 
 The camera is used to scan pairing QR codes, and to take a photo when you choose to send one to an agent. The app sees only the photos you pick and needs no access to your photo library. An image you send goes only to your own gateway, the same way as terminal content; before it leaves your iPhone, the app shrinks it and removes its metadata, including location. The gateway saves it in a private cache folder on your host (by default `~/.cache/herdr-mobile/uploads`, or `~/Library/Caches/herdr-mobile/uploads` on macOS) and deletes images older than 24 hours when the next one arrives. Camera images of QR codes are not stored or sent anywhere.
 
@@ -570,11 +672,11 @@ The Android app works the same way: the same TLS with the pinned certificate, an
 
 While the app is running, it shows notifications itself when an agent needs you or finishes. The Android app shows notifications only this way: it uses no push service, and nothing about notifications leaves the phone.
 
-If you pair through your own relay and allow notifications, the app also sends the push token iOS gives it to that relay, and to nothing else; with a direct connection the token never leaves your iPhone. When an agent needs you, the relay asks Apple's push service, through Amazon SNS in your own cloud account, to notify your iPhone. The relay learns only the push token, whether an agent is blocked or done, and how many; never agent names, output or working directories.
+If you pair through your own relay and allow notifications, the app also sends the push token iOS gives it to that relay, and to nothing else; with a direct connection the token never leaves your iPhone. When an agent needs you, a relay in your AWS account asks Apple's push service, through Amazon SNS in that account, to notify your iPhone. A relay on Cloudflare cannot send push notifications: it answers that push is unavailable and does not keep the token. The relay learns only the push token, whether an agent is blocked or done, and how many; never agent names, output or working directories.
 
 ## Third-party services
 
-Hmob does not include third-party SDKs that collect data. The Android app is built with open-source libraries (AndroidX, CameraX, OkHttp, ZXing and the Termux terminal view) that send nothing anywhere, and it does not use Google Play services. The Android APK is downloaded from this website. The network you choose to reach your gateway, such as Tailscale or WireGuard, is run by you or its provider under their own terms. A relay runs in your own AWS account, under your agreement with AWS. This website is hosted on GitHub Pages; GitHub may log visits under the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+Hmob does not include third-party SDKs that collect data. The Android app is built with open-source libraries (AndroidX, CameraX, OkHttp, ZXing and the Termux terminal view) that send nothing anywhere, and it does not use Google Play services. The Android APK is downloaded from this website. The network you choose to reach your gateway, such as Tailscale or WireGuard, is run by you or its provider under their own terms. A relay runs in your own AWS or Cloudflare account, under your agreement with that provider. This website is hosted on GitHub Pages; GitHub may log visits under the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Children
 
