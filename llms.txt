@@ -13,6 +13,7 @@ The site is available in English, Deutsch, Español, Français, Português (Bras
 - [Cloud server with WireGuard](https://hmob-app.github.io/install/vps-wireguard/): Run the hmob gateway on a Linux cloud server and reach it from your phone through your own WireGuard tunnel.
 - [Any host with a Cloudflare relay](https://hmob-app.github.io/install/cloudflare-relay/): Reach the hmob gateway through a relay you deploy to your own Cloudflare account, on the free plan. No open port, no VPN, on any network.
 - [Download](https://hmob-app.github.io/download/): Hmob for Android (APK) and the hmob gateway for Linux and macOS, with SHA-256 checksums.
+- [Gateway release notes](https://hmob-app.github.io/changelog/): What each version of the hmob gateway added and fixed.
 - [Support](https://hmob-app.github.io/support/): Get help with Hmob.
 - [Privacy policy](https://hmob-app.github.io/privacy/): What the Hmob app and gateway do with your data.
 - [Blog](https://hmob-app.github.io/blog/): Notes on working with herdr and AI coding agents on remote hosts.

@@ -570,6 +570,8 @@ curl -fsSL https://hmob-app.github.io/install.sh | sh -s -- --version v1.0.0
 
 ### Releases
 
+What each version added and fixed: [release notes](/changelog/).
+
 ### Install a downloaded file
 
 Put the tarball and its `SHA256SUMS` in the same directory, then:
@@ -580,6 +582,72 @@ sh install.sh --file ./hmob-<version>-<platform>.tar.gz
 ```
 
 To check a file by hand: `shasum -a 256 hmob-*.tar.gz` (macOS) or `sha256sum hmob-*.tar.gz` (Linux), and compare with `SHA256SUMS`.
+
+---
+
+# Gateway release notes
+
+Source: https://hmob-app.github.io/changelog/
+
+What each version of the hmob gateway added and fixed.
+
+Each release works with every version of the app: an older app keeps working as before, and a newer app hides what an older gateway cannot do. Upgrade with the install command, then run your `hmob install-service …` command again so the service restarts on the new binary (see [Upgrade and uninstall](/install/#upgrade-and-uninstall)). Every version is on the [download page](/download/#gateway).
+
+## 1.3
+
+v1.3.0, 3 December 2026.
+
+### New
+
+- **Open a pane's files on the phone.** The file browser can now fetch any file in the project, not only text and images: PDF, Office and iWork documents (Keynote included), audio and video. Over a direct connection the file streams with resume; through a relay it comes in pieces, and the app asks before a large download. On iPhone and iPad the file opens in Quick Look, with the share menu.
+- **Send documents, not only images.** The compose sheet can attach PDF, Word, Excel and PowerPoint files (the older `.doc`, `.xls` and `.ppt` too) and plain text. Files are recognised by their content. The limit is 20 MB a file (it was 8 MB for images); set `HMOB_UPLOAD_MAX_MB` (1 to 64) on the host to change it.
+- **Smoother scrolling through a relay.** A drag on a pane can send up to 30 scroll steps in one message, instead of one step per round trip.
+
+### Fixes
+
+- `hmob devices` shows when each device was last seen. Devices paired through a relay always showed `never`, and direct ones kept an old time.
+- Changes to the host's device list (pairing, renaming, revoking) are locked against each other, so two at once can no longer undo one another, a revocation included.
+- Starting a new agent:
+  - with herdr older than 0.9.5, the gateway says to upgrade herdr instead of leaving an empty pane behind;
+  - two agents started at the same moment no longer fail over the same name; the second takes the next free one;
+  - when herdr is too slow to create the pane, the empty pane it made later is closed;
+  - through a relay, each device can start at most 2 agents at a time, and a third is told why at once.
+- `hmob add` and `hmob relay run` without a relay now point to the [Cloudflare relay guide](/install/cloudflare-relay/) and the [install page](/install/).
+
+## 1.2
+
+v1.2.2, 2 December 2026 (1.2.0 and 1.2.1: 1 December).
+
+### New
+
+- **Send images to an agent.** Pick a photo or take one in the compose sheet. The phone shrinks it and removes its metadata, location included. The gateway keeps it in a private cache folder on the host and deletes it after 24 hours, and its path goes into your prompt.
+- **Slash commands with suggestions.** Type `/` to see the agent's built-in commands and your own commands and skills from `~/.claude/commands`, `~/.claude/skills`, the project's `.claude/` folder and `~/.codex/prompts`.
+- **Start a new agent from the phone**, from the home screen or inside a project: pick an agent installed on the host and a folder. A folder of an open project gets a new tab there; any other folder gets a project of its own. Inside a project you can also choose a tab or a split. Needs herdr 0.9.5 or later.
+
+### Fixes
+
+- A new agent can start in any folder that exists, not only under your home folder. `/` and credential folders (`.ssh`, `.aws`, …) are still refused, now regardless of upper or lower case, which matters on macOS.
+- An agent that fails to start says why: the error includes the last lines of its screen.
+- Installed agents are found on your login shell's `PATH` (nvm, volta, `npm -g`, …), not only on the service's.
+
+## 1.1
+
+v1.1.0, 30 November 2026.
+
+### Fixes
+
+- **No more lost terminal output.** A fast burst of output, such as a long build log, could lose lines on the way to the phone, through a relay most of all. The program writing it now waits for the phone, as it would over SSH.
+
+## 1.0
+
+v1.0.0, 29 November 2026. The first stable release, alongside Hmob 1.0 on the App Store.
+
+- Pairing by QR code: a one-time code, and the gateway's certificate pinned by its fingerprint.
+- A terminal for each herdr pane, herdr's native views of spaces and panes, and the inbox of agents waiting for approval.
+- The file browser, with previews of text and images.
+- Notifications when an agent needs you or finishes.
+- A direct connection over a private network, or a relay with end-to-end encryption.
+- `hmob install-service` for a launchd agent on macOS or a systemd user service on Linux.
 
 ---
 
