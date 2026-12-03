@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hmob-app.github.io/sitemap-index.xml
+Sitemap: https://hmob.app/sitemap-index.xml

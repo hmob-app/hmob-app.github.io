@@ -1,8 +1,8 @@
 #!/bin/sh
 # Install the hmob gateway for the current user.
 #
-#   curl -fsSL https://hmob-app.github.io/install.sh | sh
-#   curl -fsSL https://hmob-app.github.io/install.sh | sh -s -- --version v1.0.0
+#   curl -fsSL https://hmob.app/install.sh | sh
+#   curl -fsSL https://hmob.app/install.sh | sh -s -- --version v1.0.0
 #   sh install.sh --file hmob-v1.0.0-linux-x86_64.tar.gz   (a tarball you already have)
 #
 # Installs one static binary to ~/.local/bin/hmob. Needs no root, no python3 and
@@ -13,11 +13,11 @@
 #
 # Environment:
 #   HMOB_BINDIR     install directory (default ~/.local/bin)
-#   HMOB_BASE_URL   download site (default https://hmob-app.github.io)
+#   HMOB_BASE_URL   download site (default https://hmob.app)
 
 set -eu
 
-BASE="${HMOB_BASE_URL:-https://hmob-app.github.io}"
+BASE="${HMOB_BASE_URL:-https://hmob.app}"
 BASE="${BASE%/}"
 BINDIR="${HMOB_BINDIR:-$HOME/.local/bin}"
 VERSION=""

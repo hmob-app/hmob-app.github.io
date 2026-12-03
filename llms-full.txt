@@ -1,10 +1,10 @@
 # Hmob
 
-> Hmob is an iPhone, iPad and iPhone Duo app for herdr agent sessions, free on the App Store (https://apps.apple.com/us/app/hmob/id6839903081), with an Android app (Android 10 or later) in beta as a free APK from https://hmob-app.github.io/download/#android. A small self-hosted gateway, hmob, runs on your own Mac or Linux server; the app connects to it over Tailscale or WireGuard, paired once by QR code and pinned to the gateway's certificate, or through a relay you deploy to your own Cloudflare account on the free plan (https://hmob-app.github.io/install/cloudflare-relay/), which sees only end-to-end encrypted messages. There is no Hmob account, server or subscription.
+> Hmob is an iPhone, iPad and iPhone Duo app for herdr agent sessions, free on the App Store (https://apps.apple.com/us/app/hmob/id6839903081), with an Android app (Android 10 or later) in beta as a free APK from https://hmob.app/download/#android. A small self-hosted gateway, hmob, runs on your own Mac or Linux server; the app connects to it over Tailscale or WireGuard, paired once by QR code and pinned to the gateway's certificate, or through a relay you deploy to your own Cloudflare account on the free plan (https://hmob.app/install/cloudflare-relay/), which sees only end-to-end encrypted messages. There is no Hmob account, server or subscription.
 
 # Overview
 
-Source: https://hmob-app.github.io/
+Source: https://hmob.app/
 
 Manage your herdr sessions from your iPhone, iPad, iPhone Duo or Android phone. Self-hosted, no subscription, no account.
 
@@ -75,7 +75,7 @@ Your Mac or cloud server: herdr, your agent sessions, hmob gateway (One binary. 
 ## Install in one line
 
 ```sh
-curl -fsSL https://hmob-app.github.io/install.sh | sh
+curl -fsSL https://hmob.app/install.sh | sh
 ```
 
 Then follow the guide for your setup: [Mac with Tailscale](/install/mac-tailscale/), [cloud server with Tailscale](/install/vps-tailscale/), [cloud server with WireGuard](/install/vps-wireguard/) or [a Cloudflare relay](/install/cloudflare-relay/).
@@ -90,7 +90,7 @@ Hmob is an independent project and is not affiliated with herdr.
 
 # Choose a setup
 
-Source: https://hmob-app.github.io/install/
+Source: https://hmob.app/install/
 
 Pick how your phone reaches the hmob gateway.
 
@@ -111,7 +111,7 @@ The hmob gateway runs next to [herdr](https://herdr.dev) on the machine that hos
 2. **Install the gateway**:
 
    ```sh
-   curl -fsSL https://hmob-app.github.io/install.sh | sh
+   curl -fsSL https://hmob.app/install.sh | sh
    ```
 
    The script picks the binary for your platform, verifies it against the release's `SHA256SUMS` and installs it to `~/.local/bin/hmob`. It needs no root.
@@ -148,7 +148,7 @@ rm -r ~/.config/herdr-mobile      # pairing state and certificates
 
 # Mac with Tailscale
 
-Source: https://hmob-app.github.io/install/mac-tailscale/
+Source: https://hmob.app/install/mac-tailscale/
 
 Run the hmob gateway on your Mac and reach it from your phone over Tailscale.
 
@@ -163,7 +163,7 @@ Your Mac runs herdr and the hmob gateway. Your phone reaches the gateway over yo
 ## 1. Install the gateway
 
 ```sh
-curl -fsSL https://hmob-app.github.io/install.sh | sh
+curl -fsSL https://hmob.app/install.sh | sh
 ```
 
 If the script says `~/.local/bin` is not on your `PATH`, add it (for zsh):
@@ -222,7 +222,7 @@ The phone can only reach the gateway while the Mac is awake and online. For long
 
 # Cloud server with Tailscale
 
-Source: https://hmob-app.github.io/install/vps-tailscale/
+Source: https://hmob.app/install/vps-tailscale/
 
 Run the hmob gateway on a Linux cloud server and reach it from your phone over Tailscale.
 
@@ -248,7 +248,7 @@ echo "$TS_IP"                # 100.x.y.z
 As the user who runs herdr (not root):
 
 ```sh
-curl -fsSL https://hmob-app.github.io/install.sh | sh
+curl -fsSL https://hmob.app/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"    # if the script says it is not on PATH
 ```
 
@@ -292,7 +292,7 @@ Keep TCP 8443 closed to the internet; Tailscale carries the traffic. Tailscale c
 
 # Cloud server with WireGuard
 
-Source: https://hmob-app.github.io/install/vps-wireguard/
+Source: https://hmob.app/install/vps-wireguard/
 
 Run the hmob gateway on a Linux cloud server and reach it from your phone through your own WireGuard tunnel.
 
@@ -393,7 +393,7 @@ sudo rm /etc/wireguard/phone.conf /etc/wireguard/phone.key
 As the user who runs herdr (not root):
 
 ```sh
-curl -fsSL https://hmob-app.github.io/install.sh | sh
+curl -fsSL https://hmob.app/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"    # if the script says it is not on PATH
 hmob install-service --bind 10.8.0.1
 ss -ltn | grep 8443                     # only 10.8.0.1:8443
@@ -431,7 +431,7 @@ Rule-based clients send private address ranges such as `10.0.0.0/8` outside thei
 
 # Any host with a Cloudflare relay
 
-Source: https://hmob-app.github.io/install/cloudflare-relay/
+Source: https://hmob.app/install/cloudflare-relay/
 
 Reach the hmob gateway through a relay you deploy to your own Cloudflare account, on the free plan. No open port, no VPN, on any network.
 
@@ -458,7 +458,7 @@ Choose it when you cannot or do not want to install Tailscale or WireGuard on th
 ## 1. Install the gateway
 
 ```sh
-curl -fsSL https://hmob-app.github.io/install.sh | sh
+curl -fsSL https://hmob.app/install.sh | sh
 ```
 
 ## 2. Sign in to Cloudflare
@@ -530,7 +530,7 @@ Several of your own hosts can share one relay; the [relay's README](https://gith
 
 # Download
 
-Source: https://hmob-app.github.io/download/
+Source: https://hmob.app/download/
 
 Hmob for Android (APK) and the hmob gateway for Linux and macOS, with SHA-256 checksums.
 
@@ -563,9 +563,9 @@ Compare the file with the SHA-256 above: `sha256sum hmob-android-*.apk` (Linux),
 The easiest way to install or upgrade is the install script. It picks the right file for your machine and checks it against `SHA256SUMS` before installing:
 
 ```sh
-curl -fsSL https://hmob-app.github.io/install.sh | sh
+curl -fsSL https://hmob.app/install.sh | sh
 # a specific version:
-curl -fsSL https://hmob-app.github.io/install.sh | sh -s -- --version v1.0.0
+curl -fsSL https://hmob.app/install.sh | sh -s -- --version v1.0.0
 ```
 
 ### Releases
@@ -577,7 +577,7 @@ What each version added and fixed: [release notes](/changelog/).
 Put the tarball and its `SHA256SUMS` in the same directory, then:
 
 ```sh
-curl -fsSLO https://hmob-app.github.io/install.sh
+curl -fsSLO https://hmob.app/install.sh
 sh install.sh --file ./hmob-<version>-<platform>.tar.gz
 ```
 
@@ -587,7 +587,7 @@ To check a file by hand: `shasum -a 256 hmob-*.tar.gz` (macOS) or `sha256sum hmo
 
 # Gateway release notes
 
-Source: https://hmob-app.github.io/changelog/
+Source: https://hmob.app/changelog/
 
 What each version of the hmob gateway added and fixed.
 
@@ -653,7 +653,7 @@ v1.0.0, 29 November 2026. The first stable release, alongside Hmob 1.0 on the Ap
 
 # Support
 
-Source: https://hmob-app.github.io/support/
+Source: https://hmob.app/support/
 
 Get help with Hmob.
 
@@ -704,7 +704,7 @@ macOS on Apple silicon, and Linux on x86_64 or aarch64. See [Choose a setup](/in
 
 # Privacy policy
 
-Source: https://hmob-app.github.io/privacy/
+Source: https://hmob.app/privacy/
 
 What the Hmob app and gateway do with your data.
 
@@ -758,7 +758,7 @@ We will update this page if this policy changes. Questions: open an issue at [gi
 
 # Blog
 
-Source: https://hmob-app.github.io/blog/
+Source: https://hmob.app/blog/
 
 Notes on working with herdr and AI coding agents on remote hosts.
 
@@ -768,7 +768,7 @@ Notes on working with herdr and AI coding agents on remote hosts.
 
 # Hmob for Android, now in beta
 
-Source: https://hmob-app.github.io/blog/hmob-for-android-beta/
+Source: https://hmob.app/blog/hmob-for-android-beta/
 
 Hmob now runs on Android 10 and later. The beta is a free APK from this site, pairs with the same self-hosted gateway, and covers the terminal, the key bar, the inbox and the file browser. Here is what is in it, what is not yet, and how to install it.
 
@@ -821,7 +821,7 @@ hmob pair --url https://<private address>:8443
 Then tap **Scan pairing QR code** in the app. The phone reaches the gateway over Tailscale or WireGuard, exactly like an iPhone: install the [Tailscale](https://play.google.com/store/apps/details?id=com.tailscale.ipn) or [WireGuard](https://play.google.com/store/apps/details?id=com.wireguard.android) app on Android and follow the [setup guide](/install/) for your host. If you have not installed the gateway yet, it is one line:
 
 ```sh
-curl -fsSL https://hmob-app.github.io/install.sh | sh
+curl -fsSL https://hmob.app/install.sh | sh
 ```
 
 ## What stays on the phone
@@ -840,7 +840,7 @@ It is a beta: some things will not work as they should, on some phones more than
 
 # Open a cloud host's files on your Mac from herdr
 
-Source: https://hmob-app.github.io/blog/open-remote-files-on-your-mac/
+Source: https://hmob.app/blog/open-remote-files-on-your-mac/
 
 Your agents run on a remote Linux host and write PDFs, slide decks, spreadsheets, images and videos. herdr-open sends them over SSH to your Mac and opens them in Preview, Keynote, Excel or QuickTime, as if they were local.
 
