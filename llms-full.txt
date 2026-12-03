@@ -50,7 +50,7 @@ The gateway is one binary on your own Mac or Linux server. No Hmob account, no H
 Reach the gateway over Tailscale or WireGuard. Pair once with a QR code; the app then trusts only your gateway's certificate.
 
 ### iPhone, iPad, iPhone Duo and Android, 10 languages
-Split View and Stage Manager on iPad. On iPhone Duo the inner display gets the roomier layout, and the key rows keep clear of the fold. English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어 and Chinese. On Android 10 or later as a beta, without lock-screen notifications and sending images yet.
+Split View and Stage Manager on iPad. On iPhone Duo the inner display gets the roomier layout, and the key rows keep clear of the fold. English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어 and Chinese. On Android 10 or later as a beta; some iPhone features are not there yet ([see which](/blog/hmob-for-android-beta/)).
 
 ## Made for iPad too
 
@@ -516,7 +516,7 @@ On the host, run `hmob devices` to list paired devices and `hmob devices --revok
 
 **Where do I get the app?**
 On the App Store: [Hmob](https://apps.apple.com/us/app/hmob/id6839903081). It is free, and the same app runs on iPhone, iPad and iPhone Duo. It is not available in mainland China.
-For Android 10 or later, download the APK from the [download page](/download/#android). The Android app is a free beta: lock-screen notifications and sending images are not there yet.
+For Android 10 or later, download the APK from the [download page](/download/#android). The Android app is a free beta, and some iPhone features are not there yet: [see what is in the beta](/blog/hmob-for-android-beta/).
 
 **Can I try it without a host?**
 Yes. On the pairing screen, tap **Try the demo (no host needed)**. The demo runs entirely on your phone, with a pretend host and agents, and uses no network.
