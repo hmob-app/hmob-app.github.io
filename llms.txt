@@ -6,19 +6,19 @@ The site is available in English, Deutsch, Español, Français, Português (Bras
 
 ## Docs
 
-- [Overview](https://hmob.app/): Manage your herdr sessions from your iPhone, iPad, iPhone Duo or Android phone. Self-hosted, no subscription, no account.
-- [Choose a setup](https://hmob.app/install/): Pick how your phone reaches the hmob gateway.
+- [Overview](https://hmob.app/): Answer Claude Code, Codex and the other agents in your herdr sessions from your iPhone, iPad or Android phone. Self-hosted gateway, no SSH keys, no account.
+- [Choose a setup](https://hmob.app/install/): Set up the hmob gateway next to herdr on your Mac or Linux server and reach it from your phone over Tailscale, WireGuard or your own Cloudflare relay.
 - [Mac with Tailscale](https://hmob.app/install/mac-tailscale/): Run the hmob gateway on your Mac and reach it from your phone over Tailscale.
 - [Cloud server with Tailscale](https://hmob.app/install/vps-tailscale/): Run the hmob gateway on a Linux cloud server and reach it from your phone over Tailscale.
 - [Cloud server with WireGuard](https://hmob.app/install/vps-wireguard/): Run the hmob gateway on a Linux cloud server and reach it from your phone through your own WireGuard tunnel.
 - [Any host with a Cloudflare relay](https://hmob.app/install/cloudflare-relay/): Reach the hmob gateway through a relay you deploy to your own Cloudflare account, on the free plan. No open port, no VPN, on any network.
-- [Download](https://hmob.app/download/): Hmob for Android (APK) and the hmob gateway for Linux and macOS, with SHA-256 checksums.
+- [Download](https://hmob.app/download/): Hmob for iPhone and iPad on the App Store, the Android beta APK, and the hmob gateway for macOS and Linux, each with its SHA-256 checksum.
 - [Gateway release notes](https://hmob.app/changelog/): What each version of the hmob gateway added and fixed.
-- [Support](https://hmob.app/support/): Get help with Hmob.
+- [Support](https://hmob.app/support/): Hmob questions and answers: accounts, supported hosts, gateway versions, pairing more devices, locking out a lost phone, and how to report a problem.
 - [Privacy policy](https://hmob.app/privacy/): What the Hmob app and gateway do with your data.
 - [Blog](https://hmob.app/blog/): Notes on working with herdr and AI coding agents on remote hosts.
-- [Hmob for Android, now in beta](https://hmob.app/blog/hmob-for-android-beta/): Hmob now runs on Android 10 and later. The beta is a free APK from this site, pairs with the same self-hosted gateway, and covers the terminal, the key bar, the inbox and the file browser. Here is what is in it, what is not yet, and how to install it.
-- [Open a cloud host's files on your Mac from herdr](https://hmob.app/blog/open-remote-files-on-your-mac/): Your agents run on a remote Linux host and write PDFs, slide decks, spreadsheets, images and videos. herdr-open sends them over SSH to your Mac and opens them in Preview, Keynote, Excel or QuickTime, as if they were local.
+- [Hmob for Android, now in beta](https://hmob.app/blog/hmob-for-android-beta/): Hmob now runs on Android 10 and later: a free beta APK that pairs with the same self-hosted gateway. What is in it, what is not yet, and how to install it.
+- [Open a cloud host's files on your Mac from herdr](https://hmob.app/blog/open-remote-files-on-your-mac/): Agents on a remote Linux host write PDFs, slides, spreadsheets and videos. herdr-open sends them over SSH to your Mac and opens them as if they were local.
 
 ## Optional
 
