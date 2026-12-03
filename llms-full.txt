@@ -68,10 +68,12 @@ Split View, Stage Manager and every orientation, with the spaces rail beside the
 | Shows herdr spaces, panes and agent status | Yes, as native views | No, a plain terminal | Only the vendor's own agent |
 | Terminal content passes through a third-party server | No; your own relay sees only ciphertext | No | Yes, the vendor's relay |
 | Account or subscription | None | Often a subscription | Required |
-| Set up on the host | One binary, then scan a QR code | An SSH server and keys | The vendor's CLI and a sign-in |
-| Port open to the internet | None (Tailscale, WireGuard or a relay) | SSH, unless you add a VPN | None |
+| Set up on the host | One binary, then scan a QR code | An SSH server, with keys or a password | The vendor's CLI and a sign-in |
+| Port open to the internet | None with Tailscale or a relay; only the WireGuard UDP port with WireGuard | SSH, unless you add a VPN | None |
 
 ## How it works
+
+Hmob has two parts. The hmob gateway is one binary that runs next to herdr on your Mac (Apple silicon) or Linux server (x86_64 or aarch64). The Hmob app on your iPhone, iPad, iPhone Duo or Android phone connects to it over Tailscale, WireGuard or a relay in your own Cloudflare account, after you pair once by scanning a QR code. Your terminal content goes only between your phone and your host: a relay sees only end-to-end encrypted messages.
 
 Your Mac or cloud server: herdr, your agent sessions, hmob gateway (One binary. TLS and a one-time pairing code.) ⇄ Tailscale, WireGuard or a relay ⇄ iPhone, iPad, iPhone Duo or Android: Hmob app (Scan the QR code once; from then on it trusts only your gateway’s certificate.)
 
@@ -98,6 +100,8 @@ Source: https://hmob.app/install/
 Set up the hmob gateway next to herdr on your Mac or Linux server and reach it from your phone over Tailscale, WireGuard or your own Cloudflare relay.
 
 The hmob gateway runs next to [herdr](https://herdr.dev) on the machine that hosts your sessions. Your iPhone, iPad or Android phone connects to it over a private network, or through a relay you deploy yourself, so the gateway never listens on the public internet.
+
+Hmob needs herdr: the gateway reads the herdr sessions on its host, so every agent you run in a herdr pane, such as Claude Code or Codex, shows up in the app. No SSH server or SSH keys are involved.
 
 | Where herdr runs | Network | Guide |
 |---|---|---|
@@ -672,35 +676,61 @@ Remove host names, IP addresses and anything else you consider private before po
 
 ## Frequently asked questions
 
-**Do I need an account?**
+### Do I need an account?
+
 No. There is no Hmob account and no Hmob server. The app talks only to the gateway you install.
 
-**Is there a subscription?**
-No.
+### Is there a subscription?
 
-**Why does the app need the camera?**
+No. The app, the Android beta and the gateway are free, and there is no account. The only costs are the ones you choose for your own host and network, such as a cloud server; Tailscale's free personal plan and Cloudflare's free plan are enough.
+
+### Which coding agents work with Hmob?
+
+Any agent that runs in a herdr pane, such as Claude Code or Codex. The app shows the pane's terminal, so you can answer whatever the agent asks. herdr reports each agent's status, and Hmob puts the blocked and finished ones first. Slash-command suggestions cover the built-in commands of Claude Code and Codex, plus the custom commands and skills on your host.
+
+### Do I need herdr? Does Hmob work with the Herdr app?
+
+Yes, you need herdr: the gateway reads the sessions of the herdr on its host, so shells and tmux sessions outside herdr do not appear. Hmob works with herdr TUI sessions and with the Herdr app. Starting a new agent from the phone works in herdr TUI sessions.
+
+### Do I need SSH or an open port?
+
+No SSH server and no SSH keys: the app talks to the gateway, not to a shell. The gateway never listens on the public internet. With Tailscale it listens on the host's Tailscale address; with a Cloudflare relay the host and the phone both dial out, so nothing is opened. With WireGuard the host opens only WireGuard's UDP port and nothing for hmob.
+
+### How is Hmob different from SSH terminal apps and cloud remote-control apps?
+
+An SSH terminal app gives you a plain shell: it needs an SSH server with keys or a password, and it does not know herdr's spaces, panes or agent status. A cloud remote-control app works with its vendor's own agent, needs a sign-in, and passes your session through the vendor's servers. Hmob shows herdr's spaces, panes and every agent's status as native views, connects only to your own gateway, and has no account or subscription.
+
+### Why does the app need the camera?
+
 To scan the pairing QR code shown by `hmob pair`, and to take a photo when you choose to send one to an agent. Picking an image from Photos needs no photo library permission.
 
-**Which features need a newer gateway?**
+### Which features need a newer gateway?
+
 Sending images, slash commands from the host and starting a new agent need hmob 1.2 or later on the host; starting an agent also needs herdr 0.9.5 or later. Any app version works with any gateway version: with an older gateway the image button asks you to update hmob, the slash list shows only the built-in commands, and the option to start an agent is not shown. To upgrade, run the install command again (see [Choose a setup](/install/)).
 
-**I lost my phone. How do I lock it out?**
+### I lost my phone. How do I lock it out?
+
 On the host, run `hmob devices` to list paired devices and `hmob devices --revoke <id>` to remove one. A revoked device can no longer connect.
 
-**Where do I get the app?**
+### Where do I get the app?
+
 On the App Store: [Hmob](https://apps.apple.com/us/app/hmob/id6839903081). It is free, and the same app runs on iPhone, iPad and iPhone Duo. It is not available in mainland China.
 For Android 10 or later, download the APK from the [download page](/download/#android). The Android app is a free beta, and some iPhone features are not there yet: [see what is in the beta](/blog/hmob-for-android-beta/).
 
-**Can I try it without a host?**
+### Can I try it without a host?
+
 Yes. On the pairing screen, tap **Try the demo (no host needed)**. The demo runs entirely on your phone, with a pretend host and agents, and uses no network.
 
-**Does Hmob work on iPhone Duo?**
+### Does Hmob work on iPhone Duo?
+
 Yes. On the inner display Hmob uses the roomier layout it has on iPad; on the outer display it uses the iPhone layout. When the fold divides the screen, the key rows split their keys either side of it.
 
-**Can I pair more than one device?**
+### Can I pair more than one device?
+
 Yes. Run `hmob pair` again for each device, or `hmob add` with a relay.
 
-**Which hosts are supported?**
+### Which hosts are supported?
+
 macOS on Apple silicon, and Linux on x86_64 or aarch64. See [Choose a setup](/install/).
 
 ---
