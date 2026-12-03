@@ -596,6 +596,78 @@ Notes on working with herdr and AI coding agents on remote hosts.
 
 ---
 
+# Hmob for Android, now in beta
+
+Source: https://hmob-app.github.io/blog/hmob-for-android-beta/
+
+Hmob now runs on Android 10 and later. The beta is a free APK from this site, pairs with the same self-hosted gateway, and covers the terminal, the key bar, the inbox and the file browser. Here is what is in it, what is not yet, and how to install it.
+
+Until now, answering your herdr agents from your phone meant an iPhone or an iPad. Today Hmob for Android 1.2.0 is out as a beta, for Android 10 and later. It is free, it is a signed APK on our [download page](/download/#android), and it talks to the same `hmob` gateway you may already run next to herdr. Nothing changes on the host: pair the Android phone the way you paired the iPhone, with `hmob pair` and a QR code.
+
+It is a native app, written in Kotlin with Jetpack Compose. The terminal is the terminal component of [Termux](https://github.com/termux/termux-app), connected to a pane on your host instead of a local shell.
+
+## What is in the beta
+
+- **A real terminal for each pane.** Wide characters line up correctly, and input methods compose text, Chinese included, before it is sent.
+- **A key bar for agent work.** Ctrl-C, Esc, sticky Ctrl and Alt, Tab, an arrow row with Shift, Home and End, and the herdr chords (`^B` then `c`, `w`, `g`, `z`, `x`, `q`).
+- **The inbox.** Agents waiting for approval are listed in one place; tap **Allow** or **Deny** without opening the pane.
+- **Jump.** A tree of your sessions, tabs and panes, with each agent's status, to go straight to the one you want. A single pane can fill the screen.
+- **Long prompts.** Write up to 32 KB of text in a compose field and send it to the pane in one go.
+- **Files.** Browse the project's directories on the host and preview text and images.
+- **Notifications** when an agent needs you or finishes, while the app is open and connected.
+- **Several hosts**, each paired by scanning, by typing the code, or by opening a pairing link (the app asks before it connects).
+- **Direct or relay.** A direct connection pins the gateway's certificate from the QR code. Through a relay you deploy yourself, the app uses the same end-to-end encryption as on iPhone, so the relay only ever sees ciphertext.
+- **The demo.** Tap **Try the demo (no host needed)** to see the whole flow with a pretend host and agents, on the phone, with no network.
+- **Ten languages**, the same as the iPhone app.
+
+## Not there yet
+
+These are on iPhone and iPad but not yet on Android:
+
+- Notifications on the lock screen while the app is closed.
+- Sending a screenshot or photo to an agent.
+- Slash-command suggestions as you type, and starting a new agent from the phone.
+- herdr's native views of spaces and panes; Android shows each pane as a terminal instead.
+- Wake-on-LAN.
+
+Until they arrive, the terminal view does the job: type the slash command, or start the agent in a pane yourself.
+
+## Install it
+
+1. On the phone, open the [download page](/download/#android) and tap **Download the APK** (about 5 MB).
+2. Open the file. The first time, Android asks you to allow your browser to install apps: tap **Settings**, turn on **Allow from this source**, then go back.
+3. Tap **Install**. Google Play Protect may not recognise the developer, because the app is not from Google Play; tap **More details**, then **Install anyway**.
+
+Some phones add a step. Xiaomi, Redmi and POCO scan the file first; let the scan finish. Huawei and Honor block apps from outside their store while **Pure mode** is on. The download page has the details, the APK's SHA-256 and the signing certificate's fingerprint, so you can check the file with `sha256sum` and `apksigner verify --print-certs` before you install it. Every release is signed with the same certificate, so a new version installs over the old one and keeps your paired hosts.
+
+## Pair it
+
+On the host, as the user who runs herdr:
+
+```sh
+hmob pair --url https://<private address>:8443
+```
+
+Then tap **Scan pairing QR code** in the app. The phone reaches the gateway over Tailscale or WireGuard, exactly like an iPhone: install the [Tailscale](https://play.google.com/store/apps/details?id=com.tailscale.ipn) or [WireGuard](https://play.google.com/store/apps/details?id=com.wireguard.android) app on Android and follow the [setup guide](/install/) for your host. If you have not installed the gateway yet, it is one line:
+
+```sh
+curl -fsSL https://hmob-app.github.io/install.sh | sh
+```
+
+## What stays on the phone
+
+- Pairing credentials are encrypted with a key in the Android Keystore that never leaves the phone. They are excluded from Android backups and from transfers to a new phone.
+- The app does not use Google Play services. QR codes are decoded on the phone from the camera frames, which are not stored or sent anywhere, and the camera is only used while you scan.
+- Notifications come from the app itself; no push service is involved and nothing about them leaves the phone.
+
+The [privacy policy](/privacy/) has the full picture for both apps.
+
+## Tell us what breaks
+
+It is a beta: some things will not work as they should, on some phones more than others. If you hit a problem, [open an issue](https://github.com/hmob-app/support/issues/new/choose) and pick **Android (beta APK)** as the app. Leave out host names, IP addresses, and above all any pairing QR code or link.
+
+---
+
 # Open a cloud host's files on your Mac from herdr
 
 Source: https://hmob-app.github.io/blog/open-remote-files-on-your-mac/
@@ -813,4 +885,4 @@ On macOS your terminal must send Option as Alt for these to reach herdr. In Ghos
 
 ## Away from the Mac
 
-herdr-open is for when you sit at your Mac. When you step away, [Hmob](/) is an iPhone and iPad app for the same herdr sessions, talking to a small gateway you host yourself, so you can keep an eye on your agents and answer them from your phone.
+herdr-open is for when you sit at your Mac. When you step away, [Hmob](/) is an iPhone, iPad and Android app for the same herdr sessions, talking to a small gateway you host yourself, so you can keep an eye on your agents and answer them from your phone.
