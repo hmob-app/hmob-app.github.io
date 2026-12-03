@@ -713,11 +713,11 @@ What the Hmob app and gateway do with your data.
 
 _Last updated: 3 December 2026_
 
-Hmob consists of an iOS app, an Android app and a gateway program that you install on your own computer or server. This policy covers all three.
+Hmob consists of an iOS app, an Android app and a gateway program that you install on your own computer or server. This policy covers all three, and this website.
 
 ## The short version
 
-We do not collect, receive, store or sell any personal data. Hmob has no accounts, no analytics, no advertising and no tracking. The app connects only to the hosts you pair it with: your own gateway, directly or through a relay you deploy yourself.
+The apps and the gateway collect no personal data: no accounts, no analytics, no advertising and no tracking. The app connects only to the hosts you pair it with: your own gateway, directly or through a relay you deploy yourself. This website counts visits with Google Analytics and Cloudflare Web Analytics; see [This website](#this-website). We do not sell any data.
 
 ## What stays on your iPhone
 
@@ -748,6 +748,13 @@ If you pair through your own relay and allow notifications, the app also sends t
 ## Third-party services
 
 Hmob does not include third-party SDKs that collect data. The Android app is built with open-source libraries (AndroidX, CameraX, OkHttp, ZXing and the Termux terminal view) that send nothing anywhere, and it does not use Google Play services. The Android APK is downloaded from this website. The network you choose to reach your gateway, such as Tailscale or WireGuard, is run by you or its provider under their own terms. A relay runs in your own AWS or Cloudflare account, under your agreement with that provider. This website is hosted on GitHub Pages; GitHub may log visits under the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+
+## This website
+
+To see how many people visit and which pages help them, this website uses two analytics services. Nothing on this website is linked to the apps or to your gateway.
+
+- **Google Analytics** receives the page you open, the page you came from, your browser, device type, screen size and language, your approximate location (country and city, derived from your IP address, which Google Analytics does not store), and three actions: opening the App Store page, downloading the Android APK and copying the install command. It sets first-party cookies (`_ga`, `_ga_*`) to tell repeat visits apart. Visitors in the European Economic Area, the United Kingdom and Switzerland get no cookies: Google receives only cookieless signals without an identifier. Advertising features and Google signals are turned off. The data is kept for 14 months. See [how Google uses this information](https://policies.google.com/technologies/partner-sites); you can opt out with the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout) or any content blocker.
+- **Cloudflare Web Analytics** counts page views and page load times without cookies and without identifying visitors, under the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/).
 
 ## Children
 
