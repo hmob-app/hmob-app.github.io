@@ -1,18 +1,18 @@
 # Hmob
 
-> Hmob is an iPhone, iPad and iPhone Duo app for herdr agent sessions, free on the App Store (https://apps.apple.com/us/app/hmob/id6839903081). A small self-hosted gateway, hmob, runs on your own Mac or Linux server; the app connects straight to it over Tailscale or WireGuard, paired once by QR code and pinned to the gateway's certificate. There is no Hmob account, server or subscription.
+> Hmob is an iPhone, iPad and iPhone Duo app for herdr agent sessions, free on the App Store (https://apps.apple.com/us/app/hmob/id6839903081), with an Android app (Android 10 or later) in beta as a free APK from https://hmob-app.github.io/download/#android. A small self-hosted gateway, hmob, runs on your own Mac or Linux server; the app connects straight to it over Tailscale or WireGuard, paired once by QR code and pinned to the gateway's certificate. There is no Hmob account, server or subscription.
 
 # Overview
 
 Source: https://hmob-app.github.io/
 
-Manage your herdr sessions from your iPhone, iPad or iPhone Duo. Self-hosted, no subscription, no account.
+Manage your herdr sessions from your iPhone, iPad, iPhone Duo or Android phone. Self-hosted, no subscription, no account.
 
 Answer your agents from your phone.
 
-Your herdr agent sessions, on your iPhone, iPad or iPhone Duo. A small gateway runs on your own Mac or server; the app connects straight to it.
+Your herdr agent sessions, on your iPhone, iPad, iPhone Duo or Android phone. A small gateway runs on your own Mac or server; the app connects straight to it.
 
-Free on the App Store, for iPhone, iPad and iPhone Duo.
+Free on the App Store, for iPhone, iPad and iPhone Duo. The Android app is a free beta.
 
 ## When an agent needs you
 ### Find the agent that needs you.
@@ -49,8 +49,8 @@ The gateway is one binary on your own Mac or Linux server. No Hmob account, no H
 ### No open port, no SSH keys
 Reach the gateway over Tailscale or WireGuard. Pair once with a QR code; the app then trusts only your gateway's certificate.
 
-### iPhone, iPad and iPhone Duo, 10 languages
-Split View and Stage Manager on iPad. On iPhone Duo the inner display gets the roomier layout, and the key rows keep clear of the fold. English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어 and Chinese.
+### iPhone, iPad, iPhone Duo and Android, 10 languages
+Split View and Stage Manager on iPad. On iPhone Duo the inner display gets the roomier layout, and the key rows keep clear of the fold. English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어 and Chinese. On Android 10 or later as a beta, without lock-screen notifications and sending images yet.
 
 ## Made for iPad too
 
@@ -70,7 +70,7 @@ Split View, Stage Manager and every orientation, with the spaces rail beside the
 
 ## How it works
 
-Your Mac or cloud server: herdr, your agent sessions, hmob gateway (One binary. TLS and a one-time pairing code.) ⇄ Tailscale or WireGuard ⇄ iPhone, iPad or iPhone Duo: Hmob app (Scan the QR code once; from then on it trusts only your gateway’s certificate.)
+Your Mac or cloud server: herdr, your agent sessions, hmob gateway (One binary. TLS and a one-time pairing code.) ⇄ Tailscale or WireGuard ⇄ iPhone, iPad, iPhone Duo or Android: Hmob app (Scan the QR code once; from then on it trusts only your gateway’s certificate.)
 
 ## Install in one line
 
@@ -92,9 +92,9 @@ Hmob is an independent project and is not affiliated with herdr.
 
 Source: https://hmob-app.github.io/install/
 
-Pick how your iPhone reaches the hmob gateway.
+Pick how your phone reaches the hmob gateway.
 
-The hmob gateway runs next to [herdr](https://herdr.dev) on the machine that hosts your sessions. Your iPhone connects to it over a private network, so the gateway never listens on the public internet.
+The hmob gateway runs next to [herdr](https://herdr.dev) on the machine that hosts your sessions. Your iPhone, iPad or Android phone connects to it over a private network, so the gateway never listens on the public internet.
 
 | Where herdr runs | Network | Guide |
 |---|---|---|
@@ -147,15 +147,15 @@ rm -r ~/.config/herdr-mobile      # pairing state and certificates
 
 Source: https://hmob-app.github.io/install/mac-tailscale/
 
-Run the hmob gateway on your Mac and reach it from your iPhone over Tailscale.
+Run the hmob gateway on your Mac and reach it from your phone over Tailscale.
 
-Your Mac runs herdr and the hmob gateway. Your iPhone reaches the gateway over your tailnet, so nothing is exposed to your local network or the internet.
+Your Mac runs herdr and the hmob gateway. Your phone reaches the gateway over your tailnet, so nothing is exposed to your local network or the internet.
 
 ## Before you start
 
 - A Mac with Apple silicon, with [herdr](https://herdr.dev) installed.
-- [Tailscale](https://tailscale.com/download) on the Mac **and** on the iPhone, both signed in to the same tailnet.
-- The Hmob app on the iPhone.
+- [Tailscale](https://tailscale.com/download) on the Mac **and** on the phone, both signed in to the same tailnet.
+- The Hmob app on the phone: from the App Store on iPhone and iPad, or the [Android APK](/download/#android).
 
 ## 1. Install the gateway
 
@@ -191,13 +191,13 @@ hmob status
 
 This installs a launchd agent that starts at login and restarts if it stops. Logs go to `~/Library/Logs/`.
 
-## 4. Pair your iPhone
+## 4. Pair your phone
 
 ```sh
 hmob pair --url "https://$TS_IP:8443"
 ```
 
-With Tailscale turned on in the iPhone, open the Hmob app, tap **Scan pairing QR code** and scan the code in your terminal. The code is valid for 5 minutes and can be used once.
+With Tailscale turned on in the phone, open the Hmob app, tap **Scan pairing QR code** and scan the code in your terminal. The code is valid for 5 minutes and can be used once.
 
 :::note[Why the IP address?]
 The gateway uses a self-signed certificate, which the app trusts through the fingerprint in the QR code. iOS applies extra system trust checks to host names, but not to IP addresses, so pairing by the Tailscale IP works without a publicly trusted certificate.
@@ -205,13 +205,13 @@ The gateway uses a self-signed certificate, which the app trusts through the fin
 
 ## Keep the Mac reachable
 
-The iPhone can only reach the gateway while the Mac is awake and online. For long agent runs, prevent sleep while on power (**System Settings → Battery → Options**, or **Energy** on a desktop Mac), or run `caffeinate -s` in a terminal.
+The phone can only reach the gateway while the Mac is awake and online. For long agent runs, prevent sleep while on power (**System Settings → Battery → Options**, or **Energy** on a desktop Mac), or run `caffeinate -s` in a terminal.
 
 ## Troubleshooting
 
 | Symptom | Check |
 |---|---|
-| Pairing times out | Tailscale is on in the iPhone; `hmob status` shows the service running; `"$TS" ping <iphone-name>` reaches the phone. |
+| Pairing times out | Tailscale is on in the phone; `hmob status` shows the service running; `"$TS" ping <phone-name>` reaches the phone. |
 | "A TLS error caused the secure connection to fail" | You entered the address by hand, or paired by host name. Pair again by scanning a QR code made with `--url https://$TS_IP:8443`. |
 | Terminals open a plain shell | herdr is not found. Reinstall the service after installing herdr: `hmob install-service --bind "$TS_IP"`. |
 
@@ -221,15 +221,15 @@ The iPhone can only reach the gateway while the Mac is awake and online. For lon
 
 Source: https://hmob-app.github.io/install/vps-tailscale/
 
-Run the hmob gateway on a Linux cloud server and reach it from your iPhone over Tailscale.
+Run the hmob gateway on a Linux cloud server and reach it from your phone over Tailscale.
 
-Your cloud server (EC2, a VPS, any Linux machine) runs herdr and the hmob gateway. Your iPhone reaches it over your tailnet. The server needs **no inbound port** for hmob: no security group or firewall rule to open.
+Your cloud server (EC2, a VPS, any Linux machine) runs herdr and the hmob gateway. Your phone reaches it over your tailnet. The server needs **no inbound port** for hmob: no security group or firewall rule to open.
 
 ## Before you start
 
 - A Linux server (x86_64 or aarch64) with [herdr](https://herdr.dev) installed, and SSH access to it.
-- [Tailscale](https://tailscale.com/download) on the iPhone, signed in.
-- The Hmob app on the iPhone.
+- [Tailscale](https://tailscale.com/download) on the phone, signed in.
+- The Hmob app on the phone: from the App Store on iPhone and iPad, or the [Android APK](/download/#android).
 
 ## 1. Join the server to your tailnet
 
@@ -261,13 +261,13 @@ ss -ltn | grep 8443          # only 100.x.y.z:8443
 
 This installs a systemd user service and enables lingering, so it runs at boot without you logging in. Follow its log with `journalctl --user -u hmob -f`.
 
-## 4. Pair your iPhone
+## 4. Pair your phone
 
 ```sh
 hmob pair --url "https://$TS_IP:8443"
 ```
 
-With Tailscale on in the iPhone, open the Hmob app, tap **Scan pairing QR code** and scan the code in your SSH terminal. The code is valid for 5 minutes and can be used once.
+With Tailscale on in the phone, open the Hmob app, tap **Scan pairing QR code** and scan the code in your SSH terminal. The code is valid for 5 minutes and can be used once.
 
 :::note[Why the IP address?]
 The gateway uses a self-signed certificate, which the app trusts through the fingerprint in the QR code. iOS applies extra system trust checks to host names, but not to IP addresses, so pairing by the Tailscale IP works without a publicly trusted certificate.
@@ -281,7 +281,7 @@ Keep TCP 8443 closed to the internet; Tailscale carries the traffic. Tailscale c
 
 | Symptom | Check |
 |---|---|
-| Pairing times out | Tailscale is on in the iPhone; `tailscale status` lists the phone; `hmob status` shows the service running. |
+| Pairing times out | Tailscale is on in the phone; `tailscale status` lists the phone; `hmob status` shows the service running. |
 | "A TLS error caused the secure connection to fail" | You entered the address by hand, or paired by host name. Pair again by scanning a QR code made with `--url https://$TS_IP:8443`. |
 | The service does not start after a reboot | `systemctl --user status hmob` and `journalctl --user -u hmob`. If it started before Tailscale had its address, it retries on its own within seconds. |
 
@@ -291,9 +291,9 @@ Keep TCP 8443 closed to the internet; Tailscale carries the traffic. Tailscale c
 
 Source: https://hmob-app.github.io/install/vps-wireguard/
 
-Run the hmob gateway on a Linux cloud server and reach it from your iPhone through your own WireGuard tunnel.
+Run the hmob gateway on a Linux cloud server and reach it from your phone through your own WireGuard tunnel.
 
-Like the Tailscale setup, the gateway does **not** listen on the public internet: it listens only on the server's WireGuard address, and the iPhone reaches it through the tunnel. The difference is that you run the tunnel yourself, with no third-party coordination service. The server opens one UDP port for WireGuard and nothing for hmob.
+Like the Tailscale setup, the gateway does **not** listen on the public internet: it listens only on the server's WireGuard address, and the phone reaches it through the tunnel. The difference is that you run the tunnel yourself, with no third-party coordination service. The server opens one UDP port for WireGuard and nothing for hmob.
 
 The examples use these addresses; replace them with your own:
 
@@ -301,12 +301,12 @@ The examples use these addresses; replace them with your own:
 |---|---|
 | WireGuard network | `10.8.0.0/24` |
 | Server (WireGuard endpoint) | `10.8.0.1`, listening on UDP `51820` |
-| iPhone | `10.8.0.2` |
+| Phone | `10.8.0.2` |
 
 ## Before you start
 
 - A Linux server (x86_64 or aarch64) with [herdr](https://herdr.dev) installed, root access, and `wireguard-tools`, `nftables` and `qrencode` installed (for example `sudo apt install wireguard-tools nftables qrencode`).
-- The official [WireGuard app](https://apps.apple.com/app/wireguard/id1441195209) and the Hmob app on the iPhone.
+- The official WireGuard app ([iPhone and iPad](https://apps.apple.com/app/wireguard/id1441195209), [Android](https://play.google.com/store/apps/details?id=com.wireguard.android)) and the Hmob app on the phone (App Store, or the [Android APK](/download/#android)).
 
 ## 1. Server: WireGuard endpoint
 
@@ -329,7 +329,7 @@ PreUp = nft -f /etc/wireguard/hmobwg.nft
 PostDown = nft delete table inet hmobwg
 
 [Peer]
-# iPhone: the contents of /etc/wireguard/phone.pub
+# Phone: the contents of /etc/wireguard/phone.pub
 PublicKey = <phone public key>
 AllowedIPs = 10.8.0.2/32
 ```
@@ -398,7 +398,7 @@ ss -ltn | grep 8443                     # only 10.8.0.1:8443
 
 This installs a systemd user service and enables lingering, so it runs at boot without you logging in.
 
-## 5. Pair your iPhone
+## 5. Pair your phone
 
 ```sh
 hmob pair --url https://10.8.0.1:8443
@@ -516,9 +516,10 @@ On the host, run `hmob devices` to list paired devices and `hmob devices --revok
 
 **Where do I get the app?**
 On the App Store: [Hmob](https://apps.apple.com/us/app/hmob/id6839903081). It is free, and the same app runs on iPhone, iPad and iPhone Duo. It is not available in mainland China.
+For Android 10 or later, download the APK from the [download page](/download/#android). The Android app is a free beta: lock-screen notifications and sending images are not there yet.
 
 **Can I try it without a host?**
-Yes. On the pairing screen, tap **Try the demo (no host needed)**. The demo runs entirely on your iPhone, with a pretend host and agents, and uses no network.
+Yes. On the pairing screen, tap **Try the demo (no host needed)**. The demo runs entirely on your phone, with a pretend host and agents, and uses no network.
 
 **Does Hmob work on iPhone Duo?**
 Yes. On the inner display Hmob uses the roomier layout it has on iPad; on the outer display it uses the iPhone layout. When the fold divides the screen, the key rows split their keys either side of it.
