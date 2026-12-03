@@ -430,7 +430,33 @@ Rule-based clients send private address ranges such as `10.0.0.0/8` outside thei
 
 Source: https://hmob-app.github.io/download/
 
-hmob gateway releases for Linux and macOS, with SHA-256 checksums.
+Hmob for Android (APK) and the hmob gateway for Linux and macOS, with SHA-256 checksums.
+
+## iPhone and iPad
+
+Hmob is free on the [App Store](https://apps.apple.com/us/app/hmob/id6839903081).
+
+## Android
+
+<AndroidDownload lang="en" />
+
+### Install
+
+1. Open this page on your phone and tap **Download the APK**.
+2. Open the downloaded file. The first time, Android asks you to allow your browser to install apps: tap **Settings**, turn on **Allow from this source**, then go back.
+3. Tap **Install**. Google Play Protect may say it doesn't recognise the developer, because the app is not from Google Play; tap **More details**, then **Install anyway**.
+
+On some phones there is one more step. Xiaomi, Redmi and POCO scan the file first; let the scan finish, then install. Huawei and Honor block apps from outside their store while **Pure mode** is on: turn it off in Settings. HarmonyOS NEXT cannot run Android apps.
+
+### Update
+
+Download the new APK and install it over the old one. Your paired hosts and settings stay. If Android says the app conflicts with an existing package, the installed copy was signed by someone else (a build of your own, for example): uninstall it first, then pair again.
+
+### Check the download
+
+Compare the file with the SHA-256 above: `sha256sum hmob-android-*.apk` (Linux), `shasum -a 256 hmob-android-*.apk` (macOS) or `Get-FileHash hmob-android-*.apk` (Windows). With the Android SDK, `apksigner verify --print-certs hmob-android-*.apk` shows the signing certificate's SHA-256, which must match the one above. Every release is signed with the same certificate.
+
+## Gateway
 
 The easiest way to install or upgrade is the install script. It picks the right file for your machine and checks it against `SHA256SUMS` before installing:
 
@@ -440,9 +466,9 @@ curl -fsSL https://hmob-app.github.io/install.sh | sh
 curl -fsSL https://hmob-app.github.io/install.sh | sh -s -- --version v1.0.0
 ```
 
-## Releases
+### Releases
 
-## Install a downloaded file
+### Install a downloaded file
 
 Put the tarball and its `SHA256SUMS` in the same directory, then:
 
@@ -511,9 +537,9 @@ Source: https://hmob-app.github.io/privacy/
 
 What the Hmob app and gateway do with your data.
 
-_Last updated: 1 December 2026_
+_Last updated: 2 December 2026_
 
-Hmob consists of an iOS app and a gateway program that you install on your own computer or server. This policy covers both.
+Hmob consists of an iOS app, an Android app and a gateway program that you install on your own computer or server. This policy covers all three.
 
 ## The short version
 
@@ -524,7 +550,12 @@ We do not collect, receive, store or sell any personal data. Hmob has no account
 - **Pairing credentials**: the address of each gateway you pair with, its certificate fingerprint and the device token it issued. They are stored in the iOS Keychain, readable only on this device and never moved to another device, not even by restoring a backup. Remove a host in the app, or revoke the device on the gateway with `hmob devices --revoke <id>`.
 - **Settings** you choose in the app.
 
-## What goes between your iPhone and your gateway
+## What stays on your Android phone
+
+- **Pairing credentials**, the same as on iPhone. They are encrypted with a key kept in the Android Keystore, which never leaves the phone, and are excluded from Android backups and from transfers to a new device. Remove a host in the app, or revoke the device on the gateway with `hmob devices --revoke <id>`.
+- **Settings** you choose in the app.
+
+## What goes between your phone and your gateway
 
 Terminal content, session names and the commands you send travel only between the app and your own gateway, encrypted with TLS. The app trusts only the certificate whose fingerprint was in the pairing QR code. We have no access to this traffic.
 
@@ -532,15 +563,17 @@ If you pair through a relay that you deploy in your own cloud account, the same 
 
 The camera is used to scan pairing QR codes, and to take a photo when you choose to send one to an agent. The app sees only the photos you pick and needs no access to your photo library. An image you send goes only to your own gateway, the same way as terminal content; before it leaves your iPhone, the app shrinks it and removes its metadata, including location. The gateway saves it in a private cache folder on your host (by default `~/.cache/herdr-mobile/uploads`, or `~/Library/Caches/herdr-mobile/uploads` on macOS) and deletes images older than 24 hours when the next one arrives. Camera images of QR codes are not stored or sent anywhere.
 
+The Android app works the same way: the same TLS with the pinned certificate, and the same end-to-end encryption through a relay. It uses the camera only to scan pairing QR codes, decoding each frame on the phone; frames are not stored or sent anywhere. It does not send photos.
+
 ## Notifications
 
-While the app is running, it shows notifications itself when an agent needs you or finishes.
+While the app is running, it shows notifications itself when an agent needs you or finishes. The Android app shows notifications only this way: it uses no push service, and nothing about notifications leaves the phone.
 
 If you pair through your own relay and allow notifications, the app also sends the push token iOS gives it to that relay, and to nothing else; with a direct connection the token never leaves your iPhone. When an agent needs you, the relay asks Apple's push service, through Amazon SNS in your own cloud account, to notify your iPhone. The relay learns only the push token, whether an agent is blocked or done, and how many; never agent names, output or working directories.
 
 ## Third-party services
 
-Hmob does not include third-party SDKs. The network you choose to reach your gateway, such as Tailscale or WireGuard, is run by you or its provider under their own terms. A relay runs in your own AWS account, under your agreement with AWS. This website is hosted on GitHub Pages; GitHub may log visits under the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+Hmob does not include third-party SDKs that collect data. The Android app is built with open-source libraries (AndroidX, CameraX, OkHttp, ZXing and the Termux terminal view) that send nothing anywhere, and it does not use Google Play services. The Android APK is downloaded from this website. The network you choose to reach your gateway, such as Tailscale or WireGuard, is run by you or its provider under their own terms. A relay runs in your own AWS account, under your agreement with AWS. This website is hosted on GitHub Pages; GitHub may log visits under the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Children
 
