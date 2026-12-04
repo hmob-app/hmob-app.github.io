@@ -69,7 +69,7 @@ Split View, Stage Manager and every orientation, with the spaces rail beside the
 | Terminal content passes through a third-party server | No; your own relay sees only ciphertext | No | Yes, the vendor's relay |
 | Account or subscription | None | Often a subscription | Required |
 | Set up on the host | One binary, then scan a QR code | An SSH server, with keys or a password | The vendor's CLI and a sign-in |
-| Port open to the internet | None with Tailscale or a relay; only the WireGuard UDP port with WireGuard | SSH, unless you add a VPN | None |
+| Port open to the internet | None: the gateway is never on the public internet | SSH, unless you add a VPN | None |
 
 ## How it works
 
