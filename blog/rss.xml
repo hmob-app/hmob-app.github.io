@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Hmob blog</title>
+    <link>https://hmob.app/blog/</link>
+    <atom:link href="https://hmob.app/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>Notes on working with herdr and AI coding agents on remote hosts.</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Answer Claude Code's permission prompts from your phone</title>
+      <link>https://hmob.app/blog/approve-claude-code-from-your-phone/</link>
+      <guid isPermaLink="true">https://hmob.app/blog/approve-claude-code-from-your-phone/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Claude Code and Codex stop and wait when they need approval. How Hmob shows which herdr agent is waiting, what it is asking, and answers it in one tap.</description>
+    </item>
+    <item>
+      <title>Hmob for Android, now in beta</title>
+      <link>https://hmob.app/blog/hmob-for-android-beta/</link>
+      <guid isPermaLink="true">https://hmob.app/blog/hmob-for-android-beta/</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Hmob now runs on Android 10 and later: a free beta APK that pairs with the same self-hosted gateway. What is in it, what is not yet, and how to install it.</description>
+    </item>
+    <item>
+      <title>Open a cloud host's files on your Mac from herdr</title>
+      <link>https://hmob.app/blog/open-remote-files-on-your-mac/</link>
+      <guid isPermaLink="true">https://hmob.app/blog/open-remote-files-on-your-mac/</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Agents on a remote Linux host write PDFs, slides, spreadsheets and videos. herdr-open sends them over SSH to your Mac and opens them as if they were local.</description>
+    </item>
+  </channel>
+</rss>
