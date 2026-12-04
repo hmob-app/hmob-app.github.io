@@ -6,7 +6,14 @@
     <atom:link href="https://hmob.app/blog/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Notes on working with herdr and AI coding agents on remote hosts.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Files both ways: open what your agents make, send them documents</title>
+      <link>https://hmob.app/blog/files-both-ways/</link>
+      <guid isPermaLink="true">https://hmob.app/blog/files-both-ways/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Hmob 1.2 opens any file your herdr agents write, PDFs, Office files and video included, and sends documents from your iPhone or iPad to an agent.</description>
+    </item>
     <item>
       <title>Answer Claude Code's permission prompts from your phone</title>
       <link>https://hmob.app/blog/approve-claude-code-from-your-phone/</link>

@@ -18,6 +18,7 @@ The site is available in English, Deutsch, Español, Français, Português (Bras
 - [Privacy policy](https://hmob.app/privacy/): What the Hmob app and gateway do with your data.
 - [Blog](https://hmob.app/blog/): Notes on working with herdr and AI coding agents on remote hosts.
 - [Answer Claude Code's permission prompts from your phone](https://hmob.app/blog/approve-claude-code-from-your-phone/): Claude Code and Codex stop and wait when they need approval. How Hmob shows which herdr agent is waiting, what it is asking, and answers it in one tap.
+- [Files both ways: open what your agents make, send them documents](https://hmob.app/blog/files-both-ways/): Hmob 1.2 opens any file your herdr agents write, PDFs, Office files and video included, and sends documents from your iPhone or iPad to an agent.
 - [Hmob for Android, now in beta](https://hmob.app/blog/hmob-for-android-beta/): Hmob now runs on Android 10 and later: a free beta APK that pairs with the same self-hosted gateway. What is in it, what is not yet, and how to install it.
 - [Open a cloud host's files on your Mac from herdr](https://hmob.app/blog/open-remote-files-on-your-mac/): Agents on a remote Linux host write PDFs, slides, spreadsheets and videos. herdr-open sends them over SSH to your Mac and opens them as if they were local.
 
