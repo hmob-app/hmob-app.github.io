@@ -816,7 +816,7 @@ You start Claude Code on a cloud server in a [herdr](https://herdr.dev) pane, gi
 
 Hmob is built around that moment. This post shows how it knows an agent is waiting, how you see what the agent is asking, and how you answer it from an iPhone, an iPad or an Android phone. Codex works the same way.
 
-It describes the hmob gateway 1.3.0, Hmob 1.1 for iPhone and iPad, the Android beta 1.2.0 and herdr 0.9.5. The wording of the prompts comes from Claude Code and Codex and changes between their versions.
+It describes the hmob gateway 1.3.0, Hmob 1.2 for iPhone and iPad, the Android beta 1.2.0 and herdr 0.9.5. The wording of the prompts comes from Claude Code and Codex and changes between their versions.
 
 ## What you need
 
