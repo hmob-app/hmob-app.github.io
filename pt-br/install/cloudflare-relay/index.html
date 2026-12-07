@@ -96,7 +96,7 @@
 <p>Escolha esta opção quando não puder ou não quiser instalar o Tailscale ou o WireGuard no celular. Leve em conta:</p>
 <ul>
 <li><strong>Funciona no plano gratuito da Cloudflare</strong>, que tem cotas diárias que são renovadas às 00:00 UTC. Uma pessoa que acompanha agentes oito horas por dia fica bem abaixo delas; o <a href="https://github.com/hmob-app/cloudflare-relay#what-it-costs">README do relay</a> traz os números.</li>
-<li><strong>Sem notificações na tela de bloqueio.</strong> O app continua notificando você enquanto está aberto e conectado.</li>
+<li><strong>As notificações na tela de bloqueio vêm do serviço de push do hmob, não do relay.</strong> Com o gateway 1.4 e o Hmob 1.4 no celular, elas funcionam também por este relay; o host precisa alcançar <code dir="auto">https://push.hmob.app</code>.</li>
 <li><strong>Endereços <code dir="auto">workers.dev</code> não são confiáveis em algumas redes</strong>, entre elas as da China continental. Se você tem um domínio na Cloudflare, sirva o relay a partir dele (passo 3).</li>
 <li><strong>O relay é para os seus próprios dispositivos.</strong> Não o compartilhe com outras pessoas: cada uma implanta o seu.</li>
 </ul>

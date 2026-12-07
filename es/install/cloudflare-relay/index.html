@@ -96,7 +96,7 @@
 <p>Elígela cuando no puedas o no quieras instalar Tailscale ni WireGuard en el teléfono. Ten en cuenta:</p>
 <ul>
 <li><strong>Funciona con el plan gratuito de Cloudflare</strong>, que tiene cuotas diarias que se reinician a las 00:00 UTC. Una persona que vigila agentes ocho horas al día queda muy por debajo de ellas; el <a href="https://github.com/hmob-app/cloudflare-relay#what-it-costs">README del relé</a> tiene las cifras.</li>
-<li><strong>No hay notificaciones en la pantalla de bloqueo.</strong> La app sigue avisándote mientras está abierta y conectada.</li>
+<li><strong>Las notificaciones en la pantalla de bloqueo llegan del servicio de push de hmob, no del relé.</strong> Con el gateway 1.4 y Hmob 1.4 en el teléfono funcionan también a través de este relé; el host debe poder llegar a <code dir="auto">https://push.hmob.app</code>.</li>
 <li><strong>Las direcciones <code dir="auto">workers.dev</code> no son fiables desde algunas redes</strong>, entre ellas las de China continental. Si tienes un dominio en Cloudflare, sirve el relé desde él (paso 3).</li>
 <li><strong>El relé es para tus propios dispositivos.</strong> No lo compartas con otras personas: cada una despliega el suyo.</li>
 </ul>

@@ -96,7 +96,7 @@
 <p>如果你無法或不想在手機上安裝 Tailscale 或 WireGuard，就選擇這種方式。請留意：</p>
 <ul>
 <li><strong>它在 Cloudflare 的免費方案上執行</strong>，免費方案有每日額度，於 UTC 00:00 重設。一個人每天查看 agent 八小時，用量仍遠低於額度；詳細數字請見<a href="https://github.com/hmob-app/cloudflare-relay#what-it-costs">中繼的 README</a>。</li>
-<li><strong>鎖定畫面上不會有通知。</strong> App 開啟並保持連線時，仍會通知你。</li>
+<li><strong>鎖定畫面通知來自 hmob 推播服務，而不是中繼。</strong> 閘道為 1.4、手機上的 Hmob 為 1.4 時，經這個中繼也能收到鎖定畫面通知；主機需要能連到 <code dir="auto">https://push.hmob.app</code>。</li>
 <li><strong><code dir="auto">workers.dev</code> 位址在某些網路下不穩定</strong>，中國大陸就是其中之一。如果你有託管在 Cloudflare 上的網域，請用它來提供中繼（第 3 步）。</li>
 <li><strong>中繼只供你自己的裝置使用。</strong> 不要與他人共用：每個人都應部署自己的中繼。</li>
 </ul>

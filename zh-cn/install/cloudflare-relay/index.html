@@ -96,7 +96,7 @@
 <p>如果你无法或不想在手机上安装 Tailscale 或 WireGuard，就选择这种方式。请注意：</p>
 <ul>
 <li><strong>它运行在 Cloudflare 的免费套餐上</strong>，免费套餐有每日额度，在 UTC 00:00 重置。一个人每天查看 agent 八小时，用量也远在额度之内；具体数字见<a href="https://github.com/hmob-app/cloudflare-relay#what-it-costs">中继的 README</a>。</li>
-<li><strong>锁屏上没有通知。</strong> App 打开并保持连接时仍会通知你。</li>
+<li><strong>锁屏通知来自 hmob 推送服务，而不是中继。</strong> 网关为 1.4、手机上的 Hmob 为 1.4 时，经这个中继也能收到锁屏通知；主机需要能访问 <code dir="auto">https://push.hmob.app</code>。</li>
 <li><strong><code dir="auto">workers.dev</code> 地址在某些网络下不稳定</strong>，中国大陆就是其中之一。如果你有托管在 Cloudflare 上的域名，请用它来提供中继（第 3 步）。</li>
 <li><strong>中继只供你自己的设备使用。</strong> 不要与他人共用：每个人都应部署自己的中继。</li>
 </ul>

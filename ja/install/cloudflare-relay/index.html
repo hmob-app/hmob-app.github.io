@@ -96,7 +96,7 @@
 <p>スマートフォンに Tailscale や WireGuard をインストールできない、またはしたくない場合に選んでください。次の点に注意してください：</p>
 <ul>
 <li><strong>Cloudflare の無料プランで動作します。</strong> 無料プランには 1 日あたりの上限があり、UTC 00:00 にリセットされます。1 人が 1 日 8 時間エージェントを見守る程度なら、上限には十分余裕があります。具体的な数値は<a href="https://github.com/hmob-app/cloudflare-relay#what-it-costs">リレーの README</a> を参照してください。</li>
-<li><strong>ロック画面には通知が表示されません。</strong> アプリを開いて接続している間は、引き続き通知されます。</li>
+<li><strong>ロック画面の通知は、リレーではなく hmob プッシュサービスから届きます。</strong> ゲートウェイ 1.4 とスマートフォンの Hmob 1.4 があれば、このリレー経由でも届きます。ホストから <code dir="auto">https://push.hmob.app</code> に接続できる必要があります。</li>
 <li><strong><code dir="auto">workers.dev</code> のアドレスは、ネットワークによっては不安定です。</strong> 中国本土もその一つです。Cloudflare で管理しているドメインがあれば、そのドメインでリレーを提供してください（手順 3）。</li>
 <li><strong>リレーは自分のデバイス専用です。</strong> 他の人と共有せず、各自が自分のリレーをデプロイしてください。</li>
 </ul>

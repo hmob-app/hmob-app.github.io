@@ -96,7 +96,7 @@
 <p>Wählen Sie es, wenn Sie Tailscale oder WireGuard nicht auf dem Telefon installieren können oder wollen. Beachten Sie:</p>
 <ul>
 <li><strong>Es läuft im kostenlosen Tarif von Cloudflare</strong>, der Tageskontingente hat, die um 00:00 UTC zurückgesetzt werden. Eine Person, die acht Stunden am Tag Agenten beobachtet, bleibt deutlich darunter; die genauen Zahlen stehen in der <a href="https://github.com/hmob-app/cloudflare-relay#what-it-costs">README des Relays</a>.</li>
-<li><strong>Keine Benachrichtigungen auf dem Sperrbildschirm.</strong> Solange die App geöffnet und verbunden ist, benachrichtigt sie Sie weiterhin.</li>
+<li><strong>Mitteilungen auf dem Sperrbildschirm kommen vom hmob-Push-Dienst, nicht vom Relay.</strong> Mit Gateway 1.4 und Hmob 1.4 auf dem Telefon funktionieren sie auch über dieses Relay; der Host muss <code dir="auto">https://push.hmob.app</code> erreichen.</li>
 <li><strong><code dir="auto">workers.dev</code>-Adressen sind aus manchen Netzwerken unzuverlässig erreichbar</strong>, darunter aus Festlandchina. Wenn Sie eine Domain bei Cloudflare haben, stellen Sie das Relay darüber bereit (Schritt 3).</li>
 <li><strong>Das Relay ist für Ihre eigenen Geräte gedacht.</strong> Teilen Sie es nicht mit anderen: Jede Person stellt ihr eigenes bereit.</li>
 </ul>

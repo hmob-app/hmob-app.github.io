@@ -97,7 +97,7 @@
 <ul>
 <li><strong>月に数ドルかかります。</strong> 100 万フレームあたり約 3 ドルで、大半は API Gateway のメッセージ料金です。アイドル状態のホストなら数セントで済みます。1 日 8 時間エージェントを見守ると、月に約 10 ドルです。CloudFront は常時無料枠に収まります。具体的な数値は<a href="https://github.com/hmob-app/aws-relay#what-it-costs">リレーの README</a> を参照してください。</li>
 <li><strong>どこでも速いわけではありません。</strong> 同じリージョンのホストからなら、AWS リレー経由の往復は中央値で約 50 ms です。同じ都市のホストからの Cloudflare の実測は 26–30 ms でした。Cloudflare の経路が遅かった環境では、AWS リレーのほうが速く、安定していました。</li>
-<li><strong>ロック画面には通知が表示されません。</strong> アプリを開いて接続している間は、引き続き通知されます。</li>
+<li><strong>ロック画面の通知は、リレーではなく hmob プッシュサービスから届きます。</strong> ゲートウェイ 1.4 とスマートフォンの Hmob 1.4 があれば、このリレー経由でも届きます。ホストから <code dir="auto">https://push.hmob.app</code> に接続できる必要があります。</li>
 <li><strong>リレーは自分のデバイス専用です。</strong> 他の人と共有せず、各自が自分のリレーをデプロイしてください。</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="エージェントにデプロイさせる">エージェントにデプロイさせる</h2><a class="sl-anchor-link" href="#エージェントにデプロイさせる"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “エージェントにデプロイさせる”</span></a></div>

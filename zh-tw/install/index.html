@@ -128,7 +128,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Tailscale</strong> 是最快的方式：在兩端都安裝並登入同一個帳號即可。<strong>WireGuard</strong> 不需要第三方協調服務，但通道和防火牆都要自行設定。<strong>Cloudflare 中繼</strong>在手機上只需要 App，主機也不需要開放連接埠：兩端都主動連線到你部署在 Cloudflare 免費方案上的中繼，中繼只看得到端對端加密的訊息。<strong>AWS 中繼</strong>的運作方式相同，執行在你自己的 AWS 帳號中，每個月只需幾美元，並且專為程式設計 agent 部署而寫。兩種中繼都沒有鎖定畫面通知。</p>
+<p><strong>Tailscale</strong> 是最快的方式：在兩端都安裝並登入同一個帳號即可。<strong>WireGuard</strong> 不需要第三方協調服務，但通道和防火牆都要自行設定。<strong>Cloudflare 中繼</strong>在手機上只需要 App，主機也不需要開放連接埠：兩端都主動連線到你部署在 Cloudflare 免費方案上的中繼，中繼只看得到端對端加密的訊息。<strong>AWS 中繼</strong>的運作方式相同，執行在你自己的 AWS 帳號中，每個月只需幾美元，並且專為程式設計 agent 部署而寫。從閘道 1.4 和 Hmob 1.4 起，每種方式都有鎖定畫面通知，兩種中繼也不例外。</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="所有設定方式的共同步驟">所有設定方式的共同步驟</h2><a class="sl-anchor-link" href="#所有設定方式的共同步驟"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “所有設定方式的共同步驟”</span></a></div>
 <ol>
 <li>

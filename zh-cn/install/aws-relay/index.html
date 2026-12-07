@@ -97,7 +97,7 @@
 <ul>
 <li><strong>每月需要几美元。</strong> 约每百万帧 3 美元，主要是 API Gateway 的消息；主机空闲时只需几美分。每天查看 agent 八小时，大约 10 美元。CloudFront 保持在其永久免费额度之内。具体数字见<a href="https://github.com/hmob-app/aws-relay#what-it-costs">中继的 README</a>。</li>
 <li><strong>它并不是处处都更快。</strong> 在同一区域的主机上，经 AWS 中继往返一次的中位数约为 50 毫秒；在同一城市的主机上，Cloudflare 实测为 26–30 毫秒。在 Cloudflare 路径较慢的地方，AWS 中继更快，也更稳定。</li>
-<li><strong>锁屏上没有通知。</strong> App 打开并保持连接时仍会通知你。</li>
+<li><strong>锁屏通知来自 hmob 推送服务，而不是中继。</strong> 网关为 1.4、手机上的 Hmob 为 1.4 时，经这个中继也能收到锁屏通知；主机需要能访问 <code dir="auto">https://push.hmob.app</code>。</li>
 <li><strong>中继只供你自己的设备使用。</strong> 不要与他人共用：每个人都应部署自己的中继。</li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="让你的-agent-来部署">让你的 agent 来部署</h2><a class="sl-anchor-link" href="#让你的-agent-来部署"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “让你的 agent 来部署”</span></a></div>

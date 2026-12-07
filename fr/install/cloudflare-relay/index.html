@@ -96,7 +96,7 @@
 <p>Choisissez-la si vous ne pouvez pas ou ne voulez pas installer Tailscale ou WireGuard sur le téléphone. À garder en tête :</p>
 <ul>
 <li><strong>Le relais fonctionne avec l’offre gratuite de Cloudflare</strong>, qui comporte des quotas quotidiens réinitialisés à 00:00 UTC. Une personne qui surveille des agents huit heures par jour reste largement en dessous ; le <a href="https://github.com/hmob-app/cloudflare-relay#what-it-costs">README du relais</a> donne les chiffres.</li>
-<li><strong>Pas de notifications sur l’écran verrouillé.</strong> L’app vous notifie toujours tant qu’elle est ouverte et connectée.</li>
+<li><strong>Les notifications sur l’écran verrouillé viennent du service de push hmob, pas du relais.</strong> Avec la passerelle 1.4 et Hmob 1.4 sur le téléphone, elles passent aussi par ce relais ; l’hôte doit pouvoir joindre <code dir="auto">https://push.hmob.app</code>.</li>
 <li><strong>Les adresses <code dir="auto">workers.dev</code> ne sont pas fiables depuis certains réseaux</strong>, notamment en Chine continentale. Si vous avez un domaine sur Cloudflare, servez le relais depuis celui-ci (étape 3).</li>
 <li><strong>Le relais est réservé à vos propres appareils.</strong> Ne le partagez pas avec d’autres personnes : chacun déploie le sien.</li>
 </ul>

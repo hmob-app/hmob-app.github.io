@@ -96,7 +96,7 @@
 <p>휴대폰에 Tailscale이나 WireGuard를 설치할 수 없거나 설치하고 싶지 않을 때 선택하세요. 다음 사항을 염두에 두세요:</p>
 <ul>
 <li><strong>Cloudflare 무료 플랜으로 동작합니다.</strong> 무료 플랜에는 매일 00:00 UTC에 초기화되는 일일 한도가 있습니다. 한 사람이 하루 8시간 에이전트를 지켜보는 정도라면 한도에 한참 못 미칩니다. 구체적인 수치는 <a href="https://github.com/hmob-app/cloudflare-relay#what-it-costs">릴레이 README</a>에 있습니다.</li>
-<li><strong>잠금 화면 알림이 없습니다.</strong> 앱이 열려 있고 연결된 동안에는 여전히 알림을 받습니다.</li>
+<li><strong>잠금 화면 알림은 릴레이가 아니라 hmob 푸시 서비스에서 옵니다.</strong> 게이트웨이 1.4와 휴대폰의 Hmob 1.4라면 이 릴레이를 거쳐도 잠금 화면 알림을 받습니다. 호스트가 <code dir="auto">https://push.hmob.app</code>에 접속할 수 있어야 합니다.</li>
 <li><strong>일부 네트워크에서는 <code dir="auto">workers.dev</code> 주소가 불안정합니다.</strong> 중국 본토도 그중 하나입니다. Cloudflare에 도메인이 있다면 그 도메인으로 릴레이를 제공하세요(3단계).</li>
 <li><strong>릴레이는 자신의 기기 전용입니다.</strong> 다른 사람과 공유하지 마세요. 각자 자신의 릴레이를 배포해야 합니다.</li>
 </ul>

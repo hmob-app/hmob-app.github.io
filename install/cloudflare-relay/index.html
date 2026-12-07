@@ -96,7 +96,7 @@
 <p>Choose it when you cannot or do not want to install Tailscale or WireGuard on the phone. Keep in mind:</p>
 <ul>
 <li><strong>It runs on Cloudflare’s free plan</strong>, which has daily allowances that reset at 00:00 UTC. One person watching agents for eight hours a day stays well inside them; the <a href="https://github.com/hmob-app/cloudflare-relay#what-it-costs">relay’s README</a> has the numbers.</li>
-<li><strong>No notifications on the lock screen.</strong> The app still notifies you while it is open and connected.</li>
+<li><strong>Lock-screen notifications come from the hmob push service, not from the relay.</strong> With gateway 1.4 and Hmob 1.4 on the phone they work through this relay too; the host needs to reach <code dir="auto">https://push.hmob.app</code>.</li>
 <li><strong><code dir="auto">workers.dev</code> addresses are unreliable from some networks</strong>, mainland China among them. If you have a domain on Cloudflare, serve the relay from it (step 3).</li>
 <li><strong>The relay is for your own devices.</strong> Do not share it with other people: each person deploys their own.</li>
 </ul>

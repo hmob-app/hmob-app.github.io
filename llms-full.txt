@@ -111,7 +111,7 @@ Hmob needs herdr: the gateway reads the herdr sessions on its host, so every age
 | Your Mac or a cloud server | A relay in your own Cloudflare account | [Cloudflare relay](/install/cloudflare-relay/) |
 | Your Mac or a cloud server | A relay in your own AWS account | [AWS relay](/install/aws-relay/) |
 
-**Tailscale** is the quickest route: install it on both ends and sign in to the same account. **WireGuard** needs no third-party coordination service, but you set up the tunnel and the firewall yourself. **A Cloudflare relay** needs nothing on the phone but the app and no open port on the host: both dial out to a relay you deploy on Cloudflare's free plan, which sees only end-to-end encrypted messages. **An AWS relay** works the same way in your own AWS account, for a few dollars a month, and is written for a coding agent to deploy. Neither relay has lock-screen notifications.
+**Tailscale** is the quickest route: install it on both ends and sign in to the same account. **WireGuard** needs no third-party coordination service, but you set up the tunnel and the firewall yourself. **A Cloudflare relay** needs nothing on the phone but the app and no open port on the host: both dial out to a relay you deploy on Cloudflare's free plan, which sees only end-to-end encrypted messages. **An AWS relay** works the same way in your own AWS account, for a few dollars a month, and is written for a coding agent to deploy. From gateway 1.4 and Hmob 1.4 on, every setup has lock-screen notifications, both relays included.
 
 ## What every setup has in common
 
@@ -452,7 +452,7 @@ The relay only ever handles ciphertext. The phone and the host seal every messag
 Choose it when you cannot or do not want to install Tailscale or WireGuard on the phone. Keep in mind:
 
 - **It runs on Cloudflare's free plan**, which has daily allowances that reset at 00:00 UTC. One person watching agents for eight hours a day stays well inside them; the [relay's README](https://github.com/hmob-app/cloudflare-relay#what-it-costs) has the numbers.
-- **No notifications on the lock screen.** The app still notifies you while it is open and connected.
+- **Lock-screen notifications come from the hmob push service, not from the relay.** With gateway 1.4 and Hmob 1.4 on the phone they work through this relay too; the host needs to reach `https://push.hmob.app`.
 - **`workers.dev` addresses are unreliable from some networks**, mainland China among them. If you have a domain on Cloudflare, serve the relay from it (step 3).
 - **The relay is for your own devices.** Do not share it with other people: each person deploys their own.
 
@@ -552,7 +552,7 @@ Choose it when you already use AWS, or when Cloudflare's path from your network 
 
 - **It costs a few dollars a month.** About $3 per million frames, mostly API Gateway's messages; an idle host costs a few cents. Watching agents eight hours a day comes to about $10. CloudFront stays inside its always-free allowance. The [relay's README](https://github.com/hmob-app/aws-relay#what-it-costs) has the numbers.
 - **It is not faster everywhere.** From a host in the same region, a round trip through the AWS relay takes about 50 ms at the median; Cloudflare measured 26–30 ms from a host in the same city. Where Cloudflare's path was slow, the AWS relay was faster and steadier.
-- **No notifications on the lock screen.** The app still notifies you while it is open and connected.
+- **Lock-screen notifications come from the hmob push service, not from the relay.** With gateway 1.4 and Hmob 1.4 on the phone they work through this relay too; the host needs to reach `https://push.hmob.app`.
 - **The relay is for your own devices.** Do not share it with other people: each person deploys their own.
 
 ## Let your agent deploy it
@@ -1214,7 +1214,7 @@ Pairing stays with you. When the agent is done, run `hmob add "My phone"` in you
 
 ## What to know first
 
-- **No notifications on the lock screen**, as with the Cloudflare relay. The app notifies you while it is open and connected.
+- **Lock-screen notifications** come from the hmob push service, not from the relay, so they work through it as through the Cloudflare relay, with gateway 1.4 and Hmob 1.4 on the phone.
 - **Connections last two hours.** API Gateway ends every socket after two hours; the app and the host reconnect on their own.
 - **Bursts can cost a reconnect.** When a long build log arrives all at once, Lambda starts new instances, and a frame can be lost on the way. Hmob never shows output out of order or with a hole in it: hmob notices the gap, the app shows that it is reconnecting, and both ends reconnect on their own.
 - **It is for your own devices.** Your hosts can share one relay; other people deploy their own.
