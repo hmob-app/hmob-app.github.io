@@ -1,6 +1,6 @@
 # Hmob
 
-> Hmob is a phone app for answering the coding agents (Claude Code, Codex and others) that run in herdr sessions on your own Mac or Linux server. It shows herdr spaces, tabs and panes as native views with each agent's status, works with herdr TUI sessions and with the Herdr app, and puts blocked and finished agents first. It is free on the App Store for iPhone, iPad and iPhone Duo (https://apps.apple.com/us/app/hmob/id6839903081), and on Android 10 or later as a free beta APK from https://hmob.app/download/#android; the site and the app are in 10 languages. A small self-hosted gateway, hmob, runs next to herdr on the host. The app reaches it over Tailscale, over WireGuard (which needs only the WireGuard UDP port), or through a relay you deploy to your own Cloudflare account on the free plan (https://hmob.app/install/cloudflare-relay/) or to your own AWS account for a few dollars a month (https://hmob.app/install/aws-relay/), which sees only end-to-end encrypted messages. You pair once by QR code and the app then trusts only the gateway's certificate; no SSH server or SSH keys are needed. There is no Hmob account, server or subscription.
+> Hmob is a phone app for answering the coding agents (Claude Code, Codex and others) that run in herdr sessions on your own Mac or Linux server. It shows herdr spaces, tabs and panes as native views with each agent's status, works with herdr TUI sessions and with the Herdr app, and puts blocked and finished agents first. It is free on the App Store for iPhone, iPad and iPhone Duo (https://apps.apple.com/app/id6839903081), and on Android 10 or later as a free beta APK from https://hmob.app/download/#android; the site and the app are in 10 languages. A small self-hosted gateway, hmob, runs next to herdr on the host. The app reaches it over Tailscale, over WireGuard (which needs only the WireGuard UDP port), or through a relay you deploy to your own Cloudflare account on the free plan (https://hmob.app/install/cloudflare-relay/) or to your own AWS account for a few dollars a month (https://hmob.app/install/aws-relay/), which sees only end-to-end encrypted messages. You pair once by QR code and the app then trusts only the gateway's certificate; no SSH server or SSH keys are needed. There is no Hmob account, server or subscription.
 
 # Overview
 
@@ -685,7 +685,7 @@ Hmob for iPhone and iPad on the App Store, the Android beta APK, and the hmob ga
 
 ## iPhone and iPad
 
-Hmob is free on the [App Store](https://apps.apple.com/us/app/hmob/id6839903081).
+Hmob is free on the [App Store](https://apps.apple.com/app/id6839903081).
 
 ## Android
 
@@ -856,7 +856,7 @@ On the host, run `hmob devices` to list paired devices and `hmob devices --revok
 
 ### Where do I get the app?
 
-On the App Store: [Hmob](https://apps.apple.com/us/app/hmob/id6839903081). It is free, and the same app runs on iPhone, iPad and iPhone Duo. It is not available in mainland China.
+On the App Store: [Hmob](https://apps.apple.com/app/id6839903081). It is free, and the same app runs on iPhone, iPad and iPhone Duo.
 For Android 10 or later, download the APK from the [download page](/download/#android). The Android app is a free beta, and some iPhone features are not there yet: [see what is in the beta](/blog/hmob-for-android-beta/).
 
 ### Can I try it without a host?
@@ -1016,7 +1016,7 @@ On an iPad, Split View keeps Hmob next to whatever else you are doing, so the in
 
 Your answers go from the phone to your own gateway and from there into the pane, as keystrokes through herdr. There is no Hmob account or Hmob server. A direct connection trusts only your gateway's certificate, which the app learned from the QR code; a relay you deploy yourself sees only end-to-end encrypted messages. No SSH server or SSH keys are involved.
 
-[Get Hmob on the App Store](https://apps.apple.com/us/app/hmob/id6839903081), [download the Android beta](/download/#android), or [try the demo](/support/#can-i-try-it-without-a-host) without a host: on the pairing screen, tap **Try the demo (no host needed)**.
+[Get Hmob on the App Store](https://apps.apple.com/app/id6839903081), [download the Android beta](/download/#android), or [try the demo](/support/#can-i-try-it-without-a-host) without a host: on the pairing screen, tap **Try the demo (no host needed)**.
 
 ---
 
@@ -1072,7 +1072,7 @@ Send it, and the agent opens the file like any other file on the host. Uploads o
 ## Get it
 
 1. On the host, run the install command again to get gateway 1.3, then restart the service with your `hmob install-service …` command (see [Upgrade and uninstall](/install/#upgrade-and-uninstall)).
-2. On the phone, update Hmob from the [App Store](https://apps.apple.com/us/app/hmob/id6839903081) to 1.2.
+2. On the phone, update Hmob from the [App Store](https://apps.apple.com/app/id6839903081) to 1.2.
 
 The Android beta 1.2.0 has the file browser with text and images. Opening other files in an Android app and sending attachments are not in it yet.
 
