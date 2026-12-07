@@ -742,6 +742,22 @@ What each version of the hmob gateway added and fixed.
 
 Each release works with every version of the app: an older app keeps working as before, and a newer app hides what an older gateway cannot do. Upgrade with the install command, then run your `hmob install-service …` command again so the service restarts on the new binary (see [Upgrade and uninstall](/install/#upgrade-and-uninstall)). Every version is on the [download page](/download/#gateway). `hmob --version` prints the version on your host.
 
+## 1.4
+
+v1.4.0, 7 December 2026.
+
+### New
+
+- **Lock-screen notifications with every setup.** The gateway sends notifications through the hmob push service, over a direct connection as well as through a relay. Each one is encrypted on the host for one phone, so it can name the host, the project, the agent and its task; the push service, Apple and Google see only whether an agent needs you or has finished. Hmob 1.4 on the phone registers by itself, and the notification settings you choose for each agent now reach the host over a direct connection too. The host needs to reach `https://push.hmob.app` over HTTPS, and the gateway watches herdr for notifications only while a phone is registered.
+- **Start an agent in a new project.** In New agent on the home screen, **New project** always starts a new project for the folder, even when one is already open there. Needs Hmob 1.4 on the phone.
+
+### Fixes
+
+- When the relay refuses this host's relay credential (HTTP 401 or 403), `hmob relay run` says so once, with the `hmob relay configure` command that sets the right one, and waits at least 30 seconds between attempts until it is accepted. `hmob relay status` shows the refusal too. The credential never appears in the output.
+- `hmob relay configure` with a new credential reminds you to restart the relay service with `hmob install-service --relay`.
+
+Before going back to a version older than 1.4, turn off Notifications from this host on each phone while the phone is connected to it (on Android, with this host open): older versions include each phone's push registration, keys included, in the device list they give to directly connected phones. After you upgrade again, turn them back on.
+
 ## 1.3
 
 v1.3.0, 3 December 2026.
