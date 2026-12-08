@@ -22,6 +22,7 @@ The site is available in English, Deutsch, Español, Français, Português (Bras
 - [Files both ways: open what your agents make, send them documents](https://hmob.app/blog/files-both-ways/): Hmob 1.2 opens any file your herdr agents write, PDFs, Office files and video included, and sends documents from your iPhone or iPad to an agent.
 - [Hmob for Android, now in beta](https://hmob.app/blog/hmob-for-android-beta/): Hmob now runs on Android 10 and later: a free beta APK that pairs with the same self-hosted gateway. What is in it, what is not yet, and how to install it.
 - [Your hmob relay on AWS, deployed by your coding agent](https://hmob.app/blog/hmob-relay-on-aws/): A new open-source hmob relay in your own AWS account: Rust on Lambda behind CloudFront, end-to-end encrypted, for a few dollars a month.
+- [Lock-screen notifications: your agents reach you with the app closed](https://hmob.app/blog/lock-screen-notifications/): Hmob 1.4 for iPhone, iPad and Android, with gateway 1.4, tells you on the lock screen when an agent needs you or finishes. Each notification is end-to-end encrypted for your phone.
 - [Open a cloud host's files on your Mac from herdr](https://hmob.app/blog/open-remote-files-on-your-mac/): Agents on a remote Linux host write PDFs, slides, spreadsheets and videos. herdr-open sends them over SSH to your Mac and opens them as if they were local.
 
 ## Optional

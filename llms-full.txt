@@ -994,7 +994,7 @@ herdr tracks the state of each agent it runs: `working`, `blocked`, `idle` or `d
 
 Hmob does not parse the agent's screen to guess its state. If herdr says an agent is blocked, Hmob says it needs you.
 
-While the app is open and connected, it also notifies you: "needs you" with a sound, "is done" silently. It cannot wake a locked phone, so an agent that blocks while the phone is in your pocket shows up the next time you open Hmob, at the top of the inbox.
+While the app is open and connected, it also notifies you: "needs you" with a sound, "is done" silently. It cannot wake a locked phone, so an agent that blocks while the phone is in your pocket shows up the next time you open Hmob, at the top of the inbox. (Since gateway 1.4 and Hmob 1.4 it can: see [lock-screen notifications](/blog/lock-screen-notifications/).)
 
 ## The inbox: read the question, answer it
 
@@ -1130,7 +1130,7 @@ It is a native app, written in Kotlin with Jetpack Compose. The terminal is the 
 
 These are on iPhone and iPad but not yet on Android:
 
-- Notifications on the lock screen while the app is closed.
+- Notifications on the lock screen while the app is closed. (They arrived in Android 1.4: see [lock-screen notifications](/blog/lock-screen-notifications/).)
 - Sending a screenshot or photo to an agent.
 - Slash-command suggestions as you type, and starting a new agent from the phone.
 - herdr's native views of spaces and panes; Android shows each pane as a terminal instead.
@@ -1165,6 +1165,8 @@ curl -fsSL https://hmob.app/install.sh | sh
 - Pairing credentials are encrypted with a key in the Android Keystore that never leaves the phone. They are excluded from Android backups and from transfers to a new phone.
 - The app does not use Google Play services. QR codes are decoded on the phone from the camera frames, which are not stored or sent anywhere, and the camera is only used while you scan.
 - Notifications come from the app itself; no push service is involved and nothing about them leaves the phone.
+
+Since Android 1.4 that has changed for lock-screen notifications: on phones with Google Play services they come through the Hmob push service and Firebase Cloud Messaging, end-to-end encrypted. See [lock-screen notifications](/blog/lock-screen-notifications/).
 
 The [privacy policy](/privacy/) has the full picture for both apps.
 
@@ -1226,6 +1228,75 @@ Pairing stays with you. When the agent is done, run `hmob add "My phone"` in you
 - **It is for your own devices.** Your hosts can share one relay; other people deploy their own.
 
 Start with the [AWS relay guide](/install/aws-relay/), or read the code and the measurements in the [repository](https://github.com/hmob-app/aws-relay).
+
+---
+
+# Lock-screen notifications: your agents reach you with the app closed
+
+Source: https://hmob.app/blog/lock-screen-notifications/
+
+Hmob 1.4 for iPhone, iPad and Android, with gateway 1.4, tells you on the lock screen when an agent needs you or finishes. Each notification is end-to-end encrypted for your phone.
+
+Until now Hmob could tell you about an agent only while the app was open. Lock the phone, and an agent that stopped at a permission prompt waited until you opened Hmob again. Hmob 1.4 for iPhone and iPad is now on the App Store, and with it, and with Hmob 1.4 for Android, your lock screen tells you as soon as an agent needs you or finishes, with the app closed.
+
+It works with every setup: a direct connection over Tailscale or WireGuard, the [Cloudflare relay](/install/cloudflare-relay/) and the [AWS relay](/install/aws-relay/). The host needs the hmob gateway 1.4.
+
+## What you see
+
+Each notification names the host and the project on the first line, and the agent and its task on the second:
+
+```text
+build-box · checkout-api
+claude: Fix the flaky payment test
+```
+
+- **Needs you** comes with a sound. On iPhone and iPad it is a Time Sensitive notification, so it can come through a Focus that allows Hmob's Time Sensitive notifications.
+- **Finished** comes quietly: no sound, and on iPhone it goes to Notification Center without lighting the screen. On Android it arrives on a low-importance channel.
+- **One notification per pane.** A newer one replaces the one before it, so an agent that works, stops and works again leaves one entry, not ten.
+- **Tap it**, and Hmob opens that host on that pane, ready for you to read the question and [answer it](/blog/approve-claude-code-from-your-phone/).
+
+While you are looking at a host in the app, its notifications are not shown a second time.
+
+## Choose what you hear about
+
+In **Settings → Notifications** one switch turns everything on or off; it is on unless you turn it off. Below it, every paired host has its own On or Off, and each host's page has a row for every kind of agent, with **Needs you** and **Finished** to turn on or off.
+
+The rows are per kind of agent because herdr does not record which agent started which. When Claude Code starts Codex for a review, turn off **Finished** for codex and you hear only from Claude.
+
+These settings are kept on the host, and the host checks them before it sends anything, so a notification you turned off never leaves the host. A phone and an iPad paired with the same host each have their own. You can change a host's settings without opening it; the change reaches the host the next time the app connects to it. **Send a test notification**, under the main switch, sends one from every host and shows the result for each.
+
+## What the push service can see
+
+A phone gets notifications with the app closed only through Apple or Google, and only from the app's developer, so we run one service for it: the Hmob push service at `push.hmob.app`, on AWS in the United States. It is built so that it does not need to know what your agents are doing:
+
+- The phone registers its push token with the service and gets back an identifier. It makes an encryption key of its own and hands the identifier and the key to each host over the connection it already has with it: pinned TLS over a direct connection, the end-to-end encrypted tunnel through a relay. The key never reaches the service.
+- The host seals every notification for that one phone with ChaCha20-Poly1305 under that key. On iPhone and iPad a notification extension opens it before it is shown; on Android the app does.
+- The service, Apple and Google see the sealed text, whether an agent needs you or has finished, when, and an identifier that lets a newer notification replace an older one. They never see the host, the project, the agent or what it is doing. When the phone cannot open a notification in time, it shows "An agent needs you" or "An agent finished" instead.
+- There is no account. A registration is deleted when you turn notifications off or remove the host, and expires after 90 days without use.
+
+The [privacy policy](/privacy/#notifications) lists everything the service stores and for how long.
+
+## Turn it on
+
+1. **Upgrade the gateway to 1.4 on each host.** Run the install command again, then your `hmob install-service …` command (or `hmob install-service --relay` with a relay), so the service restarts on the new binary:
+
+   ```sh
+   curl -fsSL https://hmob.app/install.sh | sh
+   ```
+
+   The host needs to reach `https://push.hmob.app` over HTTPS. No port opens on the host.
+2. **Update Hmob to 1.4**, from the App Store on iPhone and iPad or from the [download page](/download/) on Android. On Android, lock-screen notifications need Google Play services.
+3. **Allow notifications** if Hmob asks. If you once declined, turn them on for Hmob in the system settings.
+
+That is all. On its next connection to each host, the app registers and hands over the key; no QR code to scan again. To check, tap **Send a test notification** in Settings.
+
+## What to know first
+
+- **Older gateways keep working.** A host still on a gateway older than 1.4 notifies you only while the app is open on it, as before, and Settings says so.
+- **The gateway watches herdr only while a phone is registered.** With notifications off on every phone, it sends nothing.
+- **Going back to an older gateway.** Before you install a version older than 1.4 on a host, turn off **Notifications from this host** on each phone while it is connected to that host. Turn it back on after you upgrade again. The [release notes](/changelog/#14) explain why.
+
+Upgrade the gateway with the [install guide](/install/#upgrade-and-uninstall), and read what else 1.4 brings in the [release notes](/changelog/).
 
 ---
 
