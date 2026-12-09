@@ -742,6 +742,21 @@ What each version of the hmob gateway added and fixed.
 
 Each release works with every version of the app: an older app keeps working as before, and a newer app hides what an older gateway cannot do. Upgrade with the install command, then run your `hmob install-service …` command again so the service restarts on the new binary (see [Upgrade and uninstall](/install/#upgrade-and-uninstall)). Every version is on the [download page](/download/#gateway). `hmob --version` prints the version on your host.
 
+## 1.5
+
+v1.5.0, 9 December 2026.
+
+### New
+
+- **Your own slash commands in opencode, Kiro CLI and Antigravity CLI (agy).** Type `/` in one of their panes to see the commands and skills you made for that agent, from the folders it reads itself:
+  - opencode: `~/.config/opencode/commands` and the project's `.opencode/commands`. A file in a subfolder, such as `team/review.md`, is `/team/review`.
+  - Kiro CLI: `~/.kiro/prompts`, `~/.kiro/skills` and `~/.agents/skills`, and the same folders in the project.
+  - agy: `~/.gemini/config/skills`, `~/.gemini/config/global_workflows` and `~/.gemini/config/workflows`, and the project's `.agents/skills` and `.agents/workflows` (or `.agent/`, `_agents/`, `_agent/`).
+
+  As for Claude Code and Codex, only a command's name, description and argument hint leave the host. Commands kept in an agent's configuration file are not read, because those files also hold credentials. Older apps list the new commands too. Hmob 1.5 on the phone also suggests the built-in commands of these agents and narrows opencode's nested names as you type.
+- **Send videos, and several files at once.** The gateway now takes videos (MP4, MOV, M4V, 3GP, WebM, MKV and AVI), unchanged and recognised by their content, under the same limit as other files: 20 MB by default, or up to 64 MB with `HMOB_UPLOAD_MAX_MB`. With Hmob 1.5 on the phone you can pick up to 10 photos, videos and files at once; they upload one after another, and their paths go into your prompt in the order you picked them.
+- **One relay connection after full-screen herdr.** Through a relay, leaving full-screen herdr now closes only that view on the host, so the app keeps using the same relay connection instead of connecting again. Needs Hmob 1.5 on iPhone or iPad.
+
 ## 1.4
 
 v1.4.0, 7 December 2026.
