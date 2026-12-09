@@ -103,6 +103,45 @@ The hmob gateway runs next to [herdr](https://herdr.dev) on the machine that hos
 
 Hmob needs herdr: the gateway reads the herdr sessions on its host, so every agent you run in a herdr pane, such as Claude Code or Codex, shows up in the app. No SSH server or SSH keys are involved.
 
+## Quick start: herdr on your Mac, with Tailscale
+
+If herdr runs on your Mac (Apple silicon), start here. The phone needs the Hmob app, from the [App Store](https://apps.apple.com/app/id6839903081) or as the [Android APK](/download/#android).
+
+1. Install [Tailscale](https://tailscale.com/download) on the Mac and on the phone, and sign in to the same account on both.
+2. Install the gateway on the Mac:
+
+   ```sh
+   curl -fsSL https://hmob.app/install.sh | sh
+   ```
+
+   If the script says `~/.local/bin` is not on your `PATH`, add it (for zsh):
+
+   ```sh
+   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && exec zsh
+   ```
+
+3. Run the gateway at login, listening on the Mac's Tailscale address only:
+
+   ```sh
+   TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+   command -v tailscale >/dev/null && TS=tailscale
+   TS_IP="$("$TS" ip -4)"
+   hmob install-service --bind "$TS_IP"
+   hmob status
+   ```
+
+4. Pair your phone:
+
+   ```sh
+   hmob pair --url "https://$TS_IP:8443"
+   ```
+
+   With Tailscale turned on in the phone, open the Hmob app, tap **Scan pairing QR code** and scan the code in your terminal. The code is valid for 5 minutes and can be used once.
+
+[Mac with Tailscale](/install/mac-tailscale/) explains each step and covers troubleshooting. No host yet? On the app's pairing screen, tap **Try the demo (no host needed)**: it runs on your phone with a pretend host and agents.
+
+## All setups
+
 | Where herdr runs | Network | Guide |
 |---|---|---|
 | Your Mac | Tailscale | [Mac with Tailscale](/install/mac-tailscale/) |
@@ -111,7 +150,7 @@ Hmob needs herdr: the gateway reads the herdr sessions on its host, so every age
 | Your Mac or a cloud server | A relay in your own Cloudflare account | [Cloudflare relay](/install/cloudflare-relay/) |
 | Your Mac or a cloud server | A relay in your own AWS account | [AWS relay](/install/aws-relay/) |
 
-**Tailscale** is the quickest route: install it on both ends and sign in to the same account. **WireGuard** needs no third-party coordination service, but you set up the tunnel and the firewall yourself. **A Cloudflare relay** needs nothing on the phone but the app and no open port on the host: both dial out to a relay you deploy on Cloudflare's free plan, which sees only end-to-end encrypted messages. **An AWS relay** works the same way in your own AWS account, for a few dollars a month, and is written for a coding agent to deploy. From gateway 1.4 and Hmob 1.4 on, every setup has lock-screen notifications, both relays included.
+**Tailscale** is the quickest route: install it on both ends and sign in to the same account. **WireGuard** needs no third-party coordination service, but you set up the tunnel and the firewall yourself. **A Cloudflare relay** needs nothing on the phone but the app and no open port on the host: both dial out to a relay you deploy on Cloudflare's free plan, which sees only end-to-end encrypted messages. **An AWS relay** works the same way in your own AWS account, for a few dollars a month, and is written for a coding agent to deploy. From gateway 1.4 and Hmob 1.4 on, every setup has lock-screen notifications, both relays included. If your phone already runs another VPN app, a relay is the simpler choice: a phone keeps only one VPN on at a time.
 
 ## What every setup has in common
 
