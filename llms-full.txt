@@ -918,7 +918,7 @@ Source: https://hmob.app/privacy/
 
 What the Hmob app and gateway do with your data.
 
-_Last updated: 7 December 2026_
+_Last updated: 9 December 2026_
 
 Hmob consists of an iOS app, an Android app and a gateway program that you install on your own computer or server. This policy covers all three, and this website.
 
@@ -966,7 +966,7 @@ Hmob does not include third-party SDKs for analytics or advertising. The Android
 
 To see how many people visit and which pages help them, this website uses two analytics services. Nothing on this website is linked to the apps or to your gateway.
 
-- **Google Analytics** receives the page you open, the page you came from, your browser, device type, screen size and language, your approximate location (country and city, derived from your IP address, which Google Analytics does not store), and three actions: opening the App Store page, downloading the Android APK and copying the install command. It sets first-party cookies (`_ga`, `_ga_*`) to tell repeat visits apart. Visitors in the European Economic Area, the United Kingdom and Switzerland get no cookies: Google receives only cookieless signals without an identifier. Advertising features and Google signals are turned off. The data is kept for 14 months. See [how Google uses this information](https://policies.google.com/technologies/partner-sites); you can opt out with the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout) or any content blocker.
+- **Google Analytics** receives the page you open, the page you came from, your browser, device type, screen size and language, your approximate location (country and city, derived from your IP address, which Google Analytics does not store), and what you do on a page: opening the App Store page, downloading the Android APK or a gateway archive, copying the install command, following a link to another website (Google Analytics receives the link's address) and scrolling to the end of the page. It sets first-party cookies (`_ga`, `_ga_*`) to tell repeat visits apart. Visitors in the European Economic Area, the United Kingdom and Switzerland get no cookies: Google receives only cookieless signals without an identifier. Advertising features and Google signals are turned off. The data is kept for 14 months. See [how Google uses this information](https://policies.google.com/technologies/partner-sites); you can opt out with the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout) or any content blocker.
 - **Cloudflare Web Analytics** counts page views and page load times without cookies and without identifying visitors, under the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/).
 
 ## Children
