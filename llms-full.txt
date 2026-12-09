@@ -687,9 +687,13 @@ Hmob for iPhone and iPad on the App Store, the Android beta APK, and the hmob ga
 
 Hmob is free on the [App Store](https://apps.apple.com/app/id6839903081).
 
+What each version added and fixed: [app release notes](/changelog/app/).
+
 ## Android
 
 <AndroidDownload lang="en" />
+
+What each version added and fixed: [app release notes](/changelog/app/).
 
 ### Install
 
@@ -719,7 +723,7 @@ curl -fsSL https://hmob.app/install.sh | sh -s -- --version v1.0.0
 
 ### Releases
 
-What each version added and fixed: [release notes](/changelog/).
+What each version added and fixed: [gateway release notes](/changelog/).
 
 ### Install a downloaded file
 
@@ -740,7 +744,7 @@ Source: https://hmob.app/changelog/
 
 What each version of the hmob gateway added and fixed.
 
-Each release works with every version of the app: an older app keeps working as before, and a newer app hides what an older gateway cannot do. Upgrade with the install command, then run your `hmob install-service …` command again so the service restarts on the new binary (see [Upgrade and uninstall](/install/#upgrade-and-uninstall)). Every version is on the [download page](/download/#gateway). `hmob --version` prints the version on your host.
+Each release works with every version of the app: an older app keeps working as before, and a newer app hides what an older gateway cannot do. Upgrade with the install command, then run your `hmob install-service …` command again so the service restarts on the new binary (see [Upgrade and uninstall](/install/#upgrade-and-uninstall)). Every version is on the [download page](/download/#gateway). `hmob --version` prints the version on your host. The apps' own changes are in the [app release notes](/changelog/app/).
 
 ## 1.5
 
@@ -1533,3 +1537,116 @@ On macOS your terminal must send Option as Alt for these to reach herdr. In Ghos
 ## Away from the Mac
 
 herdr-open is for when you sit at your Mac. When you step away, [Hmob](/) is an iPhone, iPad and Android app for the same herdr sessions, talking to a small gateway you host yourself, so you can keep an eye on your agents and answer them from your phone.
+
+---
+
+# App release notes
+
+Source: https://hmob.app/changelog/app/
+
+What each version of Hmob for iPhone, iPad and Android added and fixed.
+
+Hmob for iPhone and iPad comes from the [App Store](https://apps.apple.com/app/id6839903081), Hmob for Android (beta) from the [download page](/download/#android). Both platforms usually get the same features under the same version number, but each is released on its own, so a number can exist on one platform only. Every version works with every version of the gateway: a feature that needs a newer gateway stays hidden until the host has it. The gateway's own changes are in the [gateway release notes](/changelog/).
+
+## 1.4
+
+### iPhone and iPad
+
+Version 1.4.0, 8 December 2026.
+
+- Notifications when an agent needs you or finishes, also with the app closed. Your host encrypts each one for this device: the hmob push service and Apple see only "needs you" or "finished", never the host, project or message
+- One Notifications switch in Settings; turn each host on or off, and choose per kind of agent
+- Turn off a host you are not using: its tasks are not loaded and the app does not connect to it
+- New agent on the home screen asks which host and where the agent goes
+- Inbox cards show each agent's working directory
+- A bell with the waiting count on the pane screen
+- The font size stays in sync between Settings and the session
+
+Lock-screen notifications need the hmob gateway 1.4 or later on the host. An older host notifies only while the app is open on it.
+
+### Android
+
+Version 1.4.0, 6 December 2026.
+
+- Lock-screen notifications when an agent needs you or finishes, through the hmob push service and on by default. Your host encrypts each one for this device: the push service and Google see only "needs you" or "finished", never the host, project or message
+- Choose notifications per kind of agent in Settings
+- New agent on the home screen asks which host and where the agent goes
+- Inbox cards show each agent's working directory, and the pane screen has a bell with the waiting count
+- The file browser, the native pane screen, full-screen herdr and Settings now work as on iPhone, links in the terminal included
+- Every screen is translated into all ten languages
+- A program in the terminal can no longer write to the phone's clipboard
+
+Lock-screen notifications need the hmob gateway 1.4 or later on the host and Google Play services on the phone.
+
+## 1.3
+
+### Android
+
+Version 1.3.0, 4 December 2026. There was no iPhone version 1.3; its changes came with 1.4.
+
+- Send images and files to an agent from the compose sheet
+- Slash command suggestions, and starting a new agent from the phone
+- A file viewer with Markdown, syntax highlighting and review comments; open the host's files in other apps, share them or save them
+- A home screen that lists the agents of every host
+- herdr's panes on a native screen, one terminal each, with history, the conversation, the sidebar and swapping panes
+- Drag to scroll back through a program's output
+- A tablet layout, as on the iPad
+- The inbox works as on iPhone
+- A hardware keyboard's keys stay in the terminal
+
+## 1.2
+
+### iPhone and iPad
+
+Version 1.2.0, 3 December 2026.
+
+- Open the files an agent writes (PDFs, Office and Keynote documents, audio, video and more) from the file browser in Quick Look, then share them, save them to Files or open them in another app
+- Images and HTML reports get the same open and share button
+- Downloads show their progress and can be cancelled; set the size limit in Settings (200 MB by default)
+- Send documents and text files to a pane from the compose sheet, not only images
+- Settings now shows the app version and has a "Report a problem" link
+- After a QR scan, the app asks before adding the host
+- Fixes for relay transfers and scrolling
+
+Opening and sending files needs the hmob gateway 1.3 or later on the host. With an older gateway these features are hidden.
+
+### Android
+
+Version 1.2.0, 3 December 2026. The first Android version, for Android 10 or later.
+
+- Pair with a host by scanning its QR code: a direct connection pins the gateway's certificate, and a relay is end-to-end encrypted
+- A terminal for each pane, with a key bar and herdr's shortcuts; Chinese, Japanese and Korean input methods work
+- The inbox, to allow or deny what an agent asks, and a list to jump between herdr's spaces and panes
+- The compose sheet, a file browser and Settings
+- Notifications while the app is open, when an agent needs you or finishes
+- Host credentials stay in the Android Keystore and are left out of backups
+
+Lock-screen notifications, herdr's native pane screen and sending images came in later versions.
+
+## 1.1
+
+### iPhone and iPad
+
+Version 1.1.0, 2 December 2026.
+
+- Send images: pick a photo or take one in the compose sheet. It is stripped of location and other metadata, uploaded to your own host, and its path goes into your prompt
+- Slash command suggestions: type / to see the agent's built-in commands plus your own commands and skills on the host
+- Start a new agent from the home screen or inside a project: pick the agent and a folder. A folder of an open project goes into that project; any other folder gets a new project
+- The home screen's top button is now "New agent"; "Add host" moved to the foot of the list
+- An agent that fails to start now says why
+
+Needs the hmob gateway 1.2 or later on the host, and herdr 0.9.5 or later to start agents. With an older gateway these features are hidden.
+
+## 1.0
+
+### iPhone and iPad
+
+Version 1.0.0, 30 November 2026. The first release.
+
+- Pair with your own host by scanning its QR code; the gateway's certificate is pinned by its fingerprint
+- A terminal for each herdr pane, and herdr's own views of spaces and panes
+- One list of the agents that wait for you or have finished
+- A direct connection over a private network, or a relay with end-to-end encryption
+- Notifications when an agent needs you or finishes
+- A file browser with previews of text and images, and comments on code for review
+- Ten languages, a setup guide on first launch, and a demo host to try the app without one

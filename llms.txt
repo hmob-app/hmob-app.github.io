@@ -24,6 +24,7 @@ The site is available in English, Deutsch, Español, Français, Português (Bras
 - [Your hmob relay on AWS, deployed by your coding agent](https://hmob.app/blog/hmob-relay-on-aws/): A new open-source hmob relay in your own AWS account: Rust on Lambda behind CloudFront, end-to-end encrypted, for a few dollars a month.
 - [Lock-screen notifications: your agents reach you with the app closed](https://hmob.app/blog/lock-screen-notifications/): Hmob 1.4 for iPhone, iPad and Android, with gateway 1.4, tells you on the lock screen when an agent needs you or finishes. Each notification is end-to-end encrypted for your phone.
 - [Open a cloud host's files on your Mac from herdr](https://hmob.app/blog/open-remote-files-on-your-mac/): Agents on a remote Linux host write PDFs, slides, spreadsheets and videos. herdr-open sends them over SSH to your Mac and opens them as if they were local.
+- [App release notes](https://hmob.app/changelog/app/): What each version of Hmob for iPhone, iPad and Android added and fixed.
 
 ## Optional
 
