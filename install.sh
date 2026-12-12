@@ -147,13 +147,30 @@ mv -f "$BINDIR/.hmob.new" "$BINDIR/hmob"
 
 say ""
 say "installed: $BINDIR/hmob ($("$BINDIR/hmob" --version))"
+HMOB=hmob
 case ":$PATH:" in
   *":$BINDIR:"*) ;;
-  *) say "note: $BINDIR is not on your PATH; add it to your shell profile" ;;
+  *) say "note: $BINDIR is not on your PATH; add it to your shell profile"
+     HMOB="$BINDIR/hmob" ;;
 esac
+# Shown as ~/... when it is under the home folder (the shell expands it back).
+case "$HMOB" in
+  "${HOME:-/nonexistent}"/*) HMOB="~${HMOB#"$HOME"}" ;;
+esac
+
+# The gateway keeps its configuration in ${XDG_CONFIG_HOME:-~/.config}/herdr-mobile.
+# Empty or missing: a first install.
+CONFIG_DIR="${XDG_CONFIG_HOME:-${HOME:-}/.config}/herdr-mobile"
 say ""
-say "next: follow the guide for your setup"
-say "  $BASE/install/"
-say ""
-say "Upgrading? Run your 'hmob install-service ...' command again (same --bind)"
-say "so the boot service restarts on this binary."
+if [ -n "$(ls -A "$CONFIG_DIR" 2>/dev/null)" ]; then
+  say "next: follow the guide for your setup"
+  say "  $BASE/install/"
+  say ""
+  say "Upgrading? Run your 'hmob install-service ...' command again (same --bind)"
+  say "so the boot service restarts on this binary."
+else
+  say "next: run  $HMOB add"
+  say "  It connects this computer to the Hmob relay and prints a QR code:"
+  say "  open Hmob on your phone and tap Scan."
+  say "  Other ways to connect: $BASE/install/"
+fi

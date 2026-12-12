@@ -7,6 +7,7 @@ The site is available in English, Deutsch, Español, Français, Português (Bras
 ## Docs
 
 - [Overview](https://hmob.app/): Answer Claude Code, Codex and the other agents in your herdr sessions from your iPhone, iPad or Android phone. Self-hosted gateway, no SSH keys, no account.
+- [Connect your phone](https://hmob.app/start/): Install the hmob gateway next to herdr and run hmob add: the terminal shows a QR code to scan in the Hmob app. No VPN on the phone, no open port.
 - [Choose a setup](https://hmob.app/install/): Set up the hmob gateway next to herdr on your Mac or Linux server and reach it from your phone over Tailscale, WireGuard or your own Cloudflare or AWS relay.
 - [Mac with Tailscale](https://hmob.app/install/mac-tailscale/): Run the hmob gateway on your Mac and reach it from your phone over Tailscale.
 - [Cloud server with Tailscale](https://hmob.app/install/vps-tailscale/): Run the hmob gateway on a Linux cloud server and reach it from your phone over Tailscale.

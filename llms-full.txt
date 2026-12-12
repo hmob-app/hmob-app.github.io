@@ -93,6 +93,33 @@ Hmob is an independent project and is not affiliated with herdr.
 
 ---
 
+# Connect your phone
+
+Source: https://hmob.app/start/
+
+Install the hmob gateway next to herdr and run hmob add: the terminal shows a QR code to scan in the Hmob app. No VPN on the phone, no open port.
+
+Run these two commands in a terminal on the computer where [herdr](https://herdr.dev) runs (your Mac, or the server you SSH into):
+
+```sh
+curl -fsSL https://hmob.app/install.sh | sh
+hmob add
+```
+
+If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/bin/hmob add` instead.
+
+## Scan the code
+
+`hmob add` connects the computer to the Hmob relay (`relay.hmob.app`), sets up a service that reconnects after a restart, and shows a QR code in the terminal. Open Hmob on your phone and tap **Scan**. The phone needs only the app ([App Store](https://apps.apple.com/app/id6839903081) or [Android APK](/download/#android)): no VPN, and no open port on the computer.
+
+The Hmob relay passes only end-to-end encrypted traffic; its plans limit how many phones and tablets can be online at once and how much traffic passes each month. Questions: [Support](/support/).
+
+## Other ways to connect
+
+Use your own network or relay instead: [Mac with Tailscale](/install/mac-tailscale/), [cloud server with Tailscale](/install/vps-tailscale/), [cloud server with WireGuard](/install/vps-wireguard/), [a relay in your own Cloudflare account](/install/cloudflare-relay/) or [in your own AWS account](/install/aws-relay/).
+
+---
+
 # Choose a setup
 
 Source: https://hmob.app/install/
