@@ -1,6 +1,6 @@
 # Hmob
 
-> Hmob is a phone app for answering the coding agents (Claude Code, Codex and others) that run in herdr sessions on your own Mac or Linux server. It shows herdr spaces, tabs and panes as native views with each agent's status, works with herdr TUI sessions and with the Herdr app, and puts blocked and finished agents first. It is free on the App Store for iPhone, iPad and iPhone Duo (https://apps.apple.com/app/id6839903081), and on Android 10 or later as a free beta APK from https://hmob.app/download/#android; the site and the app are in 10 languages. A small self-hosted gateway, hmob, runs next to herdr on the host. The app reaches it over Tailscale, over WireGuard (which needs only the WireGuard UDP port), or through a relay you deploy to your own Cloudflare account on the free plan (https://hmob.app/install/cloudflare-relay/) or to your own AWS account for a few dollars a month (https://hmob.app/install/aws-relay/), which sees only end-to-end encrypted messages. You pair once by QR code and the app then trusts only the gateway's certificate; no SSH server or SSH keys are needed. There is no Hmob account or subscription. Lock-screen notifications, with any connection including the relays, go through the Hmob push service (push.hmob.app), which the developer runs and which only forwards end-to-end encrypted notifications to Apple and Google.
+> Hmob is a phone app for answering the coding agents (Claude Code, Codex and others) that run in herdr sessions on your own Mac or Linux server. It shows herdr spaces, tabs and panes as native views with each agent's status, works with herdr TUI sessions and with the Herdr app, and puts blocked and finished agents first. It is free on the App Store for iPhone, iPad and iPhone Duo (https://apps.apple.com/app/id6839903081), and on Android 10 or later as a free beta APK from https://hmob.app/download/#android; the site and the app are in 10 languages. A small self-hosted gateway, hmob, runs next to herdr on the host. The app reaches it through the Hmob relay (relay.hmob.app), which `hmob add` sets up in one command (https://hmob.app/start/), over Tailscale, over WireGuard (which needs only the WireGuard UDP port), or through a relay you deploy to your own Cloudflare account on the free plan (https://hmob.app/install/cloudflare-relay/) or to your own AWS account for a few dollars a month (https://hmob.app/install/aws-relay/); every relay sees only end-to-end encrypted messages. You pair once by QR code and the app then trusts only the gateway's certificate; no SSH server or SSH keys are needed. There is no Hmob account or subscription. Lock-screen notifications, with any connection including the relays, go through the Hmob push service (push.hmob.app), which the developer runs and which only forwards end-to-end encrypted notifications to Apple and Google.
 
 # Overview
 
@@ -10,7 +10,7 @@ Answer Claude Code, Codex and the other agents in your herdr sessions from your 
 
 Answer your coding agents from your phone.
 
-Your herdr sessions, with Claude Code, Codex and the other agents in them, on your iPhone, iPad, iPhone Duo or Android phone. A small gateway runs on your own Mac or server; the app connects straight to it.
+Your herdr sessions, with Claude Code, Codex and the other agents in them, on your iPhone, iPad, iPhone Duo or Android phone. A small gateway runs on your own Mac or server, and the app reaches it through the Hmob relay, end-to-end encrypted.
 
 Free on the App Store, for iPhone, iPad and iPhone Duo. The Android app is a free beta.
 
@@ -46,11 +46,11 @@ Type / for the pane agent's commands: the built-in ones of Claude Code and Codex
 ### Start a new agent from the phone
 In herdr TUI sessions, pick an agent installed on the host, a folder, and a new tab or a split. The host opens the pane, starts the agent and takes you to it.
 
-### Nothing in between
-The gateway is one binary on your own Mac or Linux server. No Hmob account, no Hmob server, no subscription.
+### End-to-end encrypted
+The gateway is one binary on your own Mac or Linux server. The Hmob relay forwards only end-to-end encrypted traffic, and you can use your own network or relay instead. No Hmob account, no subscription.
 
 ### No open port, no SSH keys
-Reach the gateway over Tailscale or WireGuard, or through a relay in your own Cloudflare or AWS account. Pair once with a QR code; the app then trusts only your gateway's certificate.
+Run `hmob add` and the gateway connects through the Hmob relay, with nothing on the phone but the app. Or reach it over Tailscale or WireGuard, or through a relay in your own Cloudflare or AWS account. Pair once with a QR code; the app then trusts only your gateway's certificate.
 
 ### iPhone, iPad, iPhone Duo and Android, 10 languages
 Split View and Stage Manager on iPad. On iPhone Duo the inner display gets the roomier layout, and the key rows keep clear of the fold. English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어 and Chinese. On Android 10 or later as a beta; some iPhone features are not there yet ([see which](/blog/hmob-for-android-beta/)).
@@ -66,24 +66,27 @@ Split View, Stage Manager and every orientation, with the spaces rail beside the
 |  | Hmob | SSH terminal apps | Cloud remote-control apps |
 | --- | --- | --- | --- |
 | Shows herdr spaces, panes and agent status | Yes, as native views | No, a plain terminal | Only the vendor's own agent |
-| Terminal content passes through a third-party server | No; your own relay sees only ciphertext | No | Yes, the vendor's relay |
+| Terminal content passes through a third-party server | Only end-to-end encrypted: a relay, ours or yours, sees only ciphertext | No | Yes, the vendor's relay |
 | Account or subscription | None | Often a subscription | Required |
-| Set up on the host | One binary, then scan a QR code | An SSH server, with keys or a password | The vendor's CLI and a sign-in |
+| Set up on the host | Two commands, then scan a QR code | An SSH server, with keys or a password | The vendor's CLI and a sign-in |
 | Port open to the internet | None: the gateway is never on the public internet | SSH, unless you add a VPN | None |
 
 ## How it works
 
-Hmob has two parts. The hmob gateway is one binary that runs next to herdr on your Mac (Apple silicon) or Linux server (x86_64 or aarch64). The Hmob app on your iPhone, iPad, iPhone Duo or Android phone connects to it over Tailscale, WireGuard or a relay in your own Cloudflare or AWS account, after you pair once by scanning a QR code. Your terminal content goes only between your phone and your host: a relay sees only end-to-end encrypted messages.
+Hmob has two parts. The hmob gateway is one binary that runs next to herdr on your Mac (Apple silicon) or Linux server (x86_64 or aarch64). The Hmob app on your iPhone, iPad, iPhone Duo or Android phone connects to it through the Hmob relay, or over Tailscale, WireGuard or a relay in your own Cloudflare or AWS account, after you pair once by scanning a QR code. Your terminal content goes only between your phone and your host: a relay sees only end-to-end encrypted messages.
 
-Your Mac or cloud server: herdr, your agent sessions, hmob gateway (One binary. TLS and a one-time pairing code.) ⇄ Tailscale, WireGuard or a relay ⇄ iPhone, iPad, iPhone Duo or Android: Hmob app (Scan the QR code once; from then on it trusts only your gateway’s certificate.)
+Your Mac or cloud server: herdr, your agent sessions, hmob gateway (One binary. TLS and a one-time pairing code.) ⇄ A relay, Tailscale or WireGuard ⇄ iPhone, iPad, iPhone Duo or Android: Hmob app (Scan the QR code once; from then on it trusts only your gateway’s certificate.)
 
-## Install in one line
+## Set up in two commands
 
 ```sh
 curl -fsSL https://hmob.app/install.sh | sh
+hmob add
 ```
 
-Then follow the guide for your setup: [Mac with Tailscale](/install/mac-tailscale/), [cloud server with Tailscale](/install/vps-tailscale/), [cloud server with WireGuard](/install/vps-wireguard/), [a Cloudflare relay](/install/cloudflare-relay/) or [an AWS relay](/install/aws-relay/).
+Run them on the computer where herdr runs. `hmob add` connects it to the Hmob relay and shows a QR code; open Hmob on your phone and tap **Scan**. No VPN, no open port. If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/bin/hmob add` instead.
+
+Prefer your own network or relay? Follow the guide for your setup: [Mac with Tailscale](/install/mac-tailscale/), [cloud server with Tailscale](/install/vps-tailscale/), [cloud server with WireGuard](/install/vps-wireguard/), [a Cloudflare relay](/install/cloudflare-relay/) or [an AWS relay](/install/aws-relay/).
 
 ## Try it before you set anything up
 
@@ -124,15 +127,32 @@ Use your own network or relay instead: [Mac with Tailscale](/install/mac-tailsca
 
 Source: https://hmob.app/install/
 
-Set up the hmob gateway next to herdr on your Mac or Linux server and reach it from your phone over Tailscale, WireGuard or your own Cloudflare or AWS relay.
+Set up the hmob gateway next to herdr on your Mac or Linux server and reach it from your phone through the Hmob relay, Tailscale, WireGuard or your own relay.
 
-The hmob gateway runs next to [herdr](https://herdr.dev) on the machine that hosts your sessions. Your iPhone, iPad or Android phone connects to it over a private network, or through a relay you deploy yourself, so the gateway never listens on the public internet.
+The hmob gateway runs next to [herdr](https://herdr.dev) on the machine that hosts your sessions. Your iPhone, iPad or Android phone connects to it through the Hmob relay, over a private network, or through a relay you deploy yourself, so the gateway never listens on the public internet.
 
 Hmob needs herdr: the gateway reads the herdr sessions on its host, so every agent you run in a herdr pane, such as Claude Code or Codex, shows up in the app. No SSH server or SSH keys are involved.
 
-## Quick start: herdr on your Mac, with Tailscale
+## Quick start: the Hmob relay
 
-If herdr runs on your Mac (Apple silicon), start here. The phone needs the Hmob app, from the [App Store](https://apps.apple.com/app/id6839903081) or as the [Android APK](/download/#android).
+Run these two commands in a terminal on the computer where [herdr](https://herdr.dev) runs (your Mac, or the server you SSH into):
+
+```sh
+curl -fsSL https://hmob.app/install.sh | sh
+hmob add
+```
+
+If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/bin/hmob add` instead.
+
+`hmob add` connects the computer to the Hmob relay (`relay.hmob.app`), sets up a service that reconnects after a restart, and shows a QR code in the terminal. Open Hmob on your phone and tap **Scan**. The phone needs only the app ([App Store](https://apps.apple.com/app/id6839903081) or [Android APK](/download/#android)): no VPN, and no open port on the computer.
+
+The Hmob relay passes only end-to-end encrypted traffic; its plans limit how many phones and tablets can be online at once and how much traffic passes each month. Questions: [Support](/support/).
+
+No host yet? On the app's pairing screen, tap **Try the demo (no host needed)**: it runs on your phone with a pretend host and agents.
+
+## Quick start on your own network: herdr on your Mac, with Tailscale
+
+If herdr runs on your Mac (Apple silicon) and you would rather keep the connection on your own private network, start here. The phone needs the Hmob app, from the [App Store](https://apps.apple.com/app/id6839903081) or as the [Android APK](/download/#android).
 
 1. Install [Tailscale](https://tailscale.com/download) on the Mac and on the phone, and sign in to the same account on both.
 2. Install the gateway on the Mac:
@@ -165,19 +185,20 @@ If herdr runs on your Mac (Apple silicon), start here. The phone needs the Hmob 
 
    With Tailscale turned on in the phone, open the Hmob app, tap **Scan pairing QR code** and scan the code in your terminal. The code is valid for 5 minutes and can be used once.
 
-[Mac with Tailscale](/install/mac-tailscale/) explains each step and covers troubleshooting. No host yet? On the app's pairing screen, tap **Try the demo (no host needed)**: it runs on your phone with a pretend host and agents.
+[Mac with Tailscale](/install/mac-tailscale/) explains each step and covers troubleshooting.
 
 ## All setups
 
 | Where herdr runs | Network | Guide |
 |---|---|---|
+| Your Mac or a cloud server | The Hmob relay | [Quick start](/start/) |
 | Your Mac | Tailscale | [Mac with Tailscale](/install/mac-tailscale/) |
 | A cloud server (EC2, VPS, …) | Tailscale | [Cloud server with Tailscale](/install/vps-tailscale/) |
 | A cloud server | Your own WireGuard tunnel | [Cloud server with WireGuard](/install/vps-wireguard/) |
 | Your Mac or a cloud server | A relay in your own Cloudflare account | [Cloudflare relay](/install/cloudflare-relay/) |
 | Your Mac or a cloud server | A relay in your own AWS account | [AWS relay](/install/aws-relay/) |
 
-**Tailscale** is the quickest route: install it on both ends and sign in to the same account. **WireGuard** needs no third-party coordination service, but you set up the tunnel and the firewall yourself. **A Cloudflare relay** needs nothing on the phone but the app and no open port on the host: both dial out to a relay you deploy on Cloudflare's free plan, which sees only end-to-end encrypted messages. **An AWS relay** works the same way in your own AWS account, for a few dollars a month, and is written for a coding agent to deploy. From gateway 1.4 and Hmob 1.4 on, every setup has lock-screen notifications, both relays included. If your phone already runs another VPN app, a relay is the simpler choice: a phone keeps only one VPN on at a time.
+**The Hmob relay** is the quickest route: `hmob add` sets it up in one command, and the phone needs nothing but the app. **Tailscale** is the quickest way to a private network: install it on both ends and sign in to the same account. **WireGuard** needs no third-party coordination service, but you set up the tunnel and the firewall yourself. **A Cloudflare relay** needs nothing on the phone but the app and no open port on the host: both dial out to a relay you deploy on Cloudflare's free plan, which sees only end-to-end encrypted messages. **An AWS relay** works the same way in your own AWS account, for a few dollars a month, and is written for a coding agent to deploy. From gateway 1.4 and Hmob 1.4 on, every setup has lock-screen notifications, relays included. If your phone already runs another VPN app, a relay is the simpler choice: a phone keeps only one VPN on at a time.
 
 ## What every setup has in common
 
@@ -192,7 +213,7 @@ If herdr runs on your Mac (Apple silicon), start here. The phone needs the Hmob 
 3. **Run it at boot** with `hmob install-service --bind <private address>`: a launchd agent on macOS, a systemd user service on Linux.
 4. **Pair** with `hmob pair --url https://<private address>:8443` and scan the QR code in the app.
 
-   With a relay, steps 3 and 4 are one command, `hmob add`: see the [Cloudflare relay](/install/cloudflare-relay/) or [AWS relay](/install/aws-relay/) guide.
+   With a relay, steps 3 and 4 are one command, `hmob add`: that is all the Hmob relay needs ([quick start](/start/)); for a relay of your own, see the [Cloudflare relay](/install/cloudflare-relay/) or [AWS relay](/install/aws-relay/) guide.
 
 The QR code holds a one-time code (valid for 5 minutes) and the SHA-256 fingerprint of the gateway's certificate. The app accepts that certificate only, so a self-signed certificate works without any warning. Always pair by scanning: manual entry has no fingerprint and fails against a self-signed certificate.
 
@@ -927,7 +948,7 @@ Hmob questions and answers: accounts, supported hosts, gateway versions, pairing
 
 Open an issue at **[github.com/hmob-app/support/issues](https://github.com/hmob-app/support/issues)**. Please include:
 
-- the host platform (macOS, or the Linux distribution and architecture) and the network setup (Tailscale, WireGuard, or a Cloudflare or AWS relay);
+- the host platform (macOS, or the Linux distribution and architecture) and the network setup (the Hmob relay, Tailscale, WireGuard, or a Cloudflare or AWS relay);
 - the output of `hmob --version` and `hmob status`;
 - what the app shows, and the gateway log: `~/Library/Logs/hmob.log` on macOS, `journalctl --user -u hmob` on Linux.
 
@@ -937,7 +958,7 @@ Remove host names, IP addresses and anything else you consider private before po
 
 ### Do I need an account?
 
-No. There is no Hmob account and no Hmob server. The app talks only to the gateway you install.
+No. There is no Hmob account. The Hmob relay that `hmob add` sets up needs no sign-up and passes only end-to-end encrypted traffic; the app talks only to the gateway you install.
 
 ### Is there a subscription?
 
@@ -953,15 +974,15 @@ Yes, you need herdr: the gateway reads the sessions of the herdr on its host, so
 
 ### Do I need SSH or an open port?
 
-No SSH server and no SSH keys: the app talks to the gateway, not to a shell. The gateway never listens on the public internet. With Tailscale it listens on the host's Tailscale address; with a Cloudflare or AWS relay the host and the phone both dial out, so nothing is opened. With WireGuard the host opens only WireGuard's UDP port and nothing for hmob.
+No SSH server and no SSH keys: the app talks to the gateway, not to a shell. The gateway never listens on the public internet. With Tailscale it listens on the host's Tailscale address; with the Hmob relay or a Cloudflare or AWS relay the host and the phone both dial out, so nothing is opened. With WireGuard the host opens only WireGuard's UDP port and nothing for hmob.
 
 ### How is Hmob different from SSH terminal apps and cloud remote-control apps?
 
-An SSH terminal app gives you a plain shell: it needs an SSH server with keys or a password, and it does not know herdr's spaces, panes or agent status. A cloud remote-control app works with its vendor's own agent, needs a sign-in, and passes your session through the vendor's servers. Hmob shows herdr's spaces, panes and every agent's status as native views, connects only to your own gateway, and has no account or subscription.
+An SSH terminal app gives you a plain shell: it needs an SSH server with keys or a password, and it does not know herdr's spaces, panes or agent status. A cloud remote-control app works with its vendor's own agent, needs a sign-in, and passes your session through the vendor's servers. Hmob shows herdr's spaces, panes and every agent's status as native views, keeps the session end-to-end encrypted between the app and your own gateway (a relay, ours or yours, sees only ciphertext), and has no account or subscription.
 
 ### Why does the app need the camera?
 
-To scan the pairing QR code shown by `hmob pair`, and to take a photo when you choose to send one to an agent. Picking an image from Photos needs no photo library permission.
+To scan the pairing QR code shown by `hmob add` or `hmob pair`, and to take a photo when you choose to send one to an agent. Picking an image from Photos needs no photo library permission.
 
 ### Which features need a newer gateway?
 
