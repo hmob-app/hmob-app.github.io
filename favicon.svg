@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Hmob</title>
+  <desc>A frost-blue H with a terminal prompt cut into its left stem.</desc>
+  <defs>
+    <linearGradient id="slate" x2="0.8" y2="1">
+      <stop stop-color="#364354"/>
+      <stop offset=".62" stop-color="#282F3B"/>
+      <stop offset="1" stop-color="#202631"/>
+    </linearGradient>
+    <linearGradient id="frost" x2=".55" y2="1">
+      <stop stop-color="#C9EEF0"/>
+      <stop offset="1" stop-color="#88C0D0"/>
+    </linearGradient>
+    <linearGradient id="fold">
+      <stop stop-color="#88C0D0"/>
+      <stop offset="1" stop-color="#6CA3BA"/>
+    </linearGradient>
+  </defs>
+
+  <rect fill="url(#slate)" width="1024" height="1024" rx="229"/>
+  <path fill="url(#frost)" d="
+    M228 236 H362 Q370 236 370 244 V389 L433 451 H643 V244 Q643 236 651 236
+    H785 Q793 236 793 244 V780 Q793 788 785 788 H651 Q643 788 643 780
+    V573 H433 L370 635 V780 Q370 788 362 788 H228 Q220 788 220 780
+    V599 L305 516 Q309 512 305 508 L220 425 V244 Q220 236 228 236 Z"/>
+  <path fill="url(#fold)" d="M433 451 H643 V573 H433 L495 512 Z"/>
+</svg>

@@ -1,0 +1,1887 @@
+# Hmob
+
+> Hmob is a phone app for answering the coding agents (Claude Code, Codex and others) that run in herdr sessions on your own Mac or Linux server. It shows herdr spaces, tabs and panes as native views with each agent's status, works with herdr TUI sessions and with the Herdr app, and puts blocked and finished agents first. It is free on the App Store for iPhone, iPad and iPhone Duo (https://apps.apple.com/app/id6839903081), and on Android 10 or later as a free APK from https://hmob.app/download/#android; the site and the app are in 10 languages. A small self-hosted gateway, hmob, runs next to herdr on the host. The app reaches it through the Hmob relay (relay.hmob.app), which `hmob add` sets up in one command (https://hmob.app/start/), over Tailscale, over WireGuard (which needs only the WireGuard UDP port), or through a relay you deploy to your own Cloudflare account on the free plan (https://hmob.app/install/cloudflare-relay/) or to your own AWS account for a few dollars a month (https://hmob.app/install/aws-relay/); every relay sees only end-to-end encrypted messages. You pair once by QR code and the app then trusts only the gateway's certificate; no SSH server or SSH keys are needed. There is no Hmob account or subscription. Lock-screen notifications, with any connection including the relays, go through the Hmob push service (push.hmob.app), which the developer runs and which only forwards end-to-end encrypted notifications to Apple and Google.
+
+# Overview
+
+Source: https://hmob.app/
+
+Answer Claude Code, Codex and the other agents in your herdr sessions from your iPhone, iPad or Android phone. Self-hosted gateway, no SSH keys, no account.
+
+Answer your coding agents from your phone.
+
+Your herdr sessions, with Claude Code, Codex and the other agents in them, on your iPhone, iPad, iPhone Duo or Android phone. A small gateway runs on your own Mac or server, and the app reaches it through the Hmob relay, end-to-end encrypted.
+
+Free on the App Store, for iPhone, iPad and iPhone Duo. The Android app is free too.
+
+## When an agent needs you
+### Find the agent that needs you.
+Spaces lists blocked and finished agents first, across all your spaces.
+
+### Answer in its own terminal.
+Open the pane and type `y`, or anything else the agent asks for.
+
+### Watch it finish.
+The agent goes back to work; Hmob shows when it is done.
+
+## Why Hmob
+### herdr, native on your phone
+Spaces, tabs and panes open as native tiles, with each agent's status. Works with herdr TUI sessions and with the Herdr app.
+
+### What needs you comes first
+Blocked and finished agents sit at the top of the list. Tap one and answer it in its own terminal.
+
+### Made for a touch screen
+A key bar with Esc, Ctrl, Tab, arrows and herdr shortcuts; swipe between tabs and panes; write long prompts in a compose panel; browse and read the project's files.
+
+### Send images and documents
+While you write a prompt, pick an image from Photos or take a photo, or attach a PDF, Word, Excel, PowerPoint or text file. Images are shrunk and stripped of their metadata, location included. The file is saved on your host and its path goes into the prompt, where Claude Code and Codex read it.
+
+### Open what your agents make
+The file browser opens any file in the project, not only text and images: PDFs, Office and Keynote documents, audio and video. On iPhone and iPad they open in Quick Look, on Android in the app you choose; share them, save them or pass them to another app. Needs gateway 1.3 or later.
+
+### Slash commands, suggested as you type
+Type / for the pane agent's commands: the built-in ones of Claude Code and Codex, plus the custom commands and skills on your host. The list narrows as you type, and the key bars have a / key.
+
+### Start a new agent from the phone
+In herdr TUI sessions, pick an agent installed on the host, a folder, and a new tab or a split. The host opens the pane, starts the agent and takes you to it.
+
+### End-to-end encrypted
+The gateway is one binary on your own Mac or Linux server. The Hmob relay forwards only end-to-end encrypted traffic, and you can use your own network or relay instead. No Hmob account, no subscription.
+
+### No open port, no SSH keys
+Run `hmob add` and the gateway connects through the Hmob relay, with nothing on the phone but the app. Or reach it over Tailscale or WireGuard, or through a relay in your own Cloudflare or AWS account. Pair once with a QR code; the app then trusts only your gateway's certificate.
+
+### iPhone, iPad, iPhone Duo and Android, 10 languages
+Split View and Stage Manager on iPad. On iPhone Duo the inner display gets the roomier layout, and the key rows keep clear of the fold. English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어 and Chinese. On Android 10 or later with the same features; lock-screen notifications need Google Play services.
+
+## Made for iPad too
+
+*Video: The same flow on iPad, with the spaces rail beside the panes.*
+
+Split View, Stage Manager and every orientation, with the spaces rail beside the panes.
+
+## How Hmob compares
+
+|  | Hmob | SSH terminal apps | Cloud remote-control apps |
+| --- | --- | --- | --- |
+| Shows herdr spaces, panes and agent status | Yes, as native views | No, a plain terminal | Only the vendor's own agent |
+| Terminal content passes through a third-party server | Only end-to-end encrypted: a relay, ours or yours, sees only ciphertext | No | Yes, the vendor's relay |
+| Account or subscription | None | Often a subscription | Required |
+| Set up on the host | Two commands, then scan a QR code | An SSH server, with keys or a password | The vendor's CLI and a sign-in |
+| Port open to the internet | None: the gateway is never on the public internet | SSH, unless you add a VPN | None |
+
+## How it works
+
+Hmob has two parts. The hmob gateway is one binary that runs next to herdr on your Mac (Apple silicon) or Linux server (x86_64 or aarch64). The Hmob app on your iPhone, iPad, iPhone Duo or Android phone connects to it through the Hmob relay, or over Tailscale, WireGuard or a relay in your own Cloudflare or AWS account, after you pair once by scanning a QR code. Your terminal content goes only between your phone and your host: a relay sees only end-to-end encrypted messages.
+
+Your Mac or cloud server: herdr, your agent sessions, hmob gateway (One binary. TLS and a one-time pairing code.) ⇄ A relay, Tailscale or WireGuard ⇄ iPhone, iPad, iPhone Duo or Android: Hmob app (Scan the QR code once; from then on it trusts only your gateway’s certificate.)
+
+## Set up in two commands
+
+```sh
+curl -fsSL https://hmob.app/install.sh | sh
+hmob add
+```
+
+Run them on the computer where herdr runs. `hmob add` connects it to the Hmob relay and shows a QR code; open Hmob on your phone and tap **Scan**. No VPN, no open port. If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/bin/hmob add` instead.
+
+Prefer your own network or relay? Follow the guide for your setup: [Mac with Tailscale](/install/mac-tailscale/), [cloud server with Tailscale](/install/vps-tailscale/), [cloud server with WireGuard](/install/vps-wireguard/), [a Cloudflare relay](/install/cloudflare-relay/) or [an AWS relay](/install/aws-relay/).
+
+## Try it before you set anything up
+
+Install Hmob and tap **No computer at hand? Try the demo**. A pretend host and agents run on the phone, with no network, so you can see the whole flow first.
+
+Hmob is an independent project and is not affiliated with herdr.
+
+---
+
+# Connect your phone
+
+Source: https://hmob.app/start/
+
+Install the hmob gateway next to herdr and run hmob add: the terminal shows a QR code to scan in the Hmob app. No VPN on the phone, no open port.
+
+Run these two commands in a terminal on the computer where [herdr](https://herdr.dev) runs (your Mac, or the server you SSH into):
+
+```sh
+curl -fsSL https://hmob.app/install.sh | sh
+hmob add
+```
+
+If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/bin/hmob add` instead.
+
+On Windows (x86_64), download the zip and run these commands in a normal PowerShell, not as administrator ([more on Windows](/download/#windows)):
+
+<WindowsStart lang="en" />
+
+## Scan the code
+
+`hmob add` connects the computer to the Hmob relay (`relay.hmob.app`), sets up a service that reconnects after a restart, and shows a QR code in the terminal. Open Hmob on your phone and tap **Scan**. The phone needs only the app ([App Store](https://apps.apple.com/app/id6839903081) or [Android APK](/download/#android)): no VPN, and no open port on the computer.
+
+The Hmob relay passes only end-to-end encrypted traffic; its plans limit how many phones and tablets can be online at once and how much traffic passes each month. Questions: [Support](/support/).
+
+## Other ways to connect
+
+Use your own network or relay instead: [Mac with Tailscale](/install/mac-tailscale/), [cloud server with Tailscale](/install/vps-tailscale/), [cloud server with WireGuard](/install/vps-wireguard/), [a relay in your own Cloudflare account](/install/cloudflare-relay/) or [in your own AWS account](/install/aws-relay/).
+
+---
+
+# Choose a setup
+
+Source: https://hmob.app/install/
+
+Set up the hmob gateway next to herdr on your Mac or Linux server and reach it from your phone through the Hmob relay, Tailscale, WireGuard or your own relay.
+
+The hmob gateway runs next to [herdr](https://herdr.dev) on the machine that hosts your sessions. Your iPhone, iPad or Android phone connects to it through the Hmob relay, over a private network, or through a relay you deploy yourself, so the gateway never listens on the public internet.
+
+Hmob needs herdr: the gateway reads the herdr sessions on its host, so every agent you run in a herdr pane, such as Claude Code or Codex, shows up in the app. No SSH server or SSH keys are involved.
+
+## Quick start: the Hmob relay
+
+Run these two commands in a terminal on the computer where [herdr](https://herdr.dev) runs (your Mac, or the server you SSH into):
+
+```sh
+curl -fsSL https://hmob.app/install.sh | sh
+hmob add
+```
+
+If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/bin/hmob add` instead.
+
+`hmob add` connects the computer to the Hmob relay (`relay.hmob.app`), sets up a service that reconnects after a restart, and shows a QR code in the terminal. Open Hmob on your phone and tap **Scan**. The phone needs only the app ([App Store](https://apps.apple.com/app/id6839903081) or [Android APK](/download/#android)): no VPN, and no open port on the computer.
+
+The Hmob relay passes only end-to-end encrypted traffic; its plans limit how many phones and tablets can be online at once and how much traffic passes each month. Questions: [Support](/support/).
+
+No host yet? On the app's pairing screen, tap **No computer at hand? Try the demo**: it runs on your phone with a pretend host and agents.
+
+## Quick start on your own network: herdr on your Mac, with Tailscale
+
+If herdr runs on your Mac (Apple silicon) and you would rather keep the connection on your own private network, start here. The phone needs the Hmob app, from the [App Store](https://apps.apple.com/app/id6839903081) or as the [Android APK](/download/#android).
+
+1. Install [Tailscale](https://tailscale.com/download) on the Mac and on the phone, and sign in to the same account on both.
+2. Install the gateway on the Mac:
+
+   ```sh
+   curl -fsSL https://hmob.app/install.sh | sh
+   ```
+
+   If the script says `~/.local/bin` is not on your `PATH`, add it (for zsh):
+
+   ```sh
+   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && exec zsh
+   ```
+
+3. Run the gateway at login, listening on the Mac's Tailscale address only:
+
+   ```sh
+   TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+   command -v tailscale >/dev/null && TS=tailscale
+   TS_IP="$("$TS" ip -4)"
+   hmob install-service --bind "$TS_IP"
+   hmob status
+   ```
+
+4. Pair your phone:
+
+   ```sh
+   hmob pair --url "https://$TS_IP:8443"
+   ```
+
+   With Tailscale turned on in the phone, open the Hmob app, tap **Scan the QR code on your computer** and scan the code in your terminal. The code is valid for 5 minutes and can be used once.
+
+[Mac with Tailscale](/install/mac-tailscale/) explains each step and covers troubleshooting.
+
+## All setups
+
+| Where herdr runs | Network | Guide |
+|---|---|---|
+| Your Mac or a cloud server | The Hmob relay | [Quick start](/start/) |
+| Your Mac | Tailscale | [Mac with Tailscale](/install/mac-tailscale/) |
+| A cloud server (EC2, VPS, …) | Tailscale | [Cloud server with Tailscale](/install/vps-tailscale/) |
+| A cloud server | Your own WireGuard tunnel | [Cloud server with WireGuard](/install/vps-wireguard/) |
+| Your Mac or a cloud server | A relay in your own Cloudflare account | [Cloudflare relay](/install/cloudflare-relay/) |
+| Your Mac or a cloud server | A relay in your own AWS account | [AWS relay](/install/aws-relay/) |
+
+**The Hmob relay** is the quickest route: `hmob add` sets it up in one command, and the phone needs nothing but the app. **Tailscale** is the quickest way to a private network: install it on both ends and sign in to the same account. **WireGuard** needs no third-party coordination service, but you set up the tunnel and the firewall yourself. **A Cloudflare relay** needs nothing on the phone but the app and no open port on the host: both dial out to a relay you deploy on Cloudflare's free plan, which sees only end-to-end encrypted messages. **An AWS relay** works the same way in your own AWS account, for a few dollars a month, and is written for a coding agent to deploy. From gateway 1.4 and Hmob 1.4 on, every setup has lock-screen notifications, relays included. If your phone already runs another VPN app, a relay is the simpler choice: a phone keeps only one VPN on at a time.
+
+## What every setup has in common
+
+1. **Install herdr** on the host, if it is not there yet.
+2. **Install the gateway**:
+
+   ```sh
+   curl -fsSL https://hmob.app/install.sh | sh
+   ```
+
+   The script picks the binary for your platform, verifies it against the release's `SHA256SUMS` and installs it to `~/.local/bin/hmob`. It needs no root.
+3. **Run it at boot** with `hmob install-service --bind <private address>`: a launchd agent on macOS, a systemd user service on Linux.
+4. **Pair** with `hmob pair --url https://<private address>:8443` and scan the QR code in the app.
+
+   With a relay, steps 3 and 4 are one command, `hmob add`: that is all the Hmob relay needs ([quick start](/start/)); for a relay of your own, see the [Cloudflare relay](/install/cloudflare-relay/) or [AWS relay](/install/aws-relay/) guide.
+
+The QR code holds a one-time code (valid for 5 minutes) and the SHA-256 fingerprint of the gateway's certificate. The app accepts that certificate only, so a self-signed certificate works without any warning. Always pair by scanning: manual entry has no fingerprint and fails against a self-signed certificate.
+
+## Supported platforms
+
+| Host | Binary |
+|---|---|
+| macOS on Apple silicon | `darwin-arm64` |
+| Linux x86_64 (any distribution, static musl build) | `linux-x86_64` |
+| Linux aarch64 / arm64 | `linux-aarch64` |
+
+Intel Macs are not supported.
+
+## Upgrade and uninstall
+
+Upgrade by running the install command again, then your `hmob install-service …` command with the same `--bind` (or `hmob install-service --relay` with a relay), so the service restarts on the new binary.
+
+Uninstall with:
+
+```sh
+hmob uninstall-service --all
+rm ~/.local/bin/hmob
+rm -r ~/.config/herdr-mobile      # pairing state and certificates
+```
+
+---
+
+# Mac with Tailscale
+
+Source: https://hmob.app/install/mac-tailscale/
+
+Run the hmob gateway on your Mac and reach it from your phone over Tailscale.
+
+Your Mac runs herdr and the hmob gateway. Your phone reaches the gateway over your tailnet, so nothing is exposed to your local network or the internet.
+
+## Before you start
+
+- A Mac with Apple silicon, with [herdr](https://herdr.dev) installed.
+- [Tailscale](https://tailscale.com/download) on the Mac **and** on the phone, both signed in to the same tailnet.
+- The Hmob app on the phone: from the App Store on iPhone and iPad, or the [Android APK](/download/#android).
+
+## 1. Install the gateway
+
+```sh
+curl -fsSL https://hmob.app/install.sh | sh
+```
+
+If the script says `~/.local/bin` is not on your `PATH`, add it (for zsh):
+
+```sh
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && exec zsh
+```
+
+## 2. Find the Mac's Tailscale address
+
+The Tailscale app for macOS ships its command-line tool inside the app bundle:
+
+```sh
+TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+command -v tailscale >/dev/null && TS=tailscale
+TS_IP="$("$TS" ip -4)"
+echo "$TS_IP"          # 100.x.y.z
+```
+
+## 3. Run the gateway at login
+
+Listen on the Tailscale address only:
+
+```sh
+hmob install-service --bind "$TS_IP"
+hmob status
+```
+
+This installs a launchd agent that starts at login and restarts if it stops. Logs go to `~/Library/Logs/`.
+
+## 4. Pair your phone
+
+```sh
+hmob pair --url "https://$TS_IP:8443"
+```
+
+With Tailscale turned on in the phone, open the Hmob app, tap **Scan the QR code on your computer** and scan the code in your terminal. The code is valid for 5 minutes and can be used once.
+
+:::note[Why the IP address?]
+The gateway uses a self-signed certificate, which the app trusts through the fingerprint in the QR code. iOS applies extra system trust checks to host names, but not to IP addresses, so pairing by the Tailscale IP works without a publicly trusted certificate.
+:::
+
+## Keep the Mac reachable
+
+The phone can only reach the gateway while the Mac is awake and online. For long agent runs, prevent sleep while on power (**System Settings → Battery → Options**, or **Energy** on a desktop Mac), or run `caffeinate -s` in a terminal.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| Pairing times out | Tailscale is on in the phone; `hmob status` shows the service running; `"$TS" ping <phone-name>` reaches the phone. |
+| "A TLS error caused the secure connection to fail" | You entered the address by hand, or paired by host name. Pair again by scanning a QR code made with `--url https://$TS_IP:8443`. |
+| Terminals open a plain shell | herdr is not found. Reinstall the service after installing herdr: `hmob install-service --bind "$TS_IP"`. |
+
+---
+
+# Cloud server with Tailscale
+
+Source: https://hmob.app/install/vps-tailscale/
+
+Run the hmob gateway on a Linux cloud server and reach it from your phone over Tailscale.
+
+Your cloud server (EC2, a VPS, any Linux machine) runs herdr and the hmob gateway. Your phone reaches it over your tailnet. The server needs **no inbound port** for hmob: no security group or firewall rule to open.
+
+## Before you start
+
+- A Linux server (x86_64 or aarch64) with [herdr](https://herdr.dev) installed, and SSH access to it.
+- [Tailscale](https://tailscale.com/download) on the phone, signed in.
+- The Hmob app on the phone: from the App Store on iPhone and iPad, or the [Android APK](/download/#android).
+
+## 1. Join the server to your tailnet
+
+```sh
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up            # open the printed link and sign in to the same tailnet
+TS_IP="$(tailscale ip -4)"
+echo "$TS_IP"                # 100.x.y.z
+```
+
+## 2. Install the gateway
+
+As the user who runs herdr (not root):
+
+```sh
+curl -fsSL https://hmob.app/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"    # if the script says it is not on PATH
+```
+
+## 3. Run the gateway at boot
+
+Listen on the Tailscale address only:
+
+```sh
+hmob install-service --bind "$TS_IP"
+hmob status
+ss -ltn | grep 8443          # only 100.x.y.z:8443
+```
+
+This installs a systemd user service and enables lingering, so it runs at boot without you logging in. Follow its log with `journalctl --user -u hmob -f`.
+
+## 4. Pair your phone
+
+```sh
+hmob pair --url "https://$TS_IP:8443"
+```
+
+With Tailscale on in the phone, open the Hmob app, tap **Scan the QR code on your computer** and scan the code in your SSH terminal. The code is valid for 5 minutes and can be used once.
+
+:::note[Why the IP address?]
+The gateway uses a self-signed certificate, which the app trusts through the fingerprint in the QR code. iOS applies extra system trust checks to host names, but not to IP addresses, so pairing by the Tailscale IP works without a publicly trusted certificate.
+:::
+
+## Firewall
+
+Keep TCP 8443 closed to the internet; Tailscale carries the traffic. Tailscale connects without any inbound rule. Allowing inbound UDP 41641 is optional and only helps it make direct (rather than relayed) connections.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| Pairing times out | Tailscale is on in the phone; `tailscale status` lists the phone; `hmob status` shows the service running. |
+| "A TLS error caused the secure connection to fail" | You entered the address by hand, or paired by host name. Pair again by scanning a QR code made with `--url https://$TS_IP:8443`. |
+| The service does not start after a reboot | `systemctl --user status hmob` and `journalctl --user -u hmob`. If it started before Tailscale had its address, it retries on its own within seconds. |
+
+---
+
+# Cloud server with WireGuard
+
+Source: https://hmob.app/install/vps-wireguard/
+
+Run the hmob gateway on a Linux cloud server and reach it from your phone through your own WireGuard tunnel.
+
+Like the Tailscale setup, the gateway does **not** listen on the public internet: it listens only on the server's WireGuard address, and the phone reaches it through the tunnel. The difference is that you run the tunnel yourself, with no third-party coordination service. The server opens one UDP port for WireGuard and nothing for hmob.
+
+The examples use these addresses; replace them with your own:
+
+| | Address |
+|---|---|
+| WireGuard network | `10.8.0.0/24` |
+| Server (WireGuard endpoint) | `10.8.0.1`, listening on UDP `51820` |
+| Phone | `10.8.0.2` |
+
+## Before you start
+
+- A Linux server (x86_64 or aarch64) with [herdr](https://herdr.dev) installed, root access, and `wireguard-tools`, `nftables` and `qrencode` installed (for example `sudo apt install wireguard-tools nftables qrencode`).
+- The official WireGuard app ([iPhone and iPad](https://apps.apple.com/app/wireguard/id1441195209), [Android](https://play.google.com/store/apps/details?id=com.wireguard.android)) and the Hmob app on the phone (App Store, or the [Android APK](/download/#android)).
+
+## 1. Server: WireGuard endpoint
+
+Create keys for the server and the phone:
+
+```sh
+sudo sh -c 'umask 077; cd /etc/wireguard &&
+  wg genkey | tee server.key | wg pubkey > server.pub &&
+  wg genkey | tee phone.key  | wg pubkey > phone.pub'
+```
+
+Create `/etc/wireguard/hmobwg.conf`:
+
+```ini
+[Interface]
+Address = 10.8.0.1/32
+ListenPort = 51820
+PostUp = wg set %i private-key /etc/wireguard/server.key
+PreUp = nft -f /etc/wireguard/hmobwg.nft
+PostDown = nft delete table inet hmobwg
+
+[Peer]
+# Phone: the contents of /etc/wireguard/phone.pub
+PublicKey = <phone public key>
+AllowedIPs = 10.8.0.2/32
+```
+
+## 2. Server: let the phone reach hmob only
+
+By default a WireGuard peer can reach every service on the server. Allow only hmob and drop everything else from the tunnel. Create `/etc/wireguard/hmobwg.nft`:
+
+```text
+table inet hmobwg {
+  chain input {
+    type filter hook input priority filter - 5; policy accept;
+    iifname "hmobwg" ip saddr 10.8.0.2 ip daddr 10.8.0.1 tcp dport 8443 accept comment "hmob"
+    iifname "hmobwg" drop
+  }
+}
+```
+
+Start the tunnel:
+
+```sh
+sudo systemctl enable --now wg-quick@hmobwg
+sudo wg show hmobwg
+```
+
+In your cloud firewall or security group, allow **inbound UDP 51820** (narrow the source to the networks you use if you can). Do **not** open TCP 8443.
+
+## 3. Phone: import the tunnel
+
+Generate the phone's configuration on the server and show it as a QR code:
+
+```sh
+SERVER_PUBLIC_IP=203.0.113.10     # your server's public address
+sudo sh -c "umask 077; cat > /etc/wireguard/phone.conf" <<EOF
+[Interface]
+PrivateKey = $(sudo cat /etc/wireguard/phone.key)
+Address = 10.8.0.2/32
+
+[Peer]
+PublicKey = $(sudo cat /etc/wireguard/server.pub)
+Endpoint = $SERVER_PUBLIC_IP:51820
+AllowedIPs = 10.8.0.1/32
+PersistentKeepalive = 25
+EOF
+sudo qrencode -t ansiutf8 < /etc/wireguard/phone.conf
+```
+
+In the WireGuard app, tap **+ → Create from QR code**, scan it and turn the tunnel on. Then delete the phone's key material from the server:
+
+```sh
+sudo rm /etc/wireguard/phone.conf /etc/wireguard/phone.key
+```
+
+`AllowedIPs = 10.8.0.1/32` sends only traffic for the server through the tunnel; the rest of the phone's traffic is unaffected.
+
+## 4. Server: install the gateway
+
+As the user who runs herdr (not root):
+
+```sh
+curl -fsSL https://hmob.app/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"    # if the script says it is not on PATH
+hmob install-service --bind 10.8.0.1
+ss -ltn | grep 8443                     # only 10.8.0.1:8443
+```
+
+This installs a systemd user service and enables lingering, so it runs at boot without you logging in.
+
+## 5. Pair your phone
+
+```sh
+hmob pair --url https://10.8.0.1:8443
+```
+
+With the WireGuard tunnel on, open the Hmob app, tap **Scan the QR code on your computer** and scan the code. Always scan: manual entry has no certificate fingerprint and fails against the gateway's self-signed certificate.
+
+## Rule-based VPN clients (Stash, Clash and similar)
+
+Rule-based clients send private address ranges such as `10.0.0.0/8` outside their tunnel by default, so connecting to `10.8.0.1` times out. Use a private host name instead:
+
+- Pick a name ending in **`.test`** or **`.internal`**, for example `hmob.wg.test`. The app relaxes iOS's system trust check only for these reserved suffixes; the QR fingerprint still decides trust.
+- Run a small DNS server on the server's WireGuard address that answers that name with `10.8.0.1` and forwards everything else (for example `dnsmasq --host-record=hmob.wg.test,10.8.0.1 --listen-address=10.8.0.1 --bind-interfaces --server=1.1.1.1`), and allow TCP/UDP 53 from the phone in `hmobwg.nft` before the drop rule.
+- In the client, use fake-ip DNS, set the WireGuard outbound's `dns` to `10.8.0.1`, and put `DOMAIN,hmob.wg.test,<your WireGuard outbound>` before any LAN-direct rule.
+- Pair with `hmob pair --url https://hmob.wg.test:8443`.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| Pairing times out | The tunnel is on in the WireGuard app and `sudo wg show hmobwg` shows a recent handshake; UDP 51820 is open; `sudo tcpdump -ni hmobwg port 8443` sees packets. |
+| Packets arrive but nothing connects | `sudo nft list table inet hmobwg`: the accept rule is before the drop; `ss -ltn` shows hmob on `10.8.0.1:8443`. |
+| "A TLS error caused the secure connection to fail" | You entered the address by hand, or used a host name not ending in `.test` / `.internal`. Pair again by scanning. |
+| Large screens stall | Lower the tunnel MTU to 1280–1380 (`MTU = 1380` in the phone's `[Interface]`). |
+
+---
+
+# Any host with a Cloudflare relay
+
+Source: https://hmob.app/install/cloudflare-relay/
+
+Reach the hmob gateway through a relay you deploy to your own Cloudflare account, on the free plan. No open port, no VPN, on any network.
+
+The host and the phone both dial out to a small relay in your own Cloudflare account, and the relay passes their messages along. The host needs no open port and no VPN, and the phone connects from any network. It works the same for a Mac at home and for a cloud server.
+
+The relay only ever handles ciphertext. The phone and the host seal every message end to end (ChaCha20-Poly1305) with a key from the pairing QR code, and that key never reaches the relay. The relay's code is open source under the MIT license: [hmob-app/cloudflare-relay](https://github.com/hmob-app/cloudflare-relay).
+
+## Is it the right setup?
+
+Choose it when you cannot or do not want to install Tailscale or WireGuard on the phone. Keep in mind:
+
+- **It runs on Cloudflare's free plan**, which has daily allowances that reset at 00:00 UTC. One person watching agents for eight hours a day stays well inside them; the [relay's README](https://github.com/hmob-app/cloudflare-relay#what-it-costs) has the numbers.
+- **Lock-screen notifications come from the hmob push service, not from the relay.** With gateway 1.4 and Hmob 1.4 on the phone they work through this relay too; the host needs to reach `https://push.hmob.app`.
+- **`workers.dev` addresses are unreliable from some networks**, mainland China among them. If you have a domain on Cloudflare, serve the relay from it (step 3).
+- **The relay is for your own devices.** Do not share it with other people: each person deploys their own.
+
+## Before you start
+
+- A host with [herdr](https://herdr.dev): a Mac with Apple silicon or a Linux server (x86_64 or aarch64).
+- [Node.js](https://nodejs.org/) 24 and `git` on the host.
+- A Cloudflare account (the free plan is enough) with a `workers.dev` subdomain: the dashboard offers one the first time you open **Workers & Pages**.
+- The Hmob app on the phone: from the App Store on iPhone and iPad, or the [Android APK](/download/#android).
+
+## 1. Install the gateway
+
+```sh
+curl -fsSL https://hmob.app/install.sh | sh
+```
+
+## 2. Sign in to Cloudflare
+
+On the host:
+
+```sh
+git clone https://github.com/hmob-app/cloudflare-relay.git && cd cloudflare-relay
+npm ci
+npx wrangler login
+```
+
+`wrangler login` opens a browser to grant access to your Cloudflare account. On a server you reach over SSH, run `npx wrangler login --device` instead: it prints a link and a code to enter in the browser on your computer.
+
+## 3. Deploy the relay
+
+```sh
+scripts/deploy.sh --location apac
+```
+
+Pick the location nearest your host: `wnam` (western North America), `enam` (eastern North America), `sam` (South America), `weur` (western Europe), `eeur` (eastern Europe), `apac` (Asia-Pacific), `oc` (Oceania), `afr` (Africa) or `me` (Middle East). It applies only when the relay first starts; later deployments do not move it.
+
+To serve the relay from a hostname in one of your Cloudflare zones, add `--domain relay.example.com` (run it in a terminal, so wrangler can ask before it takes over an existing DNS record), and pass it again on every later deployment.
+
+The script creates a credential for the relay, uploads it to Cloudflare as a secret with the relay, and stores the relay's address and credential in the host's hmob configuration. It never prints the credential. Check the result with:
+
+```sh
+hmob relay status
+```
+
+## 4. Pair your phone
+
+```sh
+hmob add "My phone"
+```
+
+This prints a QR code, and the first time it also installs the relay service and starts it at boot: a launchd agent on macOS, a systemd user service on Linux (with lingering enabled, so it runs without you logging in). Open the Hmob app, tap **Scan the QR code on your computer** and scan the code.
+
+:::caution[Treat the QR code like a password]
+The relay's QR code holds the key to this pairing, and it does not expire after the first scan. Do not photograph it or paste it anywhere. If someone else may have seen it, revoke the device (below) and add the phone again.
+:::
+
+For a second phone or an iPad, run `hmob add` again with another name. The running service picks it up within a few seconds.
+
+```sh
+hmob devices                     # the paired devices and their ids
+hmob devices --revoke <id>       # unpair one; it is cut off at once
+```
+
+## Update, rotate, remove
+
+- **Update the relay** after a new version: `git pull && scripts/deploy.sh`, with the same `--domain` if you used one. The credential stays the same.
+- **Replace the credential** if it may have leaked: `scripts/deploy.sh --rotate`. Then restart the relay service (`hmob install-service --relay`), and pair every phone again.
+- **Remove the relay** from Cloudflare: `scripts/deploy.sh --delete`.
+
+Several of your own hosts can share one relay; the [relay's README](https://github.com/hmob-app/cloudflare-relay#deploy) explains how to configure the others.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| `hmob add` says no relay is configured | Step 3 did not finish. Run `scripts/deploy.sh` again and check `hmob relay status`. |
+| The phone stays on "Connecting" | The relay service is running: `systemctl --user status hmob-relay` on Linux, `~/Library/Logs/hmob-relay.log` on macOS. |
+| The phone cannot connect from some networks or countries | The network blocks `workers.dev`. Deploy with `--domain` and pair again. |
+| It stops working, then works again after 00:00 UTC | The free plan's daily allowance is used up; it comes back at 00:00 UTC. The Workers Paid plan lifts the limit. |
+| The app asks you to pair again | The credential was rotated or the device revoked. Run `hmob add` and scan the new code. |
+
+---
+
+# Any host with an AWS relay
+
+Source: https://hmob.app/install/aws-relay/
+
+Reach the hmob gateway on your Mac or Linux server through a relay in your own AWS account, built for an AI agent such as Claude Code or Codex to deploy.
+
+The host and the phone both dial out to a small relay in your own AWS account, and the relay passes their messages along. The host needs no open port and no VPN, and the phone connects from any network. Messages travel from the CloudFront edge nearest each device over AWS's network to the region you choose.
+
+The relay only ever handles ciphertext. The phone and the host seal every message end to end (ChaCha20-Poly1305) with a key from the pairing QR code, and that key never reaches the relay. The relay's code is open source under the MIT license: [hmob-app/aws-relay](https://github.com/hmob-app/aws-relay). It speaks the same protocol as the [Cloudflare relay](/install/cloudflare-relay/), so you can switch between the two.
+
+## Is it the right setup?
+
+Choose it when you already use AWS, or when Cloudflare's path from your network is slow or unsteady. Keep in mind:
+
+- **It costs a few dollars a month.** About $3 per million frames, mostly API Gateway's messages; an idle host costs a few cents. Watching agents eight hours a day comes to about $10. CloudFront stays inside its always-free allowance. The [relay's README](https://github.com/hmob-app/aws-relay#what-it-costs) has the numbers.
+- **It is not faster everywhere.** From a host in the same region, a round trip through the AWS relay takes about 50 ms at the median; Cloudflare measured 26–30 ms from a host in the same city. Where Cloudflare's path was slow, the AWS relay was faster and steadier.
+- **Lock-screen notifications come from the hmob push service, not from the relay.** With gateway 1.4 and Hmob 1.4 on the phone they work through this relay too; the host needs to reach `https://push.hmob.app`.
+- **The relay is for your own devices.** Do not share it with other people: each person deploys their own.
+
+## Let your agent deploy it
+
+The steps below are written for a coding agent on the host, such as Claude Code or Codex, in a shell with credentials for the AWS account to deploy to. Give it this prompt:
+
+```text
+Deploy the hmob AWS relay on this host by following https://hmob.app/install/aws-relay/.
+Ask me for the AWS region and whether to use my own domain before you deploy.
+```
+
+When the agent is done, pair your phone yourself (step 6): the QR code is a secret and should not pass through the agent.
+
+## Steps for the agent
+
+Rules for the whole procedure:
+
+- Never print, echo or log the relay credential, and never put it on a command line. `deploy.sh` keeps it out of every output; leave it there.
+- Never run `hmob add` or `hmob pair`: their QR code grants access to the user's terminal. The user runs them (step 6).
+- Never read the files in `~/.config/herdr-mobile/`: they hold the relay credential and the pairing codes.
+- Ask the user before `--rotate`, `--delete` or switching a host that already uses another relay. Each one makes every paired phone pair again.
+- Before you run `deploy.sh`, tell the user the account, region and options you will pass. The script prints them again as it starts.
+
+### 1. Ask the user
+
+- **The AWS region**: the one nearest the host, such as `ap-northeast-1`, `us-west-2` or `eu-west-1`.
+- **A hostname (optional, recommended)**: for example `relay.example.com`, served with TLS 1.2 or later. A public Route 53 hosted zone for its parent (`example.com`) must exist in the account. Without one the relay is served at a `*.cloudfront.net` address.
+- **An email address for alerts (optional)**: it is subscribed to an alarm on repeated refused connections. AWS sends a confirmation email, which the user must confirm.
+
+### 2. Check the host
+
+```sh
+hmob --version          # the hmob gateway
+node --version          # v24 or later
+aws --version
+aws sts get-caller-identity --query Account --output text
+rustup --version
+cargo lambda --version  # 1.9.2
+```
+
+Confirm with the user that the account shown is the one to deploy to. Install what is missing:
+
+| Missing | Install |
+|---|---|
+| `hmob` | `curl -fsSL https://hmob.app/install.sh \| sh` (installs to `~/.local/bin`) |
+| Node.js 24 | from [nodejs.org](https://nodejs.org/) or a version manager such as nvm |
+| AWS CLI | [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) |
+| Rust | `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh -s -- -y`, then `. "$HOME/.cargo/env"` in the same shell; the repository's `rust-toolchain.toml` picks the exact release |
+| cargo-lambda | `uv tool install cargo-lambda==1.9.2` (it brings zig along; install [uv](https://docs.astral.sh/uv/) first if needed). It lands in `~/.local/bin`, which must be on `PATH` |
+
+The host needs `git` too. It can be a Mac with Apple silicon or a Linux server (x86_64 or aarch64): the Lambda functions are cross-compiled for arm64 either way.
+
+If `hmob relay status` shows a relay URL that is not this relay's address, the host uses another relay. Ask the user whether to switch this host to the new one; if so, add `--rotate` to the first deploy in step 4.
+
+### 3. Get the relay
+
+```sh
+git clone https://github.com/hmob-app/aws-relay.git && cd aws-relay
+npm ci
+```
+
+### 4. Deploy
+
+```sh
+scripts/deploy.sh --region <region> [--domain <hostname>] [--alert-email <address>]
+```
+
+The first run takes several minutes: it compiles both functions, deploys the stack and waits for the CloudFront distribution, then runs a smoke test. Let it finish; do not interrupt it. If your shell tool stops commands after less than 20 minutes, run it in the background with its output in a log file, and wait for it to exit.
+
+The script checks every argument and prerequisite before it changes anything. It generates the relay credential, deploys only the credential's SHA-256 digest, and hands the credential to hmob through `hmob relay configure`. A failed smoke test fails the run. Its exit code and last lines say what to do next; follow them.
+
+### 5. Verify
+
+```sh
+hmob relay status
+```
+
+It should show the relay URL: `wss://<hostname>`, or `wss://<id>.cloudfront.net` without a domain. Tell the user the deploy is done and that pairing is theirs.
+
+### 6. The user pairs the phone
+
+The user runs, in their own terminal, not through the agent or its shell escape (such as `!` in Claude Code):
+
+```sh
+hmob add "My phone"
+```
+
+This prints a QR code, and the first time it also installs the relay service and starts it at boot: a launchd agent on macOS, a systemd user service on Linux (with lingering enabled, so it runs without anyone logged in). In the Hmob app, tap **Scan the QR code on your computer** and scan it.
+
+:::caution[Treat the QR code like a password]
+The relay's QR code holds the key to this pairing, and it does not expire after the first scan. Do not photograph it, paste it anywhere or let an agent read it. If someone else may have seen it, revoke the device (below) and add the phone again.
+:::
+
+For a second phone or an iPad, run `hmob add` again with another name. The running service picks it up within a few seconds.
+
+```sh
+hmob devices                     # the paired devices and their ids
+hmob devices --revoke <id>       # unpair one; it is cut off at once
+```
+
+## Update, rotate, remove
+
+Run these from the `aws-relay` folder.
+
+- **Update the relay** after a new version: `git pull && npm ci && scripts/deploy.sh --region <region>`. The credential and the settings (domain, alert address and the others) stay as they were deployed; an option changes one.
+- **Replace the credential** if it may have leaked: `scripts/deploy.sh --region <region> --rotate`. Connections made with the old one are closed. Then restart the relay service (`hmob install-service --relay`) and pair every phone again.
+- **Remove the relay**: `scripts/deploy.sh --region <region> --delete --yes` deletes the stack, its table and DNS records, and the credential's digest. The host's hmob keeps the old address until you configure another relay.
+
+Several of your own hosts can share one relay; the [relay's README](https://github.com/hmob-app/aws-relay#deploy) explains how to configure the others and lists every option.
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| `deploy.sh` stops before deploying | Its message names the missing tool or the invalid option; nothing was changed. It also refuses the long-term access keys of an IAM user: use temporary credentials. |
+| `--domain` is refused | The account needs a public Route 53 hosted zone for the hostname's parent. |
+| "This host is configured for …" | The host uses another relay. Switch with `--rotate`, after asking the user. |
+| `hmob add` says no relay is configured | The deploy did not finish. Run `scripts/deploy.sh` again and check `hmob relay status`. |
+| The phone stays on "Connecting" | Check that the relay service is running: `systemctl --user status hmob-relay` on Linux, `~/Library/Logs/hmob-relay.log` on macOS. |
+| The app shows that it is reconnecting during a burst of output | A frame was lost on the way, which can happen while Lambda starts new instances; the app reconnects by itself. |
+| The app asks you to pair again | The credential was rotated or the device revoked. Run `hmob add` and scan the new code. |
+
+---
+
+# Download
+
+Source: https://hmob.app/download/
+
+Hmob for iPhone and iPad on the App Store, the Android APK, and the hmob gateway for macOS, Linux and Windows, each with its SHA-256 checksum.
+
+## iPhone and iPad
+
+Hmob is free on the [App Store](https://apps.apple.com/app/id6839903081).
+
+What each version added and fixed: [app release notes](/changelog/app/).
+
+## Android
+
+<AndroidDownload lang="en" />
+
+What each version added and fixed: [app release notes](/changelog/app/).
+
+### Install
+
+1. Open this page on your phone and tap **Download the APK**.
+2. Open the downloaded file. The first time, Android asks you to allow your browser to install apps: tap **Settings**, turn on **Allow from this source**, then go back.
+3. Tap **Install**. Google Play Protect may say it doesn't recognise the developer, because the app is not from Google Play; tap **More details**, then **Install anyway**.
+
+On some phones there is one more step. Xiaomi, Redmi and POCO scan the file first; let the scan finish, then install. Huawei and Honor block apps from outside their store while **Pure mode** is on: turn it off in Settings. HarmonyOS NEXT cannot run Android apps.
+
+### Update
+
+Download the new APK and install it over the old one. Your paired hosts and settings stay. If Android says the app conflicts with an existing package, the installed copy was signed by someone else (a build of your own, for example): uninstall it first, then pair again.
+
+### Check the download
+
+Compare the file with the SHA-256 above: `sha256sum hmob-android-*.apk` (Linux), `shasum -a 256 hmob-android-*.apk` (macOS) or `Get-FileHash hmob-android-*.apk` (Windows). With the Android SDK, `apksigner verify --print-certs hmob-android-*.apk` shows the signing certificate's SHA-256, which must match the one above. Every release is signed with the same certificate.
+
+## Gateway
+
+On macOS and Linux, the easiest way to install or upgrade is the install script. It picks the right file for your machine and checks it against `SHA256SUMS` before installing:
+
+```sh
+curl -fsSL https://hmob.app/install.sh | sh
+# a specific version:
+curl -fsSL https://hmob.app/install.sh | sh -s -- --version v1.0.0
+```
+
+### Releases
+
+What each version added and fixed: [gateway release notes](/changelog/).
+
+### Install a downloaded file
+
+Put the tarball and its `SHA256SUMS` in the same directory, then:
+
+```sh
+curl -fsSLO https://hmob.app/install.sh
+sh install.sh --file ./hmob-<version>-<platform>.tar.gz
+```
+
+To check a file by hand: `shasum -a 256 hmob-*.tar.gz` (macOS) or `sha256sum hmob-*.tar.gz` (Linux), and compare with `SHA256SUMS`.
+
+### Windows
+
+The gateway runs on Windows (x86_64) from version 1.7. Install [herdr](https://herdr.dev/docs/install/) first, download the Windows zip from the table above, then in PowerShell:
+
+```powershell
+Get-FileHash .\hmob-<version>-windows-x86_64.zip   # compare with SHA256SUMS
+Expand-Archive .\hmob-<version>-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
+cd "$env:LOCALAPPDATA\Programs\hmob"
+.\hmob.exe install-service --bind <private address>
+.\hmob.exe pair
+```
+
+`install-service` adds a Task Scheduler task that starts the gateway from this folder when you log on, as your own user. Starting with 1.8, run it in a normal PowerShell, not as administrator: a task created as administrator belongs to the Administrators group, and a normal PowerShell can then neither replace nor remove it. Settings and pairings are kept in `%APPDATA%\herdr-mobile`. To upgrade, stop the gateway with `Stop-Process -Name hmob`, unzip the new version over the old one (`Expand-Archive -Force`), and run your `install-service` command again (`install-service --relay` for the relay).
+
+Upgrading from 1.7 takes one more step, once, because 1.7 could create its tasks only as administrator: after unzipping the new version, remove the old tasks in a PowerShell opened as administrator with `& "$env:LOCALAPPDATA\Programs\hmob\hmob.exe" uninstall-service --all`, then, in a normal PowerShell, run `cd "$env:LOCALAPPDATA\Programs\hmob"` and your `install-service` commands. See the [1.8 release notes](/changelog/#18).
+
+---
+
+# Gateway release notes
+
+Source: https://hmob.app/changelog/
+
+What each version of the hmob gateway added and fixed.
+
+Each release works with every version of the app: an older app keeps working as before, and a newer app hides what an older gateway cannot do. Upgrade with the install command, then run your `hmob install-service …` command again so the service restarts on the new binary (see [Upgrade and uninstall](/install/#upgrade-and-uninstall)). Every version is on the [download page](/download/#gateway). `hmob --version` prints the version on your host. The apps' own changes are in the [app release notes](/changelog/app/).
+
+## 1.8
+
+v1.8.1, 16 December 2026. Only the Windows gateway changed; on macOS and Linux, 1.8 works as 1.7 did.
+
+### Fixes
+
+- **The Windows tasks start on battery power and have no time limit.** 1.7 created its Task Scheduler tasks with Windows' defaults, which do not start a task on battery power, end it when the computer switches to battery, and end it after 72 hours. The tasks of 1.8 ignore the power source and have no time limit.
+- **`install-service` restarts a running gateway.** It now replaces the gateway that is running, so a new version or new settings take effect at once, and `uninstall-service` stops the gateway before it removes the task. Both work in a normal PowerShell; 1.7's `install-service` worked only as administrator, and its gateway kept running after its task was ended. When you log on in a second session, for example over Remote Desktop, the gateway now restarts in that session and stops when you log off from it; it does not go back to the first session, and starts again at your next logon.
+- `hmob devices` shows when each phone was last seen, and `hmob relay status` when the relay rejected the host's credential, instead of the current time.
+- **A second gateway on a port in use stops at once.** On Windows, a second gateway started on the address and port of a running one listened next to it, so connections could reach either. From 1.8.1 it exits at start with `cannot listen on …`, as on macOS and Linux.
+- **Task Scheduler's error messages are readable on Windows in other languages.** When `install-service` or `uninstall-service` failed, Task Scheduler's own message came out garbled on a Windows whose messages are not in English, such as Russian, French or Chinese. 1.8.1 decodes it with the console's code page.
+
+### Upgrading from 1.7 on Windows
+
+1.7's tasks belong to the Administrators group, so a normal PowerShell can neither replace nor remove them. Upgrade once, in three steps:
+
+1. Stop the gateway with `Stop-Process -Name hmob`, and unzip 1.8 over 1.7 (`Expand-Archive -Force`).
+2. In a PowerShell opened as administrator, remove the old tasks: `& "$env:LOCALAPPDATA\Programs\hmob\hmob.exe" uninstall-service --all`.
+3. In a normal PowerShell, go to the folder with `cd "$env:LOCALAPPDATA\Programs\hmob"` and run the `install-service` commands you used before: `.\hmob.exe install-service` with the same `--bind` for the gateway, `.\hmob.exe install-service --relay` for the relay.
+
+If `install-service` then says that another program keeps the log file open, a 1.7 `hmob.exe` is still running: end it in Task Manager and run the same `install-service` command again. Later upgrades work as described on the [download page](/download/#windows).
+
+## 1.7
+
+v1.7.0, 14 December 2026.
+
+### New
+
+- **Windows.** The gateway now runs natively on Windows (x86_64), next to herdr for Windows: terminals run in ConPTY, and the gateway talks to herdr over its named pipes. Download the zip from the [download page](/download/#windows); `hmob.exe install-service` then runs the gateway as a Task Scheduler task that starts when you log on, as your own user. Settings and pairings are kept in `%APPDATA%\herdr-mobile`, readable only by your user.
+- **Set the largest upload from the phone.** Hmob 1.7 can set the largest file the host takes, from 1 to 256 MB, in Settings (20 MB until you change it). The setting is kept on the host and applies to every phone; when `HMOB_UPLOAD_MAX_MB` is set, it decides and the app only shows it. Uploads are now written to disk as they arrive instead of being held in memory, and the upload folder keeps at most 200 MB or twice the limit, whichever is larger.
+- **Create a missing working directory.** When the folder chosen for a new agent does not exist, Hmob 1.7 asks, and with your OK the gateway creates it and starts the agent there. The path is followed through every symbolic link first, so nothing is created inside a credential folder such as `~/.ssh`.
+
+### Fixes
+
+- A pane opens at its bottom on the phone even when another herdr client, such as herdr on your computer, left it scrolled up. Before, the phone showed the older lines as if they were the live view, so a question waiting at the bottom could not be seen or answered.
+
+## 1.6
+
+v1.6.0, 11 December 2026.
+
+### New
+
+- **A hosted relay for new hosts.** `hmob add` on a host with no relay now registers it with the free hosted relay at relay.hmob.app, so no port forwarding or own relay is needed. Existing hosts can use `hmob relay configure --hosted`; `hmob relay status` shows the plan, usage and refusals. The relay forwards end-to-end encrypted traffic and sees only connection metadata.
+- **Slash commands for more agents.** Type `/` in a Pi, Kimi Code, Qoder CLI, Qwen Code, MiniMax Code or DeepSeek Harness pane to see the commands and skills you made for that agent, from the folders it reads itself. Hmob 1.6 on the phone also suggests their built-in commands. Only each command's name, description and argument hint leave the host.
+- **Faster live updates.** The app can hold a layout or conversation read open, so changes arrive as they happen instead of waiting for the next poll. Needs Hmob 1.6 on the phone.
+
+### Fixes
+
+- `hmob pair` waits up to 20 seconds for a just-installed service to create its certificate, and exits without a QR code when no gateway is running.
+- `hmob serve` refuses a certificate without its key, a key without its certificate, and `--insecure` together with both. It saves the public URL only after the certificate loads and every address is bound, so a failed start leaves the settings alone.
+- `hmob install-service` now explains how to enable lingering when the service manager refuses it, instead of only printing the refusal.
+
+## 1.5
+
+v1.5.0, 9 December 2026.
+
+### New
+
+- **Your own slash commands in opencode, Kiro CLI and Antigravity CLI (agy).** Type `/` in one of their panes to see the commands and skills you made for that agent, from the folders it reads itself:
+  - opencode: `~/.config/opencode/commands` and the project's `.opencode/commands`. A file in a subfolder, such as `team/review.md`, is `/team/review`.
+  - Kiro CLI: `~/.kiro/prompts`, `~/.kiro/skills` and `~/.agents/skills`, and the same folders in the project.
+  - agy: `~/.gemini/config/skills`, `~/.gemini/config/global_workflows` and `~/.gemini/config/workflows`, and the project's `.agents/skills` and `.agents/workflows` (or `.agent/`, `_agents/`, `_agent/`).
+
+  As for Claude Code and Codex, only a command's name, description and argument hint leave the host. Commands kept in an agent's configuration file are not read, because those files also hold credentials. Older apps list the new commands too. Hmob 1.5 on the phone also suggests the built-in commands of these agents and narrows opencode's nested names as you type.
+- **Send videos, and several files at once.** The gateway now takes videos (MP4, MOV, M4V, 3GP, WebM, MKV and AVI), unchanged and recognised by their content, under the same limit as other files: 20 MB by default, or up to 64 MB with `HMOB_UPLOAD_MAX_MB`. With Hmob 1.5 on the phone you can pick up to 10 photos, videos and files at once; they upload one after another, and their paths go into your prompt in the order you picked them.
+- **One relay connection after full-screen herdr.** Through a relay, leaving full-screen herdr now closes only that view on the host, so the app keeps using the same relay connection instead of connecting again. Needs Hmob 1.5 on iPhone or iPad.
+
+## 1.4
+
+v1.4.0, 7 December 2026.
+
+### New
+
+- **Lock-screen notifications with every setup.** The gateway sends notifications through the hmob push service, over a direct connection as well as through a relay. Each one is encrypted on the host for one phone, so it can name the host, the project, the agent and its task; the push service, Apple and Google see only whether an agent needs you or has finished. Hmob 1.4 on the phone registers by itself, and the notification settings you choose for each agent now reach the host over a direct connection too. The host needs to reach `https://push.hmob.app` over HTTPS, and the gateway watches herdr for notifications only while a phone is registered.
+- **Start an agent in a new project.** In New agent on the home screen, **New project** always starts a new project for the folder, even when one is already open there. Needs Hmob 1.4 on the phone.
+
+### Fixes
+
+- When the relay refuses this host's relay credential (HTTP 401 or 403), `hmob relay run` says so once, with the `hmob relay configure` command that sets the right one, and waits at least 30 seconds between attempts until it is accepted. `hmob relay status` shows the refusal too. The credential never appears in the output.
+- `hmob relay configure` with a new credential reminds you to restart the relay service with `hmob install-service --relay`.
+
+Before going back to a version older than 1.4, turn off Notifications from this host on each phone while the phone is connected to it (on Android, with this host open): older versions include each phone's push registration, keys included, in the device list they give to directly connected phones. After you upgrade again, turn them back on.
+
+## 1.3
+
+v1.3.0, 3 December 2026.
+
+### New
+
+- **Open a pane's files on the phone.** The file browser can now fetch any file in the project, not only text and images: PDF, Office and iWork documents (Keynote included), audio and video. Over a direct connection the file streams with resume; through a relay it comes in pieces, and the app asks before a large download. On iPhone and iPad the file opens in Quick Look, with the share menu.
+- **Send documents, not only images.** The compose sheet can attach PDF, Word, Excel and PowerPoint files (the older `.doc`, `.xls` and `.ppt` too) and plain text. Files are recognised by their content. The limit is 20 MB a file (it was 8 MB for images); set `HMOB_UPLOAD_MAX_MB` (1 to 64) on the host to change it.
+- **Smoother scrolling through a relay.** A drag on a pane can send up to 30 scroll steps in one message, instead of one step per round trip.
+
+### Fixes
+
+- `hmob devices` shows when each device was last seen. Devices paired through a relay always showed `never`, and direct ones kept an old time.
+- Changes to the host's device list (pairing, renaming, revoking) are locked against each other, so two at once can no longer undo one another, a revocation included.
+- Starting a new agent:
+  - with herdr older than 0.9.5, the gateway says to upgrade herdr instead of leaving an empty pane behind;
+  - two agents started at the same moment no longer fail over the same name; the second takes the next free one;
+  - when herdr is too slow to create the pane, the empty pane it made later is closed;
+  - through a relay, each device can start at most 2 agents at a time, and a third is told why at once.
+- `hmob add` and `hmob relay run` without a relay now point to the [Cloudflare relay guide](/install/cloudflare-relay/) and the [install page](/install/).
+
+## 1.2
+
+v1.2.2, 2 December 2026.
+
+### New
+
+- **Send images to an agent.** Pick a photo or take one in the compose sheet. The phone shrinks it and removes its metadata, location included. The gateway keeps it in a private cache folder on the host and deletes it after 24 hours, and its path goes into your prompt.
+- **Slash commands with suggestions.** Type `/` to see the agent's built-in commands and your own commands and skills from `~/.claude/commands`, `~/.claude/skills`, the project's `.claude/` folder and `~/.codex/prompts`.
+- **Start a new agent from the phone**, from the home screen or inside a project: pick an agent installed on the host and a folder. A folder of an open project gets a new tab there; any other folder gets a project of its own. Inside a project you can also choose a tab or a split. Needs herdr 0.9.5 or later.
+
+### Fixes
+
+- A new agent can start in any folder that exists, not only under your home folder. `/` and credential folders (`.ssh`, `.aws`, …) are still refused, now regardless of upper or lower case, which matters on macOS.
+- An agent that fails to start says why: the error includes the last lines of its screen.
+- Installed agents are found on your login shell's `PATH` (nvm, volta, `npm -g`, …), not only on the service's.
+
+## 1.1
+
+v1.1.0, 30 November 2026.
+
+### Fixes
+
+- **No more lost terminal output.** A fast burst of output, such as a long build log, could lose lines on the way to the phone, through a relay most of all. The program writing it now waits for the phone, as it would over SSH.
+
+## 1.0
+
+v1.0.0, 29 November 2026. The first stable release, alongside Hmob 1.0 on the App Store.
+
+- Pairing by QR code: a one-time code, and the gateway's certificate pinned by its fingerprint.
+- A terminal for each herdr pane, herdr's native views of spaces and panes, and the inbox of agents waiting for approval.
+- The file browser, with previews of text and images.
+- Notifications when an agent needs you or finishes.
+- A direct connection over a private network, or a relay with end-to-end encryption.
+- `hmob install-service` for a launchd agent on macOS or a systemd user service on Linux.
+
+---
+
+# Support
+
+Source: https://hmob.app/support/
+
+Hmob questions and answers: accounts, supported hosts, gateway versions, pairing more devices, locking out a lost phone, and how to report a problem.
+
+## Ask a question or report a problem
+
+Open an issue at **[github.com/hmob-app/support/issues](https://github.com/hmob-app/support/issues)**. Please include:
+
+- the host platform (macOS, or the Linux distribution and architecture) and the network setup (the Hmob relay, Tailscale, WireGuard, or a Cloudflare or AWS relay);
+- the output of `hmob --version` and `hmob status`;
+- what the app shows, and the gateway log: `~/Library/Logs/hmob.log` on macOS, `journalctl --user -u hmob` on Linux.
+
+Remove host names, IP addresses and anything else you consider private before posting. **Never post a pairing QR code or its link**: it grants access to your sessions until it expires.
+
+## Frequently asked questions
+
+### Do I need an account?
+
+No. There is no Hmob account. The Hmob relay that `hmob add` sets up needs no sign-up and passes only end-to-end encrypted traffic; the app talks only to the gateway you install.
+
+### Is there a subscription?
+
+No. The iPhone and Android apps and the gateway are free, and there is no account. The only costs are the ones you choose for your own host and network, such as a cloud server; Tailscale's free personal plan and Cloudflare's free plan are enough; a relay in your own AWS account costs a few dollars a month.
+
+### Which coding agents work with Hmob?
+
+Any agent that runs in a herdr pane, such as Claude Code or Codex. The app shows the pane's terminal, so you can answer whatever the agent asks. herdr reports each agent's status, and Hmob puts the blocked and finished ones first. Slash-command suggestions cover the built-in commands of Claude Code and Codex, plus the custom commands and skills on your host.
+
+### Do I need herdr? Does Hmob work with the Herdr app?
+
+Yes, you need herdr: the gateway reads the sessions of the herdr on its host, so shells and tmux sessions outside herdr do not appear. Hmob works with herdr TUI sessions and with the Herdr app. Starting a new agent from the phone works in herdr TUI sessions.
+
+### Do I need SSH or an open port?
+
+No SSH server and no SSH keys: the app talks to the gateway, not to a shell. The gateway never listens on the public internet. With Tailscale it listens on the host's Tailscale address; with the Hmob relay or a Cloudflare or AWS relay the host and the phone both dial out, so nothing is opened. With WireGuard the host opens only WireGuard's UDP port and nothing for hmob.
+
+### How is Hmob different from SSH terminal apps and cloud remote-control apps?
+
+An SSH terminal app gives you a plain shell: it needs an SSH server with keys or a password, and it does not know herdr's spaces, panes or agent status. A cloud remote-control app works with its vendor's own agent, needs a sign-in, and passes your session through the vendor's servers. Hmob shows herdr's spaces, panes and every agent's status as native views, keeps the session end-to-end encrypted between the app and your own gateway (a relay, ours or yours, sees only ciphertext), and has no account or subscription.
+
+### Why does the app need the camera?
+
+To scan the pairing QR code shown by `hmob add` or `hmob pair`, and to take a photo when you choose to send one to an agent. Picking an image from Photos needs no photo library permission.
+
+### Which features need a newer gateway?
+
+Sending images, slash commands from the host and starting a new agent need hmob 1.2 or later on the host; starting an agent also needs herdr 0.9.5 or later. Any app version works with any gateway version: with an older gateway the image button asks you to update hmob, the slash list shows only the built-in commands, and the option to start an agent is not shown. To upgrade, run the install command again (see [Choose a setup](/install/)).
+
+### I lost my phone. How do I lock it out?
+
+On the host, run `hmob devices` to list paired devices and `hmob devices --revoke <id>` to remove one. A revoked device can no longer connect.
+
+### Where do I get the app?
+
+On the App Store: [Hmob](https://apps.apple.com/app/id6839903081). It is free, and the same app runs on iPhone, iPad and iPhone Duo.
+For Android 10 or later, download the APK from the [download page](/download/#android). It is free and has the same features as the iPhone app; lock-screen notifications need Google Play services on the phone.
+
+### Can I try it without a host?
+
+Yes. On the pairing screen, tap **No computer at hand? Try the demo**. The demo runs entirely on your phone, with a pretend host and agents, and uses no network.
+
+### Does Hmob work on iPhone Duo?
+
+Yes. On the inner display Hmob uses the roomier layout it has on iPad; on the outer display it uses the iPhone layout. When the fold divides the screen, the key rows split their keys either side of it.
+
+### Can I pair more than one device?
+
+Yes. Run `hmob pair` again for each device, or `hmob add` with a relay.
+
+### Which hosts are supported?
+
+macOS on Apple silicon, and Linux on x86_64 or aarch64. See [Choose a setup](/install/).
+
+---
+
+# Privacy policy
+
+Source: https://hmob.app/privacy/
+
+What the Hmob app and gateway do with your data.
+
+_Last updated: 16 December 2026_
+
+Hmob consists of an iOS app, an Android app and a gateway program that you install on your own computer or server. This policy covers all three, the Hmob push service and the Hmob relay that we run for them, and this website.
+
+## The short version
+
+The apps and the gateway have no accounts, no analytics, no advertising and no tracking. The app connects to the hosts you pair it with: your own gateway, directly, through a relay you deploy yourself, or through the Hmob relay. Two exceptions involve services we run:
+
+- **Lock-screen notifications**, on by default: we keep a push token for your phone, and Apple or Google delivers the notifications. What a notification says is end-to-end encrypted. See [Notifications](#notifications).
+- **The Hmob relay**, for hosts that use it: it forwards the end-to-end encrypted traffic between your phone and the host without being able to read it. See [The Hmob relay](#the-hmob-relay).
+
+We do not sell any data.
+
+## What stays on your iPhone
+
+- **Pairing credentials**: the address of each gateway you pair with, its certificate fingerprint and the device token it issued. They are stored in the iOS Keychain, readable only on this device and never moved to another device, not even by restoring a backup. Remove a host in the app, or revoke the device on the gateway with `hmob devices --revoke <id>`.
+- **Settings** you choose in the app.
+
+## What stays on your Android phone
+
+- **Pairing credentials**, the same as on iPhone. They are encrypted with a key kept in the Android Keystore, which never leaves the phone, and are excluded from Android backups and from transfers to a new device. Remove a host in the app, or revoke the device on the gateway with `hmob devices --revoke <id>`.
+- **Settings** you choose in the app.
+
+## What goes between your phone and your gateway
+
+Terminal content, session names and the commands you send travel only between the app and your own gateway, encrypted with TLS. The app trusts only the certificate whose fingerprint was in the pairing QR code. We have no access to this traffic. Lock-screen notifications take a separate, also encrypted route; see [Notifications](#notifications).
+
+If you pair through a relay, whether one you deploy in your own cloud account (AWS or Cloudflare) or the Hmob relay, the same traffic passes through that relay end-to-end encrypted (ChaCha20-Poly1305). The key comes from the pairing QR code and exists only on your phone and your host, so the relay sees only ciphertext. What the Hmob relay keeps is described in [The Hmob relay](#the-hmob-relay).
+
+The camera is used to scan pairing QR codes, and to take a photo when you choose to send one to an agent. The app sees only the photos and files you pick and needs no access to your photo library. An image or document you send goes only to your own gateway, the same way as terminal content; before an image leaves your phone, the app shrinks it and removes its metadata, including location. The gateway saves it in a private cache folder on your host (by default `~/.cache/herdr-mobile/uploads`, or `~/Library/Caches/herdr-mobile/uploads` on macOS) and deletes files older than 24 hours when the next one arrives. Camera images of QR codes are not stored or sent anywhere.
+
+The Android app works the same way: the same TLS with the pinned certificate, the same end-to-end encryption through a relay, and the same handling of the photos and documents you send. It decodes QR codes on the phone; those frames are not stored or sent anywhere.
+
+## The Hmob relay
+
+The Hmob relay at `relay.hmob.app` lets your phone reach a host without a network or relay of your own. On a host where nothing is set up yet, `hmob add` registers the host with the Hmob relay after a notice; `hmob add --skip-hosted` does not.
+
+The relay forwards the end-to-end encrypted traffic and cannot read it; apart from the ciphertext, it sees only connection metadata, such as when connections open and close and how much data they carry. To apply each host's limits and stop abuse, it keeps a registration for each host (a random identifier and hashes of its credentials) and the host's usage counts. It stores no IP addresses, apart from a daily count of registrations per network that identifies the network only by a hash; our hosting provider keeps short-lived request logs. Run `hmob relay unregister` on the host to delete its registration; if we have blocked the host for abuse, we keep the registration for 90 days. A host that has not used the relay for a year is deleted automatically, together with its usage counts; the usage records we keep for monitoring are deleted after three months.
+
+## Notifications
+
+While the app is running, it shows notifications itself when an agent needs you or finishes, from what your gateway tells it; these need no push service.
+
+Lock-screen notifications are on by default. Your gateway sends them through the Hmob push service at `push.hmob.app`, and Apple or Google delivers them. For each paired host, the app registers your phone's push token with the push service and gives the host an encryption key that the push service never receives. The host encrypts what each notification says (the host, project, agent, folder and terminal title) with that key, so the push service, Apple and Google cannot read it; they see only delivery details, such as when a notification is sent and whether an agent needs you or has finished. A registration is deleted when you turn off notifications or remove the host in the app, when Apple or Google reports the token as no longer valid, or after 90 days without use.
+
+To stop lock-screen notifications, turn off **Notifications** in the app's settings, or turn off a single host; either deletes the registration. The app then notifies you only while it is open.
+
+## Third-party services
+
+Hmob does not include third-party SDKs for analytics or advertising. The Android app uses Firebase Cloud Messaging only for lock-screen notifications, and only on phones with Google Play services; to issue a push token, Google receives an installation identifier and basic device information. The app's other libraries are open source and send nothing anywhere. Apple and Google deliver notifications under their own terms. A network you use to reach your gateway, such as Tailscale or WireGuard, and a relay you deploy in your own cloud account are covered by your agreements with their providers.
+
+## This website
+
+This website uses Google Analytics, which may set cookies, to count visits and see which pages help visitors. Nothing on it is linked to the apps or your gateway. See [how Google uses this information](https://policies.google.com/technologies/partner-sites); you can opt out with the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout) or a content blocker.
+
+## Children
+
+Hmob is a developer tool and is not directed at children.
+
+## Changes and contact
+
+We will update this page if this policy changes. Questions: open an issue at [github.com/hmob-app/support/issues](https://github.com/hmob-app/support/issues).
+
+---
+
+# Blog
+
+Source: https://hmob.app/blog/
+
+Notes on working with herdr and AI coding agents on remote hosts.
+
+
+
+---
+
+# Answer Claude Code's permission prompts from your phone
+
+Source: https://hmob.app/blog/approve-claude-code-from-your-phone/
+
+Claude Code and Codex stop and wait when they need approval. How Hmob shows which herdr agent is waiting, what it is asking, and answers it in one tap.
+
+You start Claude Code on a cloud server in a [herdr](https://herdr.dev) pane, give it a task and walk away. Ten minutes later it wants to run `npm install` or edit a file, so it stops and asks. Nothing happens until you answer. With a laptop you would come back to a prompt that has been waiting since you left.
+
+Hmob is built around that moment. This post shows how it knows an agent is waiting, how you see what the agent is asking, and how you answer it from an iPhone, an iPad or an Android phone. Codex works the same way.
+
+It describes the hmob gateway 1.3.0, Hmob 1.2 for iPhone and iPad, the Android beta 1.2.0 and herdr 0.9.5. The wording of the prompts comes from Claude Code and Codex and changes between their versions.
+
+## What you need
+
+- herdr on the host, with the agent running in a herdr pane.
+- The hmob gateway next to it, reachable from the phone over Tailscale, WireGuard or a relay in your own Cloudflare account. [Choose a setup](/install/) takes about ten minutes.
+- Hmob on the phone, paired once by scanning the QR code from `hmob pair`.
+
+## How Hmob knows an agent is waiting
+
+herdr tracks the state of each agent it runs: `working`, `blocked`, `idle` or `done`. An agent that stops at a permission prompt is `blocked`. The gateway reads these states from herdr, by listing the agents and by following herdr's status-change events, and the app shows them next to every agent: **Working**, **Needs you**, **Idle** and **Finished**.
+
+Hmob does not parse the agent's screen to guess its state. If herdr says an agent is blocked, Hmob says it needs you.
+
+While the app is open and connected, it also notifies you: "needs you" with a sound, "is done" silently. It cannot wake a locked phone, so an agent that blocks while the phone is in your pocket shows up the next time you open Hmob, at the top of the inbox. (Since gateway 1.4 and Hmob 1.4 it can: see [lock-screen notifications](/blog/lock-screen-notifications/).)
+
+## The inbox: read the question, answer it
+
+On iPhone and iPad, the bell in the terminal toolbar opens the inbox, and its badge counts the agents that need you. The inbox lists the blocked agents first, then the finished ones, then those still working. The Android beta has the same inbox and the same buttons.
+
+Each blocked agent gets a card with a live snapshot of its pane. That is the part that matters: you read the actual prompt, the command Claude Code wants to run or the file it wants to edit, before you answer. Under the snapshot are five buttons, each sent to the pane as keystrokes:
+
+| Button | Sends | In Claude Code | In Codex |
+|---|---|---|---|
+| **Allow** | Enter | Picks the selected option, **Yes**: this action only | Picks the selected option, **Yes, proceed** |
+| **Deny** | Esc | **No, and tell Claude what to do differently** | **No, and tell Codex what to do differently** |
+| **1** | `1` | The first option, **Yes** | The first option |
+| **2** | `2` | The second option, usually "Yes, and don't ask again" for similar actions | The second option |
+| **y** | `y` | | **Yes, proceed** |
+
+Read the snapshot before you tap **2**: the second option is broader than the first, and its exact wording depends on the action and the version. When an agent asks something else, such as a yes/no question or a choice between plans, the same buttons answer it, because they only send keys.
+
+## When the answer is not a yes
+
+**Deny** stops the action, and Claude Code then waits for you to say what to do instead. Tap the card's header to open the agent's pane, then write the instruction. The compose panel is easier than the keyboard for anything longer than a few words: it sends the whole text to the pane and presses Return after it, which you can turn off.
+
+The key bar has what the agents' own shortcuts need:
+
+- **esc** to interrupt an agent that is going the wrong way, and **^C** to stop a command.
+- The arrows, to move through a list of options before **↵**.
+- **tab** with **shift** (on the arrow row) for Shift+Tab, which cycles Claude Code's permission modes, for example to accept edits for the rest of the session.
+- **/** to type a slash command. On iPhone and iPad it suggests the agent's built-in commands, and with gateway 1.2 or later your own commands and skills too.
+
+Swipe left or right to move between tabs, with two fingers between panes, and swipe in from the left edge to go back.
+
+## A routine that works
+
+1. Start the agents on the host as usual, each in its own herdr pane or tab.
+2. Leave. When you have a minute, open Hmob: the bell tells you whether anything is waiting.
+3. In the inbox, read each card's snapshot and tap **Allow** or **Deny**. Open the pane only when you need to write something.
+4. Finished agents are in the inbox too. Open one to read what it did, or browse the files it wrote in the file browser.
+
+On an iPad, Split View keeps Hmob next to whatever else you are doing, so the inbox is a glance away.
+
+## Nothing in between
+
+Your answers go from the phone to your own gateway and from there into the pane, as keystrokes through herdr. There is no Hmob account or Hmob server. A direct connection trusts only your gateway's certificate, which the app learned from the QR code; a relay you deploy yourself sees only end-to-end encrypted messages. No SSH server or SSH keys are involved.
+
+[Get Hmob on the App Store](https://apps.apple.com/app/id6839903081), [download the Android beta](/download/#android), or [try the demo](/support/#can-i-try-it-without-a-host) without a host: on the pairing screen, tap **Try the demo (no host needed)**.
+
+---
+
+# Files both ways: open what your agents make, send them documents
+
+Source: https://hmob.app/blog/files-both-ways/
+
+Hmob 1.2 opens any file your herdr agents write, PDFs, Office files and video included, and sends documents from your iPhone or iPad to an agent.
+
+Coding agents do not only write code. Ask Claude Code or Codex for a benchmark and you get `results.xlsx`; ask for a summary and you get `report.pdf` or an HTML page with charts; ask for a demo and you get `demo.mp4`. And sometimes the input is a file too: a contract, a spec in Word, a spreadsheet someone sent you.
+
+Hmob's file browser has always shown a pane's text files and images. Hmob 1.2 for iPhone and iPad, with the hmob gateway 1.3 on the host, makes it work both ways. You can open whatever the agent made, and you can hand the agent a document from your phone.
+
+## Open what your agents make
+
+Open a pane, then its files. The browser starts at the pane's project: its working folder, or the top of its git repository. Tap a file and Hmob picks the right view:
+
+- **Markdown** is rendered, with a switch to the source.
+- **Code** is highlighted.
+- **Images** are shown inline.
+- **HTML**, such as a report or a coverage page, opens as a page. Its stylesheets and images come from the same folder on the host. Scripts are off by default; turn on **Run page scripts** for a page that needs them.
+- **PDF, Word, Excel, PowerPoint, Keynote, Pages, Numbers**, and **audio and video** (MP4, MOV, MP3, M4A, WAV, FLAC and others) open in Quick Look, the viewer iOS uses for attachments.
+
+From Quick Look, the share button sends the file wherever iOS can: Save to Files, AirDrop, Mail, or another app. Hmob keeps no copy: the downloaded file is deleted when the preview closes.
+
+### Large files
+
+Over a direct connection (Tailscale or WireGuard), the file streams from the gateway, and a download that is interrupted resumes where it stopped. Through a relay, the file comes in pieces, and Hmob asks before it downloads anything over 20 MB. Either way you see the progress and can cancel.
+
+The largest file Hmob will download is set in **Settings → File download limit**: 200 MB by default, up to 2 GB. With a gateway older than 1.3, files up to 8 MB still open, and a larger one tells you to update hmob on the host.
+
+### What the browser does not show
+
+The browser never leaves the pane's project, and a symbolic link that points outside it is refused. Inside it, credential folders (`.ssh`, `.aws`, `.gnupg`, `.kube`, `.docker` and others) and files that look like secrets (`.env`, `*.pem`, private keys, `.netrc`, `credentials.json`) are listed but cannot be opened. An `.env.example` opens.
+
+## Send a document to an agent
+
+In a pane, open the compose panel and tap the attachment button:
+
+- **Photo Library** or **Take Photo** for an image. Hmob scales it to 2048 pixels on the long side and re-encodes it, which removes its metadata, location included.
+- **Choose File** for a document: PDF, Word, Excel or PowerPoint (the older `.doc`, `.xls` and `.ppt` too), or a plain-text file. This needs gateway 1.3.
+
+The gateway checks what the file is from its content, not from its name, and refuses anything else. A document can be up to 20 MB; set `HMOB_UPLOAD_MAX_MB` (1 to 64) on the host to change it.
+
+The file is saved on the host in hmob's cache folder, `~/.cache/herdr-mobile/uploads/` on Linux or `~/Library/Caches/herdr-mobile/uploads/` on macOS, readable only by your user. Its path goes into your prompt where the cursor was, so you finish the sentence around it:
+
+```text
+Read /home/you/.cache/herdr-mobile/uploads/3f9c….pdf and list every deadline in it.
+```
+
+Send it, and the agent opens the file like any other file on the host. Uploads older than 24 hours are deleted the next time you send one, and the oldest go first once the folder passes 200 MB, so the cache does not grow.
+
+## Get it
+
+1. On the host, run the install command again to get gateway 1.3, then restart the service with your `hmob install-service …` command (see [Upgrade and uninstall](/install/#upgrade-and-uninstall)).
+2. On the phone, update Hmob from the [App Store](https://apps.apple.com/app/id6839903081) to 1.2.
+
+The Android beta 1.2.0 has the file browser with text and images. Opening other files in an Android app and sending attachments are not in it yet.
+
+Everything here goes only between your phone and your own gateway. Through a relay you deploy yourself, files travel end-to-end encrypted, as everything else does. The [release notes](/changelog/) list the rest of gateway 1.3.
+
+---
+
+# Hmob for Android, now in beta
+
+Source: https://hmob.app/blog/hmob-for-android-beta/
+
+Hmob now runs on Android 10 and later: a free beta APK that pairs with the same self-hosted gateway. What is in it, what is not yet, and how to install it.
+
+Until now, answering your herdr agents from your phone meant an iPhone or an iPad. Today Hmob for Android 1.2.0 is out as a beta, for Android 10 and later. It is free, it is a signed APK on our [download page](/download/#android), and it talks to the same `hmob` gateway you may already run next to herdr. Nothing changes on the host: pair the Android phone the way you paired the iPhone, with `hmob pair` and a QR code.
+
+It is a native app, written in Kotlin with Jetpack Compose. The terminal is the terminal component of [Termux](https://github.com/termux/termux-app), connected to a pane on your host instead of a local shell.
+
+## What is in the beta
+
+- **A real terminal for each pane.** Wide characters line up correctly, and input methods compose text, Chinese included, before it is sent.
+- **A key bar for agent work.** Ctrl-C, Esc, sticky Ctrl and Alt, Tab, an arrow row with Shift, Home and End, and the herdr chords (`^B` then `c`, `w`, `g`, `z`, `x`, `q`).
+- **The inbox.** Agents waiting for approval are listed in one place; tap **Allow** or **Deny** without opening the pane.
+- **Jump.** A tree of your sessions, tabs and panes, with each agent's status, to go straight to the one you want. A single pane can fill the screen.
+- **Long prompts.** Write up to 32 KB of text in a compose field and send it to the pane in one go.
+- **Files.** Browse the project's directories on the host and preview text and images.
+- **Notifications** when an agent needs you or finishes, while the app is open and connected.
+- **Several hosts**, each paired by scanning, by typing the code, or by opening a pairing link (the app asks before it connects).
+- **Direct or relay.** A direct connection pins the gateway's certificate from the QR code. Through a relay you deploy yourself, the app uses the same end-to-end encryption as on iPhone, so the relay only ever sees ciphertext.
+- **The demo.** Tap **Try the demo (no host needed)** to see the whole flow with a pretend host and agents, on the phone, with no network.
+- **Ten languages**, the same as the iPhone app.
+
+## Not there yet
+
+*Update, 15 December 2026: since version 1.7.1 Hmob for Android is no longer a beta. Everything in this list has arrived on Android, except Wake-on-LAN, which the iPhone app never had either.*
+
+When this post came out, this list named these as missing on Android:
+
+- Notifications on the lock screen while the app is closed. (They arrived in Android 1.4: see [lock-screen notifications](/blog/lock-screen-notifications/).)
+- Sending a screenshot or photo to an agent. (Android 1.3.)
+- Slash-command suggestions as you type, and starting a new agent from the phone. (Android 1.3.)
+- herdr's native views of spaces and panes; Android showed each pane as a terminal instead. (Android 1.3.)
+- Wake-on-LAN. (The iPhone app does not have it either.)
+
+## Install it
+
+1. On the phone, open the [download page](/download/#android) and tap **Download the APK** (about 5 MB).
+2. Open the file. The first time, Android asks you to allow your browser to install apps: tap **Settings**, turn on **Allow from this source**, then go back.
+3. Tap **Install**. Google Play Protect may not recognise the developer, because the app is not from Google Play; tap **More details**, then **Install anyway**.
+
+Some phones add a step. Xiaomi, Redmi and POCO scan the file first; let the scan finish. Huawei and Honor block apps from outside their store while **Pure mode** is on. The download page has the details, the APK's SHA-256 and the signing certificate's fingerprint, so you can check the file with `sha256sum` and `apksigner verify --print-certs` before you install it. Every release is signed with the same certificate, so a new version installs over the old one and keeps your paired hosts.
+
+## Pair it
+
+On the host, as the user who runs herdr:
+
+```sh
+hmob pair --url https://<private address>:8443
+```
+
+Then tap **Scan pairing QR code** in the app. The phone reaches the gateway over Tailscale or WireGuard, exactly like an iPhone: install the [Tailscale](https://play.google.com/store/apps/details?id=com.tailscale.ipn) or [WireGuard](https://play.google.com/store/apps/details?id=com.wireguard.android) app on Android and follow the [setup guide](/install/) for your host. If you have not installed the gateway yet, it is one line:
+
+```sh
+curl -fsSL https://hmob.app/install.sh | sh
+```
+
+## What stays on the phone
+
+- Pairing credentials are encrypted with a key in the Android Keystore that never leaves the phone. They are excluded from Android backups and from transfers to a new phone.
+- The app does not use Google Play services. QR codes are decoded on the phone from the camera frames, which are not stored or sent anywhere, and the camera is only used while you scan.
+- Notifications come from the app itself; no push service is involved and nothing about them leaves the phone.
+
+Since Android 1.4 that has changed for lock-screen notifications: on phones with Google Play services they come through the Hmob push service and Firebase Cloud Messaging, end-to-end encrypted. See [lock-screen notifications](/blog/lock-screen-notifications/).
+
+The [privacy policy](/privacy/) has the full picture for both apps.
+
+## Tell us what breaks
+
+It was a beta then, and some things did not work as they should on some phones. If you hit a problem, [open an issue](https://github.com/hmob-app/support/issues/new/choose) and pick **Android (APK)** as the app. Leave out host names, IP addresses, and above all any pairing QR code or link.
+
+---
+
+# Your hmob relay on AWS, deployed by your coding agent
+
+Source: https://hmob.app/blog/hmob-relay-on-aws/
+
+A new open-source hmob relay in your own AWS account: Rust on Lambda behind CloudFront, end-to-end encrypted, for a few dollars a month.
+
+A relay is the easiest way to reach your agents from a phone: the host and the phone both dial out to it, so the host opens no port and the phone needs no VPN. Until now the self-hosted option was the [Cloudflare relay](/install/cloudflare-relay/), free on Cloudflare's plan. Today there is a second one: [hmob-app/aws-relay](https://github.com/hmob-app/aws-relay), a relay in your own AWS account, open source under the MIT license.
+
+## Why another relay
+
+Every keystroke you type on the phone and every line an agent prints goes through the relay, so the path to it is the path you feel. From most places Cloudflare's path is short. From some networks it is not. If you already run your hosts on AWS, or Cloudflare is slow from where you are, the AWS relay carries the trip on AWS's network: each device connects to the CloudFront edge nearest it, and CloudFront carries the frames from there to the region you deploy in.
+
+Both relays speak the same protocol: the same messages, error codes and size limits. The app and the gateway need no change, and switching relays means deploying the other one and pairing again.
+
+## What is inside
+
+```text
+phone ──► CloudFront ──► API Gateway WebSocket ──► Lambda (Rust) ──► DynamoDB
+host  ──►  (nearest edge)    (your region)
+```
+
+- **Rust on Lambda, for latency.** Forwarding a frame is one Lambda invocation. Written in Rust, it takes about 11 ms when warm, against 38 ms for an earlier Python version, which halved the round trip. The warm path makes no database call: who sits on the other end of a pairing is cached and checked again every few seconds.
+- **About 50 ms per round trip.** That is the median from a host in the same region, with no frame lost at 10 frames per second each way. A Cloudflare relay in the same city is faster, at 26–30 ms; the AWS relay wins where Cloudflare's path is the slow part.
+- **A few dollars a month.** About $3 per million frames, mostly API Gateway's messages. An idle host costs a few cents; watching agents eight hours a day comes to about $10. CloudFront stays inside its always-free allowance.
+
+## What the relay can see
+
+Nothing you type and nothing your agents print. The phone and the host seal every message end to end (ChaCha20-Poly1305) with a key from the pairing QR code, and that key never reaches AWS. The relay sees a pair id (a one-way hash), which side a socket is, when sockets come and go, and message sizes.
+
+Its own credential is handled the same way. AWS holds only a SHA-256 digest of it, never the credential itself. A connection missing the credential or CloudFront's origin header is refused by API Gateway before any relay code runs, a wrong one is refused by the authorizer, and an alarm fires when refusals pile up. The deploy script prints none of these secrets and never puts them on a command line.
+
+## Your agent deploys it
+
+You need an AWS account and a host with herdr and the [hmob gateway](/install/). The deploy builds two Rust functions and a small stack, so the [guide](/install/aws-relay/) is written for a coding agent to follow. Give Claude Code or Codex this prompt on the host:
+
+```text
+Deploy the hmob AWS relay on this host by following https://hmob.app/install/aws-relay/.
+Ask me for the AWS region and whether to use my own domain before you deploy.
+```
+
+The agent checks the host and installs what is missing (Node.js, Rust, cargo-lambda). It asks you for a region and an optional domain, deploys, and checks the result with a smoke test. The script hands the credential to hmob on the host itself.
+
+Pairing stays with you. When the agent is done, run `hmob add "My phone"` in your own terminal and scan the code with the app. The QR code holds the key to your terminal, so it should never pass through an agent.
+
+## What to know first
+
+- **Lock-screen notifications** come from the hmob push service, not from the relay, so they work through it as through the Cloudflare relay, with gateway 1.4 and Hmob 1.4 on the phone.
+- **Connections last two hours.** API Gateway ends every socket after two hours; the app and the host reconnect on their own.
+- **Bursts can cost a reconnect.** When a long build log arrives all at once, Lambda starts new instances, and a frame can be lost on the way. Hmob never shows output out of order or with a hole in it: hmob notices the gap, the app shows that it is reconnecting, and both ends reconnect on their own.
+- **It is for your own devices.** Your hosts can share one relay; other people deploy their own.
+
+Start with the [AWS relay guide](/install/aws-relay/), or read the code and the measurements in the [repository](https://github.com/hmob-app/aws-relay).
+
+---
+
+# Lock-screen notifications: your agents reach you with the app closed
+
+Source: https://hmob.app/blog/lock-screen-notifications/
+
+Hmob 1.4 for iPhone, iPad and Android, with gateway 1.4, tells you on the lock screen when an agent needs you or finishes. Each notification is end-to-end encrypted for your phone.
+
+Until now Hmob could tell you about an agent only while the app was open. Lock the phone, and an agent that stopped at a permission prompt waited until you opened Hmob again. Hmob 1.4 for iPhone and iPad is now on the App Store, and with it, and with Hmob 1.4 for Android, your lock screen tells you as soon as an agent needs you or finishes, with the app closed.
+
+It works with every setup: a direct connection over Tailscale or WireGuard, the [Cloudflare relay](/install/cloudflare-relay/) and the [AWS relay](/install/aws-relay/). The host needs the hmob gateway 1.4.
+
+## What you see
+
+Each notification names the host and the project on the first line, and the agent and its task on the second:
+
+```text
+build-box · checkout-api
+claude: Fix the flaky payment test
+```
+
+- **Needs you** comes with a sound. On iPhone and iPad it is a Time Sensitive notification, so it can come through a Focus that allows Hmob's Time Sensitive notifications.
+- **Finished** comes quietly: no sound, and on iPhone it goes to Notification Center without lighting the screen. On Android it arrives on a low-importance channel.
+- **One notification per pane.** A newer one replaces the one before it, so an agent that works, stops and works again leaves one entry, not ten.
+- **Tap it**, and Hmob opens that host on that pane, ready for you to read the question and [answer it](/blog/approve-claude-code-from-your-phone/).
+
+While you are looking at a host in the app, its notifications are not shown a second time.
+
+## Choose what you hear about
+
+In **Settings → Notifications** one switch turns everything on or off; it is on unless you turn it off. Below it, every paired host has its own On or Off, and each host's page has a row for every kind of agent, with **Needs you** and **Finished** to turn on or off.
+
+The rows are per kind of agent because herdr does not record which agent started which. When Claude Code starts Codex for a review, turn off **Finished** for codex and you hear only from Claude.
+
+These settings are kept on the host, and the host checks them before it sends anything, so a notification you turned off never leaves the host. A phone and an iPad paired with the same host each have their own. You can change a host's settings without opening it; the change reaches the host the next time the app connects to it. **Send a test notification**, under the main switch, sends one from every host and shows the result for each.
+
+## What the push service can see
+
+A phone gets notifications with the app closed only through Apple or Google, and only from the app's developer, so we run one service for it: the Hmob push service at `push.hmob.app`. It is built so that it does not need to know what your agents are doing:
+
+- The phone registers its push token with the service and gets back an identifier. It makes an encryption key of its own and hands the identifier and the key to each host over the connection it already has with it: pinned TLS over a direct connection, the end-to-end encrypted tunnel through a relay. The key never reaches the service.
+- The host seals every notification for that one phone with ChaCha20-Poly1305 under that key. On iPhone and iPad a notification extension opens it before it is shown; on Android the app does.
+- The service, Apple and Google see the sealed text, whether an agent needs you or has finished, when, and an identifier that lets a newer notification replace an older one. They never see the host, the project, the agent or what it is doing. When the phone cannot open a notification in time, it shows "An agent needs you" or "An agent finished" instead.
+- There is no account. A registration is deleted when you turn notifications off or remove the host, and expires after 90 days without use.
+
+The [privacy policy](/privacy/#notifications) says what the service stores and for how long.
+
+## Turn it on
+
+1. **Upgrade the gateway to 1.4 on each host.** Run the install command again, then your `hmob install-service …` command (or `hmob install-service --relay` with a relay), so the service restarts on the new binary:
+
+   ```sh
+   curl -fsSL https://hmob.app/install.sh | sh
+   ```
+
+   The host needs to reach `https://push.hmob.app` over HTTPS. No port opens on the host.
+2. **Update Hmob to 1.4**, from the App Store on iPhone and iPad or from the [download page](/download/) on Android. On Android, lock-screen notifications need Google Play services.
+3. **Allow notifications** if Hmob asks. If you once declined, turn them on for Hmob in the system settings.
+
+That is all. On its next connection to each host, the app registers and hands over the key; no QR code to scan again. To check, tap **Send a test notification** in Settings.
+
+## What to know first
+
+- **Older gateways keep working.** A host still on a gateway older than 1.4 notifies you only while the app is open on it, as before, and Settings says so.
+- **The gateway watches herdr only while a phone is registered.** With notifications off on every phone, it sends nothing.
+- **Going back to an older gateway.** Before you install a version older than 1.4 on a host, turn off **Notifications from this host** on each phone while it is connected to that host. Turn it back on after you upgrade again. The [release notes](/changelog/#14) explain why.
+
+Upgrade the gateway with the [install guide](/install/#upgrade-and-uninstall), and read what else 1.4 brings in the [release notes](/changelog/).
+
+---
+
+# Open a cloud host's files on your Mac from herdr
+
+Source: https://hmob.app/blog/open-remote-files-on-your-mac/
+
+Agents on a remote Linux host write PDFs, slides, spreadsheets and videos. herdr-open sends them over SSH to your Mac and opens them as if they were local.
+
+You run [herdr](https://herdr.dev) on your Mac and connect it to a cloud host over SSH, so your agents work in a big, always-on Linux machine. Sooner or later one of them writes `report.pdf`, `results.xlsx`, `deck.pptx` or `demo.mp4`, and you want to look at it. A terminal cannot show a slide deck, and copying the file with `scp` means leaving herdr, remembering the path and typing the host name.
+
+[herdr-open](https://github.com/hmob-app/herdr-open) (MIT, Go) closes that gap. On the host you pick a file; a moment later it opens on your Mac in the app you would use for it locally. This post shows the setup we use on two Linux hosts and one Mac, and two pitfalls we hit along the way.
+
+## How it works
+
+```
+ your Mac
+ ┌───────────────────────────────────┐
+ │ herdr-open serve (launchd)        │
+ │ ~/.herdr-open/herdr-open.sock     │
+ │ → ~/Downloads/herdr-open/<host>/  │
+ │ → open in the default app         │
+ └─────────────────▲─────────────────┘
+                   │ SSH RemoteForward
+ ┌─────────────────┴─────────────────┐
+ │ ~/.herdr-open/herdr-open.sock     │
+ │ herdr-open send FILE              │
+ │ (shell, herdr popup, yazi key M)  │
+ └───────────────────────────────────┘
+ cloud host (devbox)
+```
+
+- `herdr-open serve` runs on the Mac and listens on a unix socket, `~/.herdr-open/herdr-open.sock`.
+- An SSH `RemoteForward` makes that socket appear on the host at the same place under your remote home directory.
+- On the host, `herdr-open send FILE` writes the file into the socket. The Mac saves it and opens it.
+
+No port is opened on either side, there is no file server and no extra login. Only your user on the host (and root) can reach the socket, and only while the forward is connected.
+
+## What opens, and what does not
+
+The Mac saves every file to `~/Downloads/herdr-open/<remote hostname>/`. What happens next depends on the type:
+
+| Type | Extensions | What happens |
+|---|---|---|
+| Documents | `.pdf` `.txt` `.md` `.log` `.csv` `.json` `.yaml` `.toml` `.diff` `.rtf` | Opened in the default app |
+| Office | `.docx` `.xlsx` `.pptx` `.pages` `.numbers` `.key` | Opened in Word, Excel, PowerPoint, Pages, Numbers or Keynote |
+| Images | `.png` `.jpg` `.gif` `.webp` `.heic` `.tiff` `.bmp` | Opened in Preview (or your default viewer) |
+| Video and audio | `.mp4` `.mov` `.m4v` `.mp3` `.m4a` `.wav` `.aac` `.flac` | Opened in QuickTime (or your default player) |
+| Everything else | scripts, `.command`, `.py`, installers, archives, HTML, SVG, unknown types | Only shown in Finder, never opened |
+
+That last row is deliberate. A host you work on could be compromised, so the Mac treats what it receives the way a browser treats a download:
+
+- Only an allowlist of documents and media is opened. Anything that could run code is revealed in Finder for you to decide.
+- File names are cleaned: path components are dropped, and invisible and bidirectional characters are replaced. A name that used U+202E (right-to-left override) to make `exe` look like `txt` arrived as `a_txt.exe`.
+- A file with the same name as an earlier one is saved as `name (1).ext`; nothing is overwritten.
+- Every file gets the macOS quarantine flag, so Gatekeeper asks before anything in it runs.
+- Files are saved with mode 600 and directories with 700. Files over 512 MiB are refused by default.
+
+## Set up the Mac
+
+Install the binary (Apple silicon shown; use `herdr-open-darwin-amd64` on Intel), check it against the release's `SHA256SUMS`, and start the service:
+
+```sh
+mkdir -p ~/.local/bin
+curl -fsSLO https://github.com/hmob-app/herdr-open/releases/latest/download/herdr-open-darwin-arm64
+curl -fsSLO https://github.com/hmob-app/herdr-open/releases/latest/download/SHA256SUMS
+shasum -a 256 -c --ignore-missing SHA256SUMS
+install -m 755 herdr-open-darwin-arm64 ~/.local/bin/herdr-open
+herdr-open service install    # launchd agent, starts at login; log in ~/Library/Logs/herdr-open.log
+```
+
+## Set up each host
+
+As the user who runs herdr:
+
+```sh
+mkdir -m 700 -p ~/.herdr-open                 # sshd creates the socket, not its directory
+herdr plugin install hmob-app/herdr-open      # the herdr popup and doctor actions
+
+# herdr-open on PATH, for the shell and yazi
+cd "$(mktemp -d)" && a=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
+curl -fsSLO "https://github.com/hmob-app/herdr-open/releases/latest/download/herdr-open-linux-$a"
+curl -fsSLO https://github.com/hmob-app/herdr-open/releases/latest/download/SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS && install -m 755 "herdr-open-linux-$a" ~/.local/bin/herdr-open
+```
+
+When an SSH connection drops, sshd leaves the socket file behind, and by default the next connection cannot forward over it. Tell sshd to replace it (once per host, as root):
+
+```sh
+echo 'StreamLocalBindUnlink yes' | sudo tee /etc/ssh/sshd_config.d/50-herdr-open.conf
+sudo sshd -t && sudo systemctl reload ssh     # or: sudo systemctl reload sshd
+```
+
+## Forward the socket: use a dedicated connection
+
+This is the first pitfall. herdr starts `ssh` with `-F` pointing at a temporary config that `Include`s your `~/.ssh/config`, so a `RemoteForward` line in the host's `Host` block does ride herdr's own connection. It looks like the obvious place for it. Don't put it there.
+
+With `StreamLocalBindUnlink yes`, every new SSH connection to that host that carries the same `RemoteForward` replaces the socket. Run `ssh devbox`, `scp` or `git pull` from the Mac once, and when that command exits it takes the socket with it: `herdr-open send` gets "connection refused" until herdr reconnects.
+
+Instead, give each host one connection that only forwards the socket. [autossh](https://www.harding.motd.ca/autossh/) (`brew install autossh`) restarts it when it drops; a plain `ssh -N` that we tried first stopped after a network drop and did not come back.
+
+```sh
+autossh -M 0 -N \
+  -o ExitOnForwardFailure=yes \
+  -o ServerAliveInterval=15 \
+  -o ControlMaster=no -o ControlPath=none \
+  -R /home/ubuntu/.herdr-open/herdr-open.sock:/Users/you/.herdr-open/herdr-open.sock \
+  devbox
+```
+
+- `ExitOnForwardFailure=yes` makes ssh exit (and autossh retry) if the forward cannot be set up, instead of sitting connected without it.
+- `ServerAliveInterval=15` notices a dead network within about a minute.
+- `ControlMaster=no` and `ControlPath=none` keep this connection out of any multiplexed master you use for other sessions.
+- Both socket paths must be absolute. Remove any `RemoteForward` for the socket from the host's `Host` block in `~/.ssh/config`.
+
+It works through a `ProxyCommand` too; we use it with an AWS Systems Manager (SSM) `ProxyCommand` on hosts that have no public SSH port.
+
+Keep it running with launchd. Save this as `~/Library/LaunchAgents/local.herdr-open-forward.devbox.plist`, one file per host:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.herdr-open-forward.devbox</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/autossh</string>
+    <string>-M</string><string>0</string>
+    <string>-N</string>
+    <string>-o</string><string>ExitOnForwardFailure=yes</string>
+    <string>-o</string><string>ServerAliveInterval=15</string>
+    <string>-o</string><string>ControlMaster=no</string>
+    <string>-o</string><string>ControlPath=none</string>
+    <string>-R</string>
+    <string>/home/ubuntu/.herdr-open/herdr-open.sock:/Users/you/.herdr-open/herdr-open.sock</string>
+    <string>devbox</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <!-- autossh retries even when the first attempt fails at once -->
+    <key>AUTOSSH_GATETIME</key><string>0</string>
+    <!-- launchd's PATH is minimal; a ProxyCommand may need tools from Homebrew -->
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+</dict>
+</plist>
+```
+
+```sh
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.herdr-open-forward.devbox.plist
+```
+
+The connection runs without a terminal, so your SSH key must work without a prompt (from the macOS keychain or ssh-agent).
+
+Then check from the host:
+
+```sh
+herdr-open doctor
+```
+
+## Send a file
+
+On the host there are three ways:
+
+| How | What |
+|---|---|
+| `herdr-open send report.pdf` | Save and open on the Mac. `--reveal` shows it in Finder instead; `--save` only saves it. |
+| herdr action **herdr-open: open a file on my computer** | A popup that asks for a path, relative to the focused pane. Tab completes. |
+| [yazi](https://yazi-rs.github.io) with [herdr-yazi](https://github.com/speardragon/herdr-yazi), key `M` | Sends the hovered or selected files. Add the [keymap entry](https://github.com/hmob-app/herdr-open/blob/main/yazi/keymap.toml) to `~/.config/yazi/keymap.toml`. |
+
+The yazi route is the one we use most: browse the agent's output directory, select a few files, press `M`. To read a Markdown file or a diff without leaving the terminal, [herdr-file-viewer](https://github.com/smarzban/herdr-file-viewer) renders it in place (with glow and delta). It is view-only and cannot send files to the Mac.
+
+## Bind keys: in the host's herdr config
+
+This is the second pitfall. herdr custom keybindings of `type = "plugin_action"` are read from the config of the **herdr server that runs the panes**, not from the client you type into. When the panes run on the host, bindings in your Mac's `~/.config/herdr/config.toml` only fire in your Local session, and there herdr answers "plugin action not found", because the plugins live on the host.
+
+Put them in the host's `~/.config/herdr/config.toml`. `prefix+o` is already herdr's default for `open_notification_target`, so we use `prefix+alt+<key>`:
+
+```toml
+[[keys.command]]
+key = "prefix+alt+o"
+type = "plugin_action"
+command = "hmob-app.herdr-open.send"
+description = "herdr-open: open a remote file on this computer"
+
+[[keys.command]]
+key = "prefix+alt+d"
+type = "plugin_action"
+command = "hmob-app.herdr-open.doctor"
+description = "herdr-open: check the connection"
+
+# herdr-yazi registers its plugin id as ray.file-explorer.
+[[keys.command]]
+key = "prefix+alt+e"
+type = "plugin_action"
+command = "ray.file-explorer.open"
+description = "yazi file explorer (M sends to this computer)"
+
+[[keys.command]]
+key = "prefix+alt+f"
+type = "plugin_action"
+command = "herdr-file-viewer.open-file-viewer"
+description = "file viewer (read-only)"
+```
+
+On macOS your terminal must send Option as Alt for these to reach herdr. In Ghostty, set `macos-option-as-alt = true`.
+
+## Troubleshooting
+
+- **`herdr-open doctor` cannot connect.** Check that the forward is running on the Mac (`launchctl print gui/$(id -u)/local.herdr-open-forward.devbox`), that `~/.herdr-open` exists on the host with mode 700, and that `StreamLocalBindUnlink yes` is active (`sudo sshd -T | grep -i streamlocalbindunlink`).
+- **It worked, then stopped after you used `ssh` or `scp`.** A `RemoteForward` for the socket is still in a `Host` block of your `~/.ssh/config`. Remove it and rely on the dedicated connection.
+- **A key does nothing, or says "plugin action not found".** The binding is in the Mac's herdr config instead of the host's, or the terminal is not sending Option as Alt.
+- **The file was saved but not opened.** Its type is not on the allowlist. Look in `~/Downloads/herdr-open/<remote hostname>/` in Finder.
+
+## Away from the Mac
+
+herdr-open is for when you sit at your Mac. When you step away, [Hmob](/) is an iPhone, iPad and Android app for the same herdr sessions, talking to a small gateway you host yourself, so you can keep an eye on your agents and answer them from your phone.
+
+---
+
+# App release notes
+
+Source: https://hmob.app/changelog/app/
+
+What each version of Hmob for iPhone, iPad and Android added and fixed.
+
+Hmob for iPhone and iPad comes from the [App Store](https://apps.apple.com/app/id6839903081), Hmob for Android from the [download page](/download/#android). Both platforms usually get the same features under the same version number, but each is released on its own, so a number can exist on one platform only. Every version works with every version of the gateway: a feature that needs a newer gateway stays hidden until the host has it. The gateway's own changes are in the [gateway release notes](/changelog/).
+
+## 1.8
+
+### Android
+
+Version 1.8.0, 16 December 2026.
+
+- A long text you are writing on the native pane screen (**Write long text**) is kept when the app is closed
+- When a foldable's fold divides the screen, the key rows of full-screen herdr and of a plain shell split their keys either side of it
+- The native pane screen's text size can also be set in Settings
+- When Hmob stops trying to connect, it says why in your language and no longer says it is reconnecting; a relay or host that answers with an HTTP error shows its status code
+- TalkBack names the key bar's toggles and says their state: cursor keys, herdr chords, Shift, Ctrl and Alt
+- Adding a host uses the same words as the first run: scan the QR code on your computer, or try the demo
+
+## 1.7
+
+### iPhone and iPad
+
+Version 1.7, 15 December 2026.
+
+- The first run takes you to hmob.app/start to set up your computer, then straight to scanning its pairing QR code
+- Set your host's largest upload, 1 to 256 MB, in Settings; a file refused as too large takes you there
+- Uploads through a relay are several times faster
+- When a new agent's working directory is missing, Hmob asks before creating it
+- Full-screen programs scroll better: a flick waits for a slow history, a program you scrolled up goes back to its bottom when you leave, and Back to bottom follows Claude Code's "Jump to bottom"
+- Claude Code's redraws no longer repeat in histories from Linux hosts, IME delete-all no longer brings back cleared text, and leaving a screen mid-read no longer shows a host error
+
+The upload limit and creating a missing directory need the hmob gateway 1.7.0 or later on the host.
+
+### Android
+
+Version 1.7.1, 15 December 2026. Hmob for Android is no longer a beta.
+
+- The terminal uses its own monospaced font, so text lines up on phones whose system font is not monospaced
+- Key labels stay whole on narrow screens and with larger text or display sizes
+- The keys stay above the navigation bar and the keyboard on every screen, three-button navigation included
+
+Version 1.7.0, 14 December 2026.
+
+- The first run takes you to hmob.app/start to set up your computer, then straight to scanning its pairing QR code
+- Set your host's largest upload, 1 to 256 MB, in Settings; a file refused as too large takes you there
+- Uploads through a relay are several times faster
+- When a new agent's working directory is missing, Hmob asks before creating it
+- A full-screen program you scrolled up goes back to its bottom when you leave, and Back to bottom follows Claude Code's "Jump to bottom"
+- Claude Code's redraws no longer repeat in histories from Linux hosts, IME delete-all no longer brings back cleared text, and leaving a screen mid-read no longer shows a host error
+- The launcher shows the Hmob icon
+
+The upload limit and creating a missing directory need the hmob gateway 1.7.0 or later on the host.
+
+## 1.6
+
+### iPhone and iPad
+
+Version 1.6, 11 December 2026.
+
+- Slash command suggestions for Pi, Kimi Code, Qoder CLI, Qwen Code, MiniMax Code and DeepSeek Harness, including the custom commands and skills set up for them on your host
+- Layout and conversation updates arrive sooner with long polling
+- Copy terminal output or a whole conversation, open files from a plain shell, and keep typing while an upload finishes
+- Relay refusals are shown in your language, and outdated gateways are marked in the host list
+
+The new agent commands, long-poll updates and relay refusal messages need the hmob gateway 1.6.0 or later on the host.
+
+### Android
+
+Version 1.6.0, 11 December 2026.
+
+- Slash command suggestions for Pi, Kimi Code, Qoder CLI, Qwen Code, MiniMax Code and DeepSeek Harness, including the custom commands and skills set up for them on your host
+- Layout and conversation updates arrive sooner with long polling
+- Copy terminal output or a whole conversation, open files from a plain shell, and keep typing while an upload finishes
+- Relay refusals are shown in your language, and outdated gateways are marked in the host list
+
+The new agent commands, long-poll updates and relay refusal messages need the hmob gateway 1.6.0 or later on the host.
+
+## 1.4
+
+### iPhone and iPad
+
+Version 1.4.0, 8 December 2026.
+
+- Notifications when an agent needs you or finishes, also with the app closed. Your host encrypts each one for this device: the hmob push service and Apple see only "needs you" or "finished", never the host, project or message
+- One Notifications switch in Settings; turn each host on or off, and choose per kind of agent
+- Turn off a host you are not using: its tasks are not loaded and the app does not connect to it
+- New agent on the home screen asks which host and where the agent goes
+- Inbox cards show each agent's working directory
+- A bell with the waiting count on the pane screen
+- The font size stays in sync between Settings and the session
+
+Lock-screen notifications need the hmob gateway 1.4 or later on the host. An older host notifies only while the app is open on it.
+
+### Android
+
+Version 1.4.0, 6 December 2026.
+
+- Lock-screen notifications when an agent needs you or finishes, through the hmob push service and on by default. Your host encrypts each one for this device: the push service and Google see only "needs you" or "finished", never the host, project or message
+- Choose notifications per kind of agent in Settings
+- New agent on the home screen asks which host and where the agent goes
+- Inbox cards show each agent's working directory, and the pane screen has a bell with the waiting count
+- The file browser, the native pane screen, full-screen herdr and Settings now work as on iPhone, links in the terminal included
+- Every screen is translated into all ten languages
+- A program in the terminal can no longer write to the phone's clipboard
+
+Lock-screen notifications need the hmob gateway 1.4 or later on the host and Google Play services on the phone.
+
+## 1.3
+
+### Android
+
+Version 1.3.0, 4 December 2026. There was no iPhone version 1.3; its changes came with 1.4.
+
+- Send images and files to an agent from the compose sheet
+- Slash command suggestions, and starting a new agent from the phone
+- A file viewer with Markdown, syntax highlighting and review comments; open the host's files in other apps, share them or save them
+- A home screen that lists the agents of every host
+- herdr's panes on a native screen, one terminal each, with history, the conversation, the sidebar and swapping panes
+- Drag to scroll back through a program's output
+- A tablet layout, as on the iPad
+- The inbox works as on iPhone
+- A hardware keyboard's keys stay in the terminal
+
+## 1.2
+
+### iPhone and iPad
+
+Version 1.2.0, 3 December 2026.
+
+- Open the files an agent writes (PDFs, Office and Keynote documents, audio, video and more) from the file browser in Quick Look, then share them, save them to Files or open them in another app
+- Images and HTML reports get the same open and share button
+- Downloads show their progress and can be cancelled; set the size limit in Settings (200 MB by default)
+- Send documents and text files to a pane from the compose sheet, not only images
+- Settings now shows the app version and has a "Report a problem" link
+- After a QR scan, the app asks before adding the host
+- Fixes for relay transfers and scrolling
+
+Opening and sending files needs the hmob gateway 1.3 or later on the host. With an older gateway these features are hidden.
+
+### Android
+
+Version 1.2.0, 3 December 2026. The first Android version, for Android 10 or later.
+
+- Pair with a host by scanning its QR code: a direct connection pins the gateway's certificate, and a relay is end-to-end encrypted
+- A terminal for each pane, with a key bar and herdr's shortcuts; Chinese, Japanese and Korean input methods work
+- The inbox, to allow or deny what an agent asks, and a list to jump between herdr's spaces and panes
+- The compose sheet, a file browser and Settings
+- Notifications while the app is open, when an agent needs you or finishes
+- Host credentials stay in the Android Keystore and are left out of backups
+
+Lock-screen notifications, herdr's native pane screen and sending images came in later versions.
+
+## 1.1
+
+### iPhone and iPad
+
+Version 1.1.0, 2 December 2026.
+
+- Send images: pick a photo or take one in the compose sheet. It is stripped of location and other metadata, uploaded to your own host, and its path goes into your prompt
+- Slash command suggestions: type / to see the agent's built-in commands plus your own commands and skills on the host
+- Start a new agent from the home screen or inside a project: pick the agent and a folder. A folder of an open project goes into that project; any other folder gets a new project
+- The home screen's top button is now "New agent"; "Add host" moved to the foot of the list
+- An agent that fails to start now says why
+
+Needs the hmob gateway 1.2 or later on the host, and herdr 0.9.5 or later to start agents. With an older gateway these features are hidden.
+
+## 1.0
+
+### iPhone and iPad
+
+Version 1.0.0, 30 November 2026. The first release.
+
+- Pair with your own host by scanning its QR code; the gateway's certificate is pinned by its fingerprint
+- A terminal for each herdr pane, and herdr's own views of spaces and panes
+- One list of the agents that wait for you or have finished
+- A direct connection over a private network, or a relay with end-to-end encryption
+- Notifications when an agent needs you or finishes
+- A file browser with previews of text and images, and comments on code for review
+- Ten languages, a setup guide on first launch, and a demo host to try the app without one
