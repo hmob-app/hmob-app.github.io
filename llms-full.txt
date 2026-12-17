@@ -102,7 +102,7 @@ cd "$env:LOCALAPPDATA\Programs\hmob"
 
 Run them in a normal PowerShell, not as administrator.
 
-Run them on the computer where herdr runs. `hmob add` connects it to the Hmob relay and shows a QR code; open Hmob on your phone and tap **Scan**. No VPN, no open port.
+Run them on the computer where herdr runs. `hmob add` connects it to the Hmob relay and shows a QR code; open Hmob on your phone, tap **Scan the QR code on your computer** and confirm. No VPN, no open port.
 
 Prefer your own network or relay? Follow the guide for your setup: [Mac with Tailscale](/install/mac-tailscale/), [cloud server with Tailscale](/install/vps-tailscale/), [cloud server with WireGuard](/install/vps-wireguard/), [a Cloudflare relay](/install/cloudflare-relay/) or [an AWS relay](/install/aws-relay/).
 
@@ -147,7 +147,11 @@ cd "$env:LOCALAPPDATA\Programs\hmob"
 
 ## Scan the code
 
-`hmob add` connects the computer to the Hmob relay (`relay.hmob.app`), sets up a service that reconnects after a restart, and shows a QR code in the terminal. Open Hmob on your phone and tap **Scan**. The phone needs only the app ([App Store](https://apps.apple.com/app/id6839903081) or [Android APK](/download/#android)): no VPN, and no open port on the computer.
+`hmob add` connects the computer to the Hmob relay (`relay.hmob.app`), shows a QR code in the terminal and sets up a service that reconnects after a restart. Open Hmob on your phone, tap **Scan the QR code on your computer**, point the camera at the code and confirm. The phone needs only the app ([App Store](https://apps.apple.com/app/id6839903081) or [Android APK](/download/#android)): no VPN, and no open port on the computer.
+
+:::caution[Treat the QR code like a password]
+The relay's QR code holds the key to this pairing, and it does not expire after the first scan. Do not photograph it or paste it anywhere. If someone else may have seen it, revoke the device with `hmob devices --revoke <id>` (`hmob devices` lists the ids) and add the phone again.
+:::
 
 The Hmob relay passes only end-to-end encrypted traffic; its plans limit how many phones and tablets can be online at once and how much traffic passes each month. Questions: [Support](/support/).
 
@@ -194,7 +198,11 @@ cd "$env:LOCALAPPDATA\Programs\hmob"
 .\hmob.exe add
 ```
 
-`hmob add` connects the computer to the Hmob relay (`relay.hmob.app`), sets up a service that reconnects after a restart, and shows a QR code in the terminal. Open Hmob on your phone and tap **Scan**. The phone needs only the app ([App Store](https://apps.apple.com/app/id6839903081) or [Android APK](/download/#android)): no VPN, and no open port on the computer.
+`hmob add` connects the computer to the Hmob relay (`relay.hmob.app`), shows a QR code in the terminal and sets up a service that reconnects after a restart. Open Hmob on your phone, tap **Scan the QR code on your computer**, point the camera at the code and confirm. The phone needs only the app ([App Store](https://apps.apple.com/app/id6839903081) or [Android APK](/download/#android)): no VPN, and no open port on the computer.
+
+:::caution[Treat the QR code like a password]
+The relay's QR code holds the key to this pairing, and it does not expire after the first scan. Do not photograph it or paste it anywhere. If someone else may have seen it, revoke the device with `hmob devices --revoke <id>` (`hmob devices` lists the ids) and add the phone again.
+:::
 
 The Hmob relay passes only end-to-end encrypted traffic; its plans limit how many phones and tablets can be online at once and how much traffic passes each month. Questions: [Support](/support/).
 
@@ -265,7 +273,7 @@ If herdr runs on your Mac (Apple silicon) and you would rather keep the connecti
 
    With a relay, steps 3 and 4 are one command, `hmob add`: that is all the Hmob relay needs ([quick start](/start/)); for a relay of your own, see the [Cloudflare relay](/install/cloudflare-relay/) or [AWS relay](/install/aws-relay/) guide.
 
-The QR code holds a one-time code (valid for 5 minutes) and the SHA-256 fingerprint of the gateway's certificate. The app accepts that certificate only, so a self-signed certificate works without any warning. Always pair by scanning: manual entry has no fingerprint and fails against a self-signed certificate.
+Without a relay, the QR code of `hmob pair` holds a one-time code (valid for 5 minutes) and the SHA-256 fingerprint of the gateway's certificate. The app accepts that certificate only, so a self-signed certificate works without any warning. Always pair by scanning: manual entry has no fingerprint and fails against a self-signed certificate.
 
 ## Supported platforms
 
@@ -912,10 +920,11 @@ Each release works with every version of the app: an older app keeps working as 
 
 ## 1.8
 
-v1.8.1, 16 December 2026. Only the Windows gateway changed; on macOS and Linux, 1.8 works as 1.7 did.
+v1.8.2, 17 December 2026. 1.8.2 fixes the relay service on every platform; the other fixes, from 1.8.0 and 1.8.1, are for Windows only.
 
 ### Fixes
 
+- **A running relay service follows a new relay or credential.** After `hmob relay configure --hosted` or `--url`, the running relay service kept the old relay and credential until it was restarted, while `hmob add` said there was nothing else to do, so a phone added next could not connect. From 1.8.2 the service switches within a few seconds. After upgrading, restart it once with `hmob install-service --relay`, as after every upgrade, so that it runs 1.8.2.
 - **The Windows tasks start on battery power and have no time limit.** 1.7 created its Task Scheduler tasks with Windows' defaults, which do not start a task on battery power, end it when the computer switches to battery, and end it after 72 hours. The tasks of 1.8 ignore the power source and have no time limit.
 - **`install-service` restarts a running gateway.** It now replaces the gateway that is running, so a new version or new settings take effect at once, and `uninstall-service` stops the gateway before it removes the task. Both work in a normal PowerShell; 1.7's `install-service` worked only as administrator, and its gateway kept running after its task was ended. When you log on in a second session, for example over Remote Desktop, the gateway now restarts in that session and stops when you log off from it; it does not go back to the first session, and starts again at your next logon.
 - `hmob devices` shows when each phone was last seen, and `hmob relay status` when the relay rejected the host's credential, instead of the current time.
@@ -1330,7 +1339,7 @@ hmob install-service --relay
 hmob add "My phone"
 ```
 
-The first command registers the computer. The second starts the relay bridge, or restarts it if it was running, so that it uses the new credential. The third shows the QR code for the phone.
+The first command registers the computer. The second starts the relay bridge, or restarts it if it was running: from gateway 1.8.2 a running bridge switches to the Hmob relay by itself, but one started by an older version needs this restart. The third shows the QR code for the phone.
 
 Phones paired before keep their old entry. Through a relay of your own it stops working once the bridge moves to the Hmob relay; over Tailscale or WireGuard it keeps working for as long as the direct gateway runs. Once the new pairing works, remove the old entry in the app and revoke it on the computer with `hmob devices --revoke <id>`; `hmob devices` lists the ids. To shut down a direct gateway you no longer use, run `hmob uninstall-service`.
 
