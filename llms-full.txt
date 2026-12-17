@@ -90,12 +90,12 @@ If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/b
 
 **Windows**
 
-[Download the Windows zip](https://hmob.app/releases/v1.8.1/hmob-v1.8.1-windows-x86_64.zip)
+[Download the Windows zip](https://hmob.app/releases/v1.8.2/hmob-v1.8.2-windows-x86_64.zip)
 
 ```powershell
 cd ~\Downloads
-(Get-FileHash .\hmob-v1.8.1-windows-x86_64.zip).Hash -eq '321ef93c02df3de6240d2f6b02ada4415687709d4ba665c998541532b5e2f672'   # True: the file is intact
-Expand-Archive -Force .\hmob-v1.8.1-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
+(Get-FileHash .\hmob-v1.8.2-windows-x86_64.zip).Hash -eq 'e4a3443d33f6a3925b88f88a38c8343bd83e51ff87122f048678a48f8752ecda'   # True: the file is intact
+Expand-Archive -Force .\hmob-v1.8.2-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
 cd "$env:LOCALAPPDATA\Programs\hmob"
 .\hmob.exe add
 ```
@@ -135,12 +135,12 @@ If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/b
 
 On Windows (x86_64), download the zip and run these commands in a normal PowerShell, not as administrator ([more on Windows](/download/#windows)):
 
-[Download the Windows zip](https://hmob.app/releases/v1.8.1/hmob-v1.8.1-windows-x86_64.zip)
+[Download the Windows zip](https://hmob.app/releases/v1.8.2/hmob-v1.8.2-windows-x86_64.zip)
 
 ```powershell
 cd ~\Downloads
-(Get-FileHash .\hmob-v1.8.1-windows-x86_64.zip).Hash -eq '321ef93c02df3de6240d2f6b02ada4415687709d4ba665c998541532b5e2f672'   # True: the file is intact
-Expand-Archive -Force .\hmob-v1.8.1-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
+(Get-FileHash .\hmob-v1.8.2-windows-x86_64.zip).Hash -eq 'e4a3443d33f6a3925b88f88a38c8343bd83e51ff87122f048678a48f8752ecda'   # True: the file is intact
+Expand-Archive -Force .\hmob-v1.8.2-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
 cd "$env:LOCALAPPDATA\Programs\hmob"
 .\hmob.exe add
 ```
@@ -184,12 +184,12 @@ If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/b
 
 On Windows (x86_64), download the zip and run these commands in a normal PowerShell, not as administrator ([more on Windows](/download/#windows)):
 
-[Download the Windows zip](https://hmob.app/releases/v1.8.1/hmob-v1.8.1-windows-x86_64.zip)
+[Download the Windows zip](https://hmob.app/releases/v1.8.2/hmob-v1.8.2-windows-x86_64.zip)
 
 ```powershell
 cd ~\Downloads
-(Get-FileHash .\hmob-v1.8.1-windows-x86_64.zip).Hash -eq '321ef93c02df3de6240d2f6b02ada4415687709d4ba665c998541532b5e2f672'   # True: the file is intact
-Expand-Archive -Force .\hmob-v1.8.1-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
+(Get-FileHash .\hmob-v1.8.2-windows-x86_64.zip).Hash -eq 'e4a3443d33f6a3925b88f88a38c8343bd83e51ff87122f048678a48f8752ecda'   # True: the file is intact
+Expand-Archive -Force .\hmob-v1.8.2-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
 cd "$env:LOCALAPPDATA\Programs\hmob"
 .\hmob.exe add
 ```
