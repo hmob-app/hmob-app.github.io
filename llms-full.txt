@@ -1,18 +1,18 @@
 # Hmob
 
-> Hmob is a phone app for answering the coding agents (Claude Code, Codex and others) that run in herdr sessions on your own Mac, Linux server or Windows PC. It shows herdr spaces, tabs and panes as native views with each agent's status, works with herdr TUI sessions and with the Herdr app, and puts blocked and finished agents first. It is free on the App Store for iPhone, iPad and iPhone Duo (https://apps.apple.com/app/id6839903081), and on Android 10 or later as a free APK from https://hmob.app/download/#android; the site and the app are in 10 languages. A small self-hosted gateway, hmob, runs next to herdr on the host. The app reaches it through the Hmob relay (relay.hmob.app), which `hmob add` sets up in one command (https://hmob.app/start/), over Tailscale, over WireGuard (which needs only the WireGuard UDP port), or through a relay you deploy to your own Cloudflare account on the free plan (https://hmob.app/install/cloudflare-relay/) or to your own AWS account for a few dollars a month (https://hmob.app/install/aws-relay/); every relay sees only end-to-end encrypted messages. You pair once by QR code and the app then trusts only the gateway's certificate; no SSH server or SSH keys are needed. There is no Hmob account or subscription. Lock-screen notifications, with any connection including the relays, go through the Hmob push service (push.hmob.app), which the developer runs and which only forwards end-to-end encrypted notifications to Apple and Google.
+> Hmob is a phone app for answering the coding agents (Claude Code, Codex and others) that run in herdr sessions on your own Mac, Linux server or Windows PC. It shows herdr spaces, tabs and panes as native views with each agent's status, works with herdr TUI sessions and with the Herdr app, and puts blocked and finished agents first. It is free on the App Store for iPhone, iPad and iPhone Duo (https://apps.apple.com/app/id6839903081), and on Android 10 or later, phones and tablets, as a free APK from https://hmob.app/download/#android; the site and the app are in 10 languages. A small self-hosted gateway, hmob, runs next to herdr on the host. The app reaches it through the Hmob relay (relay.hmob.app), which `hmob add` sets up in one command (https://hmob.app/start/), over Tailscale, over WireGuard (which needs only the WireGuard UDP port), or through a relay you deploy to your own Cloudflare account on the free plan (https://hmob.app/install/cloudflare-relay/) or to your own AWS account for a few dollars a month (https://hmob.app/install/aws-relay/); every relay sees only end-to-end encrypted messages. You pair once by QR code and the app then trusts only the gateway's certificate; no SSH server or SSH keys are needed. There is no Hmob account or subscription. Lock-screen notifications, with any connection including the relays, go through the Hmob push service (push.hmob.app), which the developer runs and which only forwards end-to-end encrypted notifications to Apple and Google.
 
 # Overview
 
 Source: https://hmob.app/
 
-Answer Claude Code, Codex and the other agents in your herdr sessions from your iPhone, iPad or Android phone. Self-hosted gateway, no SSH keys, no account.
+Answer Claude Code, Codex and the other agents in herdr from your iPhone, iPad, Android phone or tablet. Self-hosted gateway, no SSH keys, no account.
 
 Answer your coding agents from your phone.
 
-Your herdr sessions, with Claude Code, Codex and the other agents in them, on your iPhone, iPad, iPhone Duo or Android phone. A small gateway runs on your own Mac or server, and the app reaches it through the Hmob relay, end-to-end encrypted.
+Your herdr sessions, with Claude Code, Codex and the other agents in them, on your iPhone, iPad, iPhone Duo, Android phone or tablet. A small gateway runs on your own Mac, Windows PC or server, and the app reaches it through the Hmob relay, end-to-end encrypted.
 
-Free on the App Store, for iPhone, iPad and iPhone Duo. The Android app is free too.
+Free on the App Store, for iPhone, iPad and iPhone Duo. The Android app, for phones and tablets, is free too.
 
 ## When an agent needs you
 ### Find the agent that needs you.
@@ -47,19 +47,19 @@ Type / for the pane agent's commands: the built-in ones of Claude Code and Codex
 In herdr TUI sessions, pick an agent installed on the host, a folder, and a new tab or a split. The host opens the pane, starts the agent and takes you to it.
 
 ### End-to-end encrypted
-The gateway is one binary on your own Mac or Linux server. The Hmob relay forwards only end-to-end encrypted traffic, and you can use your own network or relay instead. No Hmob account, no subscription.
+The gateway is one binary on your own Mac, Linux server or Windows PC. The Hmob relay forwards only end-to-end encrypted traffic, and you can use your own network or relay instead. No Hmob account, no subscription.
 
 ### No open port, no SSH keys
 Run `hmob add` and the gateway connects through the Hmob relay, with nothing on the phone but the app. Or reach it over Tailscale or WireGuard, or through a relay in your own Cloudflare or AWS account. Pair once with a QR code; the app then trusts only your gateway's certificate.
 
 ### iPhone, iPad, iPhone Duo and Android, 10 languages
-Split View and Stage Manager on iPad. On iPhone Duo the inner display gets the roomier layout, and the key rows keep clear of the fold. English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어 and Chinese. On Android 10 or later with the same features; lock-screen notifications need Google Play services.
+Split View and Stage Manager on iPad. On iPhone Duo the inner display gets the roomier layout, and the key rows keep clear of the fold. English, Deutsch, Español, Français, Português, Русский, 日本語, 한국어 and Chinese. On Android phones and tablets (Android 10 or later) with the same features; lock-screen notifications need Google Play services.
 
-## Made for iPad too
+## Made for iPad and Android tablets too
 
 *Video: The same flow on iPad, with the spaces rail beside the panes.*
 
-Split View, Stage Manager and every orientation, with the spaces rail beside the panes.
+On iPad, Split View, Stage Manager and every orientation, with the spaces rail beside the panes. Android tablets and open foldables get the same layout.
 
 ## How Hmob compares
 
@@ -73,18 +73,36 @@ Split View, Stage Manager and every orientation, with the spaces rail beside the
 
 ## How it works
 
-Hmob has two parts. The hmob gateway is one binary that runs next to herdr on your Mac (Apple silicon) or Linux server (x86_64 or aarch64). The Hmob app on your iPhone, iPad, iPhone Duo or Android phone connects to it through the Hmob relay, or over Tailscale, WireGuard or a relay in your own Cloudflare or AWS account, after you pair once by scanning a QR code. Your terminal content goes only between your phone and your host: a relay sees only end-to-end encrypted messages.
+Hmob has two parts. The hmob gateway is one binary that runs next to herdr on your Mac (Apple silicon), Linux server (x86_64 or aarch64) or Windows PC (x86_64). The Hmob app on your iPhone, iPad, iPhone Duo, Android phone or tablet connects to it through the Hmob relay, or over Tailscale, WireGuard or a relay in your own Cloudflare or AWS account, after you pair once by scanning a QR code. Your terminal content goes only between your phone and your host: a relay sees only end-to-end encrypted messages.
 
-Your Mac or cloud server: herdr, your agent sessions, hmob gateway (One binary. TLS and a one-time pairing code.) ⇄ A relay, Tailscale or WireGuard ⇄ iPhone, iPad, iPhone Duo or Android: Hmob app (Scan the QR code once; from then on it trusts only your gateway’s certificate.)
+Your Mac, Windows PC or cloud server: herdr, your agent sessions, hmob gateway (One binary. TLS and a one-time pairing code.) ⇄ A relay, Tailscale or WireGuard ⇄ iPhone, iPad, iPhone Duo or Android: Hmob app (Scan the QR code once; from then on it trusts only your gateway’s certificate.)
 
-## Set up in two commands
+## Set up in a few commands
+
+**macOS / Linux**
 
 ```sh
 curl -fsSL https://hmob.app/install.sh | sh
 hmob add
 ```
 
-Run them on the computer where herdr runs. `hmob add` connects it to the Hmob relay and shows a QR code; open Hmob on your phone and tap **Scan**. No VPN, no open port. If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/bin/hmob add` instead.
+If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/bin/hmob add` instead.
+
+**Windows**
+
+[Download the Windows zip](https://hmob.app/releases/v1.8.1/hmob-v1.8.1-windows-x86_64.zip)
+
+```powershell
+cd ~\Downloads
+(Get-FileHash .\hmob-v1.8.1-windows-x86_64.zip).Hash -eq '321ef93c02df3de6240d2f6b02ada4415687709d4ba665c998541532b5e2f672'   # True: the file is intact
+Expand-Archive -Force .\hmob-v1.8.1-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
+cd "$env:LOCALAPPDATA\Programs\hmob"
+.\hmob.exe add
+```
+
+Run them in a normal PowerShell, not as administrator.
+
+Run them on the computer where herdr runs. `hmob add` connects it to the Hmob relay and shows a QR code; open Hmob on your phone and tap **Scan**. No VPN, no open port.
 
 Prefer your own network or relay? Follow the guide for your setup: [Mac with Tailscale](/install/mac-tailscale/), [cloud server with Tailscale](/install/vps-tailscale/), [cloud server with WireGuard](/install/vps-wireguard/), [a Cloudflare relay](/install/cloudflare-relay/) or [an AWS relay](/install/aws-relay/).
 
@@ -102,7 +120,9 @@ Source: https://hmob.app/start/
 
 Install the hmob gateway next to herdr and run hmob add: the terminal shows a QR code to scan in the Hmob app. No VPN on the phone, no open port.
 
-Run these two commands in a terminal on the computer where [herdr](https://herdr.dev) runs (your Mac, or the server you SSH into):
+Run these commands in a terminal on the computer where [herdr](https://herdr.dev) runs (your Mac, a Windows PC or the server you SSH into):
+
+**macOS / Linux**
 
 ```sh
 curl -fsSL https://hmob.app/install.sh | sh
@@ -110,6 +130,8 @@ hmob add
 ```
 
 If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/bin/hmob add` instead.
+
+**Windows**
 
 On Windows (x86_64), download the zip and run these commands in a normal PowerShell, not as administrator ([more on Windows](/download/#windows)):
 
@@ -147,7 +169,9 @@ Hmob needs herdr: the gateway reads the herdr sessions on its host, so every age
 
 ## Quick start: the Hmob relay
 
-Run these two commands in a terminal on the computer where [herdr](https://herdr.dev) runs (your Mac, or the server you SSH into):
+Run these commands in a terminal on the computer where [herdr](https://herdr.dev) runs (your Mac, a Windows PC or the server you SSH into):
+
+**macOS / Linux**
 
 ```sh
 curl -fsSL https://hmob.app/install.sh | sh
@@ -155,6 +179,8 @@ hmob add
 ```
 
 If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/bin/hmob add` instead.
+
+**Windows**
 
 On Windows (x86_64), download the zip and run these commands in a normal PowerShell, not as administrator ([more on Windows](/download/#windows)):
 
