@@ -1281,6 +1281,76 @@ Your answers go from the phone to your own gateway and from there into the pane,
 
 ---
 
+# The Hmob relay: herdr on your phone in two commands
+
+Source: https://hmob.app/blog/built-in-relay/
+
+hmob add connects herdr to your phone through the built-in Hmob relay: scan one QR code and answer Claude Code or Codex anywhere. No VPN, no open port.
+
+Hmob puts herdr on your phone: the spaces, panes and agents on your computer, so you can answer Claude Code or Codex when it stops at a prompt. Until gateway 1.6, getting the phone there took a network or a relay of your own: Tailscale or WireGuard between the phone and the computer, or a relay you deploy in your own Cloudflare or AWS account. Now a relay comes built in, and it takes two commands: on a computer where nothing is set up yet, `hmob add` connects it to the Hmob relay, a service we run for Hmob users, and the phone joins by scanning one QR code.
+
+## Two commands and a scan
+
+Run these in a terminal on the computer where [herdr](https://herdr.dev) runs, your Mac or the Linux server you SSH into:
+
+```sh
+curl -fsSL https://hmob.app/install.sh | sh
+hmob add "My phone"
+```
+
+If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/bin/hmob add` instead. On a Windows PC, the [start page](/start/) has the zip and the PowerShell commands to run; the last one is `.\hmob.exe add`.
+
+`hmob add` does not ask first: it says that it is using the Hmob relay and what the relay sees, then does three things. (To keep a computer off the Hmob relay, run `hmob add --skip-hosted` and set the computer up [another way](/install/).)
+
+1. **It registers the computer** with the Hmob relay at `relay.hmob.app`. The computer gets a credential of its own; there is no account to create.
+2. **It shows a QR code** in the terminal.
+3. **It sets up a service** that keeps the computer connected to the relay and starts it again after a restart. On Linux it also turns on lingering, so the service keeps running after you log out; if the system refuses, `hmob add` prints the command to run.
+
+Open Hmob on your iPhone, iPad or Android phone, tap **Scan the QR code on your computer**, point the camera at the terminal and confirm. The app then shows the computer's spaces and panes, and the status of every agent in them. Hmob is on the [App Store](https://apps.apple.com/app/id6839903081) for iPhone and iPad; for Android, download the [APK](/download/#android).
+
+## No VPN, no open port
+
+Both ends dial out. The computer keeps outgoing connections to the relay, one for each paired phone, as WebSockets over TLS on port 443, and the phone connects to the same relay when you open the app. Nothing on the computer listens for connections, so there is no port to forward, no firewall rule to add, and no SSH server or SSH key involved. The phone needs no VPN: mobile data or any Wi-Fi that reaches the relay will do.
+
+## What the relay sees
+
+Every message between the phone and the computer is sealed end to end with ChaCha20-Poly1305, under a key from the QR code. The key exists only on the phone and the computer, so the relay forwards ciphertext it cannot read: not what you type, not what your agents print, not the photos and files you send.
+
+What it does see is connection metadata: when the computer and the phone connect, from which addresses, and how much data passes. It stores only hashes of the computer's credentials, not the credentials themselves. The [privacy policy](/privacy/#the-hmob-relay) says what it keeps and for how long.
+
+That leaves the QR code as the thing to guard. It holds the key to your terminal, and it does not expire after the first scan. Scan it yourself, don't share a screenshot of it, and run `hmob add` in your own terminal rather than asking a coding agent to run it, so the code never passes through an agent. If someone else may have seen it, revoke that phone with `hmob devices --revoke <id>` (`hmob add` prints the id) and add the phone again. For a camera that won't read the code, `hmob add` also writes it to a file it names; delete that file once the phone is paired.
+
+## Already set up another way?
+
+Nothing changes on a computer that already uses Tailscale, WireGuard or a relay of your own: `hmob add` turns to the Hmob relay only where nothing is set up yet. To move such a computer to the Hmob relay:
+
+```sh
+hmob relay configure --hosted
+hmob install-service --relay
+hmob add "My phone"
+```
+
+The first command registers the computer. The second starts the relay bridge, or restarts it if it was running, so that it uses the new credential. The third shows the QR code for the phone.
+
+Phones paired before keep their old entry. Through a relay of your own it stops working once the bridge moves to the Hmob relay; over Tailscale or WireGuard it keeps working for as long as the direct gateway runs. Once the new pairing works, remove the old entry in the app and revoke it on the computer with `hmob devices --revoke <id>`; `hmob devices` lists the ids. To shut down a direct gateway you no longer use, run `hmob uninstall-service`.
+
+To stop using the Hmob relay, `hmob relay unregister` deletes the computer's registration and removes the phones paired through it; `hmob uninstall-service --relay` then stops the bridge.
+
+## Your own network still works
+
+The Hmob relay is the shortest way in, not the only one. With Tailscale ([on a Mac](/install/mac-tailscale/) or [on a cloud server](/install/vps-tailscale/)) or [WireGuard](/install/vps-wireguard/), the phone reaches the gateway over your own private network and no relay is involved. A relay in your own [Cloudflare](/install/cloudflare-relay/) or [AWS](/install/aws-relay/) account works like the Hmob relay, with the same end-to-end encryption, but runs in your account. Each computer has its own setup, and one phone can reach computers set up in different ways.
+
+## What to know first
+
+- **herdr comes first.** The gateway reads the herdr sessions on its computer, so the agents you want on the phone need to run in herdr panes.
+- **Outgoing HTTPS only.** The computer needs to reach `relay.hmob.app`, and `push.hmob.app` for [lock-screen notifications](/blog/lock-screen-notifications/), which work through the Hmob relay as through every other setup.
+- **Free, with no account.** Nothing to sign up for, on the phone or on the computer.
+- **Try it before you set anything up.** On the app's pairing screen, **No computer at hand? Try the demo** runs Hmob with a pretend host and agents.
+
+Start on the [start page](/start/), or compare every setup in the [install guide](/install/).
+
+---
+
 # Files both ways: open what your agents make, send them documents
 
 Source: https://hmob.app/blog/files-both-ways/
