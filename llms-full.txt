@@ -1070,9 +1070,9 @@ Hmob questions and answers: accounts, supported hosts, gateway versions, pairing
 
 Open an issue at **[github.com/hmob-app/support/issues](https://github.com/hmob-app/support/issues)**. Please include:
 
-- the host platform (macOS, or the Linux distribution and architecture) and the network setup (the Hmob relay, Tailscale, WireGuard, or a Cloudflare or AWS relay);
+- the host platform (macOS, the Linux distribution and architecture, or the Windows version) and the network setup (the Hmob relay, Tailscale, WireGuard, or a Cloudflare or AWS relay);
 - the output of `hmob --version` and `hmob status`;
-- what the app shows, and the gateway log: `~/Library/Logs/hmob.log` on macOS, `journalctl --user -u hmob` on Linux.
+- what the app shows, and the gateway log: `~/Library/Logs/hmob.log` on macOS, `journalctl --user -u hmob` on Linux, `%APPDATA%\herdr-mobile\hmob.log` on Windows (with a relay, `hmob-relay.log` in the same folder, or `journalctl --user -u hmob-relay` on Linux).
 
 Remove host names, IP addresses and anything else you consider private before posting. **Never post a pairing QR code or its link**: it grants access to your sessions until it expires.
 
@@ -1133,7 +1133,7 @@ Yes. Run `hmob pair --direct --url https://<private address>:8443` again for eac
 
 ### Which hosts are supported?
 
-macOS on Apple silicon, and Linux on x86_64 or aarch64. See [Choose a setup](/install/).
+macOS on Apple silicon, Linux on x86_64 or aarch64, and Windows on x86_64 (from gateway 1.7). See [Choose a setup](/install/).
 
 ---
 
