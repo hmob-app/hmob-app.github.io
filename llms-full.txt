@@ -238,10 +238,10 @@ If herdr runs on your Mac (Apple silicon) and you would rather keep the connecti
 4. Pair your phone:
 
    ```sh
-   hmob pair --url "https://$TS_IP:8443"
+   hmob pair --direct --url "https://$TS_IP:8443"
    ```
 
-   With Tailscale turned on in the phone, open the Hmob app, tap **Scan the QR code on your computer** and scan the code in your terminal. The code is valid for 5 minutes and can be used once.
+   With Tailscale turned on in the phone, open the Hmob app, tap **Scan the QR code on your computer** and scan the code in your terminal. The code is valid for 5 minutes and can be used once. `--direct` asks for a direct pairing even if the Mac is also set up for a relay, for example with `hmob add`.
 
 [Mac with Tailscale](/install/mac-tailscale/) explains each step and covers troubleshooting.
 
@@ -269,7 +269,7 @@ If herdr runs on your Mac (Apple silicon) and you would rather keep the connecti
 
    The script picks the binary for your platform, verifies it against the release's `SHA256SUMS` and installs it to `~/.local/bin/hmob`. It needs no root. On Windows there is no install script: download and unpack the zip as in the quick start above, then run the gateway as `.\hmob.exe` in that folder.
 3. **Run it at boot** with `hmob install-service --bind <private address>`: a launchd agent on macOS, a systemd user service on Linux. On Windows, `.\hmob.exe install-service --bind <private address>` adds a Task Scheduler task that starts the gateway when you log on; run it in a normal PowerShell, not as administrator.
-4. **Pair** with `hmob pair --url https://<private address>:8443` and scan the QR code in the app.
+4. **Pair** with `hmob pair --direct --url https://<private address>:8443` and scan the QR code in the app.
 
    With a relay, steps 3 and 4 are one command, `hmob add`: that is all the Hmob relay needs ([quick start](/start/)); for a relay of your own, see the [Cloudflare relay](/install/cloudflare-relay/) or [AWS relay](/install/aws-relay/) guide.
 
@@ -361,10 +361,10 @@ This installs a launchd agent that starts at login and restarts if it stops. Log
 ## 4. Pair your phone
 
 ```sh
-hmob pair --url "https://$TS_IP:8443"
+hmob pair --direct --url "https://$TS_IP:8443"
 ```
 
-With Tailscale turned on in the phone, open the Hmob app, tap **Scan the QR code on your computer** and scan the code in your terminal. The code is valid for 5 minutes and can be used once.
+With Tailscale turned on in the phone, open the Hmob app, tap **Scan the QR code on your computer** and scan the code in your terminal. The code is valid for 5 minutes and can be used once. `--direct` asks for a direct pairing even if the Mac is also set up for a relay, for example with `hmob add`.
 
 :::note[Why the IP address?]
 The gateway uses a self-signed certificate, which the app trusts through the fingerprint in the QR code. iOS applies extra system trust checks to host names, but not to IP addresses, so pairing by the Tailscale IP works without a publicly trusted certificate.
@@ -379,7 +379,7 @@ The phone can only reach the gateway while the Mac is awake and online. For long
 | Symptom | Check |
 |---|---|
 | Pairing times out | Tailscale is on in the phone; `hmob status` shows the service running; `"$TS" ping <phone-name>` reaches the phone. |
-| "A TLS error caused the secure connection to fail" | You entered the address by hand, or paired by host name. Pair again by scanning a QR code made with `--url https://$TS_IP:8443`. |
+| "A TLS error caused the secure connection to fail" | You entered the address by hand, or paired by host name. Pair again by scanning a QR code made with `--direct --url https://$TS_IP:8443`. |
 | Terminals open a plain shell | herdr is not found. Reinstall the service after installing herdr: `hmob install-service --bind "$TS_IP"`. |
 
 ---
@@ -431,10 +431,10 @@ This installs a systemd user service and enables lingering, so it runs at boot w
 ## 4. Pair your phone
 
 ```sh
-hmob pair --url "https://$TS_IP:8443"
+hmob pair --direct --url "https://$TS_IP:8443"
 ```
 
-With Tailscale on in the phone, open the Hmob app, tap **Scan the QR code on your computer** and scan the code in your SSH terminal. The code is valid for 5 minutes and can be used once.
+With Tailscale on in the phone, open the Hmob app, tap **Scan the QR code on your computer** and scan the code in your SSH terminal. The code is valid for 5 minutes and can be used once. `--direct` asks for a direct pairing even if the server is also set up for a relay, for example with `hmob add`.
 
 :::note[Why the IP address?]
 The gateway uses a self-signed certificate, which the app trusts through the fingerprint in the QR code. iOS applies extra system trust checks to host names, but not to IP addresses, so pairing by the Tailscale IP works without a publicly trusted certificate.
@@ -449,7 +449,7 @@ Keep TCP 8443 closed to the internet; Tailscale carries the traffic. Tailscale c
 | Symptom | Check |
 |---|---|
 | Pairing times out | Tailscale is on in the phone; `tailscale status` lists the phone; `hmob status` shows the service running. |
-| "A TLS error caused the secure connection to fail" | You entered the address by hand, or paired by host name. Pair again by scanning a QR code made with `--url https://$TS_IP:8443`. |
+| "A TLS error caused the secure connection to fail" | You entered the address by hand, or paired by host name. Pair again by scanning a QR code made with `--direct --url https://$TS_IP:8443`. |
 | The service does not start after a reboot | `systemctl --user status hmob` and `journalctl --user -u hmob`. If it started before Tailscale had its address, it retries on its own within seconds. |
 
 ---
@@ -568,10 +568,10 @@ This installs a systemd user service and enables lingering, so it runs at boot w
 ## 5. Pair your phone
 
 ```sh
-hmob pair --url https://10.8.0.1:8443
+hmob pair --direct --url https://10.8.0.1:8443
 ```
 
-With the WireGuard tunnel on, open the Hmob app, tap **Scan the QR code on your computer** and scan the code. Always scan: manual entry has no certificate fingerprint and fails against the gateway's self-signed certificate.
+With the WireGuard tunnel on, open the Hmob app, tap **Scan the QR code on your computer** and scan the code. Always scan: manual entry has no certificate fingerprint and fails against the gateway's self-signed certificate. `--direct` asks for a direct pairing even if the server is also set up for a relay, for example with `hmob add`.
 
 ## Rule-based VPN clients (Stash, Clash and similar)
 
@@ -580,7 +580,7 @@ Rule-based clients send private address ranges such as `10.0.0.0/8` outside thei
 - Pick a name ending in **`.test`** or **`.internal`**, for example `hmob.wg.test`. The app relaxes iOS's system trust check only for these reserved suffixes; the QR fingerprint still decides trust.
 - Run a small DNS server on the server's WireGuard address that answers that name with `10.8.0.1` and forwards everything else (for example `dnsmasq --host-record=hmob.wg.test,10.8.0.1 --listen-address=10.8.0.1 --bind-interfaces --server=1.1.1.1`), and allow TCP/UDP 53 from the phone in `hmobwg.nft` before the drop rule.
 - In the client, use fake-ip DNS, set the WireGuard outbound's `dns` to `10.8.0.1`, and put `DOMAIN,hmob.wg.test,<your WireGuard outbound>` before any LAN-direct rule.
-- Pair with `hmob pair --url https://hmob.wg.test:8443`.
+- Pair with `hmob pair --direct --url https://hmob.wg.test:8443`.
 
 ## Troubleshooting
 
@@ -901,7 +901,7 @@ Get-FileHash .\hmob-<version>-windows-x86_64.zip   # compare with SHA256SUMS
 Expand-Archive .\hmob-<version>-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
 cd "$env:LOCALAPPDATA\Programs\hmob"
 .\hmob.exe install-service --bind <private address>
-.\hmob.exe pair
+.\hmob.exe pair --direct --url https://<private address>:8443
 ```
 
 `install-service` adds a Task Scheduler task that starts the gateway from this folder when you log on, as your own user. Starting with 1.8, run it in a normal PowerShell, not as administrator: a task created as administrator belongs to the Administrators group, and a normal PowerShell can then neither replace nor remove it. Settings and pairings are kept in `%APPDATA%\herdr-mobile`. To upgrade, stop the gateway with `Stop-Process -Name hmob`, unzip the new version over the old one (`Expand-Archive -Force`), and run your `install-service` command again (`install-service --relay` for the relay).
@@ -1129,7 +1129,7 @@ Yes. On the inner display Hmob uses the roomier layout it has on iPad; on the ou
 
 ### Can I pair more than one device?
 
-Yes. Run `hmob pair` again for each device, or `hmob add` with a relay.
+Yes. Run `hmob pair --direct --url https://<private address>:8443` again for each device, or `hmob add` with a relay.
 
 ### Which hosts are supported?
 
@@ -1469,7 +1469,7 @@ Some phones add a step. Xiaomi, Redmi and POCO scan the file first; let the scan
 On the host, as the user who runs herdr:
 
 ```sh
-hmob pair --url https://<private address>:8443
+hmob pair --direct --url https://<private address>:8443
 ```
 
 Then tap **Scan pairing QR code** in the app. The phone reaches the gateway over Tailscale or WireGuard, exactly like an iPhone: install the [Tailscale](https://play.google.com/store/apps/details?id=com.tailscale.ipn) or [WireGuard](https://play.google.com/store/apps/details?id=com.wireguard.android) app on Android and follow the [setup guide](/install/) for your host. If you have not installed the gateway yet, it is one line:

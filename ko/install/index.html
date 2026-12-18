@@ -301,8 +301,8 @@
 </li>
 <li>
 <p>휴대폰을 페어링합니다:</p>
-<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">터미널 창</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">hmob</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pair</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--url</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">https://</span><span style="--0:#C5E478;--1:#3B61B0">$TS_IP</span><span style="--0:#ECC48D;--1:#984E4D">:8443</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="클립보드로 복사" data-copied="복사 완료!" data-code="hmob pair --url &quot;https://$TS_IP:8443&quot;"><div></div></button></div></figure></div>
-<p>휴대폰에서 Tailscale을 켠 상태로 Hmob 앱을 열고 <strong>컴퓨터의 QR 코드 스캔</strong>을 탭한 다음 터미널의 코드를 스캔합니다. 코드는 5분간 유효하며 한 번만 사용할 수 있습니다.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">터미널 창</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">hmob</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pair</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--direct</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--url</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">https://</span><span style="--0:#C5E478;--1:#3B61B0">$TS_IP</span><span style="--0:#ECC48D;--1:#984E4D">:8443</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="클립보드로 복사" data-copied="복사 완료!" data-code="hmob pair --direct --url &quot;https://$TS_IP:8443&quot;"><div></div></button></div></figure></div>
+<p>휴대폰에서 Tailscale을 켠 상태로 Hmob 앱을 열고 <strong>컴퓨터의 QR 코드 스캔</strong>을 탭한 다음 터미널의 코드를 스캔합니다. 코드는 5분간 유효하며 한 번만 사용할 수 있습니다. <code dir="auto">--direct</code>를 붙이면 Mac에 릴레이도 설정되어 있더라도(예: <code dir="auto">hmob add</code>를 실행한 경우) 직접 연결로 페어링합니다.</p>
 </li>
 </ol>
 <p>각 단계의 자세한 설명과 문제 해결 방법은 <a href="/ko/install/mac-tailscale/">Mac + Tailscale</a>에 있습니다.</p>
@@ -363,7 +363,7 @@
 <p><code dir="auto">hmob install-service --bind &lt;private address&gt;</code>로 <strong>부팅 시 실행</strong>되도록 합니다. macOS에서는 launchd 에이전트, Linux에서는 systemd 사용자 서비스가 설치됩니다. Windows에서는 <code dir="auto">.\hmob.exe install-service --bind &lt;private address&gt;</code>가 로그온할 때 게이트웨이를 시작하는 작업을 작업 스케줄러에 추가합니다. 관리자 권한이 아닌 일반 PowerShell에서 실행하세요.</p>
 </li>
 <li>
-<p><code dir="auto">hmob pair --url https://&lt;private address&gt;:8443</code>로 <strong>페어링</strong>하고 앱에서 QR 코드를 스캔합니다.</p>
+<p><code dir="auto">hmob pair --direct --url https://&lt;private address&gt;:8443</code>로 <strong>페어링</strong>하고 앱에서 QR 코드를 스캔합니다.</p>
 <p>릴레이를 사용하면 3단계와 4단계가 <code dir="auto">hmob add</code> 명령 하나로 끝납니다. Hmob 릴레이라면 이 명령만 실행하면 됩니다(<a href="/ko/start/">빠른 시작</a>). 직접 운영하는 릴레이라면 <a href="/ko/install/cloudflare-relay/">Cloudflare 릴레이</a> 또는 <a href="/ko/install/aws-relay/">AWS 릴레이</a> 가이드를 참조하세요.</p>
 </li>
 </ol>

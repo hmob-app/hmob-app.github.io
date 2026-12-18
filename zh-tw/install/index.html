@@ -301,8 +301,8 @@
 </li>
 <li>
 <p>配對手機：</p>
-<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">終端機視窗</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">hmob</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pair</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--url</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">https://</span><span style="--0:#C5E478;--1:#3B61B0">$TS_IP</span><span style="--0:#ECC48D;--1:#984E4D">:8443</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="複製到剪貼簿" data-copied="複製成功！" data-code="hmob pair --url &quot;https://$TS_IP:8443&quot;"><div></div></button></div></figure></div>
-<p>在手機上開啟 Tailscale，打開 Hmob App，點選 <strong>掃描電腦上的 QR 碼</strong>，掃描終端機中的 QR 碼。代碼 5 分鐘內有效，且只能使用一次。</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">終端機視窗</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">hmob</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pair</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--direct</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--url</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">https://</span><span style="--0:#C5E478;--1:#3B61B0">$TS_IP</span><span style="--0:#ECC48D;--1:#984E4D">:8443</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="複製到剪貼簿" data-copied="複製成功！" data-code="hmob pair --direct --url &quot;https://$TS_IP:8443&quot;"><div></div></button></div></figure></div>
+<p>在手機上開啟 Tailscale，打開 Hmob App，點選 <strong>掃描電腦上的 QR 碼</strong>，掃描終端機中的 QR 碼。代碼 5 分鐘內有效，且只能使用一次。加上 <code dir="auto">--direct</code> 後，即使這台 Mac 同時設定了中繼（例如執行過 <code dir="auto">hmob add</code>），產生的仍是直接連線的配對。</p>
 </li>
 </ol>
 <p><a href="/zh-tw/install/mac-tailscale/">Mac + Tailscale</a> 詳細說明每個步驟，並附有疑難排解。</p>
@@ -363,7 +363,7 @@
 <p>用 <code dir="auto">hmob install-service --bind &lt;private address&gt;</code> <strong>設定開機自動執行</strong>：macOS 上是 launchd agent，Linux 上是 systemd 使用者服務。在 Windows 上，<code dir="auto">.\hmob.exe install-service --bind &lt;private address&gt;</code> 會新增一項工作排程器工作，在你登入時啟動閘道；請在一般的 PowerShell 中執行，不要以系統管理員身分執行。</p>
 </li>
 <li>
-<p>用 <code dir="auto">hmob pair --url https://&lt;private address&gt;:8443</code> <strong>配對</strong>，並在 App 中掃描 QR 碼。</p>
+<p>用 <code dir="auto">hmob pair --direct --url https://&lt;private address&gt;:8443</code> <strong>配對</strong>，並在 App 中掃描 QR 碼。</p>
 <p>使用中繼時，第 3 步和第 4 步合併為一個指令 <code dir="auto">hmob add</code>：使用 Hmob 中繼時只需要這一步（<a href="/zh-tw/start/">快速開始</a>）；使用你自己的中繼時，請參閱 <a href="/zh-tw/install/cloudflare-relay/">Cloudflare 中繼</a>或 <a href="/zh-tw/install/aws-relay/">AWS 中繼</a>的指南。</p>
 </li>
 </ol>

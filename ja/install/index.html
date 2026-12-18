@@ -301,8 +301,8 @@
 </li>
 <li>
 <p>スマートフォンをペアリングします：</p>
-<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">ターミナルウィンドウ</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">hmob</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pair</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--url</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">https://</span><span style="--0:#C5E478;--1:#3B61B0">$TS_IP</span><span style="--0:#ECC48D;--1:#984E4D">:8443</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="クリップボードにコピー" data-copied="コピーしました！" data-code="hmob pair --url &quot;https://$TS_IP:8443&quot;"><div></div></button></div></figure></div>
-<p>スマートフォンで Tailscale をオンにした状態で Hmob アプリを開き、<strong>コンピュータの QR コードをスキャン</strong> をタップして、ターミナルに表示されたコードをスキャンします。コードの有効期間は 5 分で、1 回だけ使用できます。</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">ターミナルウィンドウ</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">hmob</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pair</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--direct</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--url</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">https://</span><span style="--0:#C5E478;--1:#3B61B0">$TS_IP</span><span style="--0:#ECC48D;--1:#984E4D">:8443</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="クリップボードにコピー" data-copied="コピーしました！" data-code="hmob pair --direct --url &quot;https://$TS_IP:8443&quot;"><div></div></button></div></figure></div>
+<p>スマートフォンで Tailscale をオンにした状態で Hmob アプリを開き、<strong>コンピュータの QR コードをスキャン</strong> をタップして、ターミナルに表示されたコードをスキャンします。コードの有効期間は 5 分で、1 回だけ使用できます。<code dir="auto">--direct</code> を付けると、Mac にリレーも設定されている場合（たとえば <code dir="auto">hmob add</code> を実行した場合）でも、直接接続のペアリングになります。</p>
 </li>
 </ol>
 <p>各手順の詳しい説明とトラブルシューティングは <a href="/ja/install/mac-tailscale/">Mac + Tailscale</a> にあります。</p>
@@ -363,7 +363,7 @@
 <p><code dir="auto">hmob install-service --bind &lt;private address&gt;</code> で<strong>起動時に自動実行</strong>するよう設定します。macOS では launchd エージェント、Linux では systemd ユーザーサービスになります。Windows では、<code dir="auto">.\hmob.exe install-service --bind &lt;private address&gt;</code> が、ログオン時にゲートウェイを起動するタスクをタスク スケジューラに追加します。管理者としてではなく、通常の PowerShell で実行してください。</p>
 </li>
 <li>
-<p><code dir="auto">hmob pair --url https://&lt;private address&gt;:8443</code> で<strong>ペアリング</strong>し、アプリで QR コードをスキャンします。</p>
+<p><code dir="auto">hmob pair --direct --url https://&lt;private address&gt;:8443</code> で<strong>ペアリング</strong>し、アプリで QR コードをスキャンします。</p>
 <p>リレーを使う場合、手順 3 と 4 は <code dir="auto">hmob add</code> の 1 コマンドで済みます。Hmob リレーならそれだけです（<a href="/ja/start/">クイックスタート</a>）。自分のリレーを使う場合は、<a href="/ja/install/cloudflare-relay/">Cloudflare リレー</a>または <a href="/ja/install/aws-relay/">AWS リレー</a>のガイドを参照してください。</p>
 </li>
 </ol>

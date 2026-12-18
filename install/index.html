@@ -301,8 +301,8 @@
 </li>
 <li>
 <p>Pair your phone:</p>
-<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">hmob</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pair</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--url</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">https://</span><span style="--0:#C5E478;--1:#3B61B0">$TS_IP</span><span style="--0:#ECC48D;--1:#984E4D">:8443</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="hmob pair --url &quot;https://$TS_IP:8443&quot;"><div></div></button></div></figure></div>
-<p>With Tailscale turned on in the phone, open the Hmob app, tap <strong>Scan the QR code on your computer</strong> and scan the code in your terminal. The code is valid for 5 minutes and can be used once.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">hmob</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pair</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--direct</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--url</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">https://</span><span style="--0:#C5E478;--1:#3B61B0">$TS_IP</span><span style="--0:#ECC48D;--1:#984E4D">:8443</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="hmob pair --direct --url &quot;https://$TS_IP:8443&quot;"><div></div></button></div></figure></div>
+<p>With Tailscale turned on in the phone, open the Hmob app, tap <strong>Scan the QR code on your computer</strong> and scan the code in your terminal. The code is valid for 5 minutes and can be used once. <code dir="auto">--direct</code> asks for a direct pairing even if the Mac is also set up for a relay, for example with <code dir="auto">hmob add</code>.</p>
 </li>
 </ol>
 <p><a href="/install/mac-tailscale/">Mac with Tailscale</a> explains each step and covers troubleshooting.</p>
@@ -363,7 +363,7 @@
 <p><strong>Run it at boot</strong> with <code dir="auto">hmob install-service --bind &lt;private address&gt;</code>: a launchd agent on macOS, a systemd user service on Linux. On Windows, <code dir="auto">.\hmob.exe install-service --bind &lt;private address&gt;</code> adds a Task Scheduler task that starts the gateway when you log on; run it in a normal PowerShell, not as administrator.</p>
 </li>
 <li>
-<p><strong>Pair</strong> with <code dir="auto">hmob pair --url https://&lt;private address&gt;:8443</code> and scan the QR code in the app.</p>
+<p><strong>Pair</strong> with <code dir="auto">hmob pair --direct --url https://&lt;private address&gt;:8443</code> and scan the QR code in the app.</p>
 <p>With a relay, steps 3 and 4 are one command, <code dir="auto">hmob add</code>: that is all the Hmob relay needs (<a href="/start/">quick start</a>); for a relay of your own, see the <a href="/install/cloudflare-relay/">Cloudflare relay</a> or <a href="/install/aws-relay/">AWS relay</a> guide.</p>
 </li>
 </ol>
