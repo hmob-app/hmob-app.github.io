@@ -90,6 +90,8 @@ If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/b
 
 **Windows**
 
+If herdr runs in WSL (Windows Subsystem for Linux), read [the WSL section](https://hmob.app/install/#wsl) first, then use the macOS / Linux commands inside the WSL distribution instead.
+
 [Download the Windows zip](https://hmob.app/releases/v1.9.0/hmob-v1.9.0-windows-x86_64.zip)
 
 ```powershell
@@ -134,6 +136,8 @@ If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/b
 **Windows**
 
 On Windows (x86_64), download the zip and run these commands in a normal PowerShell, not as administrator ([more on Windows](/download/#windows)):
+
+If herdr runs in WSL (Windows Subsystem for Linux), read [the WSL section](https://hmob.app/install/#wsl) first, then use the macOS / Linux commands inside the WSL distribution instead.
 
 [Download the Windows zip](https://hmob.app/releases/v1.9.0/hmob-v1.9.0-windows-x86_64.zip)
 
@@ -187,6 +191,8 @@ If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/b
 **Windows**
 
 On Windows (x86_64), download the zip and run these commands in a normal PowerShell, not as administrator ([more on Windows](/download/#windows)):
+
+If herdr runs in WSL (Windows Subsystem for Linux), read [the WSL section](https://hmob.app/install/#wsl) first, then use the macOS / Linux commands inside the WSL distribution instead.
 
 [Download the Windows zip](https://hmob.app/releases/v1.9.0/hmob-v1.9.0-windows-x86_64.zip)
 
