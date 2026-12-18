@@ -175,6 +175,6 @@ if [ -n "$(ls -A "$CONFIG_DIR" 2>/dev/null)" ]; then
 else
   say "next: run  $HMOB add"
   say "  It connects this computer to the Hmob relay and prints a QR code:"
-  say "  open Hmob on your phone and tap Scan."
+  say '  open Hmob on your phone and tap "Scan the QR code on your computer".'
   say "  Other ways to connect: $BASE/install/"
 fi
