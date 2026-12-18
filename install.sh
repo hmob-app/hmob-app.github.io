@@ -10,6 +10,7 @@
 # unverifiable download is refused.
 #
 # Supported: Linux x86_64 / aarch64 (static musl binaries), macOS on Apple silicon.
+# Windows has no install script: see the Windows tab at https://hmob.app/start/.
 #
 # Environment:
 #   HMOB_BINDIR     install directory (default ~/.local/bin)
@@ -59,6 +60,9 @@ platform() {
   case "$os" in
     Linux) os=linux ;;
     Darwin) os=darwin ;;
+    # Git Bash and MSYS2 (MINGW64_NT-..., MINGW32_NT-..., MSYS_NT-...), Cygwin
+    # (CYGWIN_NT-...) and busybox-w32 (Windows_NT)
+    *_NT*) die "this script is for macOS and Linux; on Windows, follow the Windows tab at $BASE/start/ (download the zip, then run hmob in PowerShell)" ;;
     *) die "no prebuilt binary for $os" ;;
   esac
   case "$arch" in
