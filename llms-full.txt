@@ -92,12 +92,12 @@ If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/b
 
 If herdr runs in WSL (Windows Subsystem for Linux), read [the WSL section](https://hmob.app/install/#wsl) first, then use the macOS / Linux commands inside the WSL distribution instead.
 
-[Download the Windows zip](https://hmob.app/releases/v1.9.0/hmob-v1.9.0-windows-x86_64.zip)
+[Download the Windows zip](https://hmob.app/releases/v1.9.1/hmob-v1.9.1-windows-x86_64.zip)
 
 ```powershell
 cd ~\Downloads
-(Get-FileHash .\hmob-v1.9.0-windows-x86_64.zip).Hash -eq '3e7ee1d84808f8bd9ca741ac8b4f97e3461139391d831d62ecae3f7bd627affa'   # True: the file is intact
-Expand-Archive -Force .\hmob-v1.9.0-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
+(Get-FileHash .\hmob-v1.9.1-windows-x86_64.zip).Hash -eq '10e3c2271286c480bfd9bdca96c20bc7d13f5335f1562ae3840d1d84efd04b21'   # True: the file is intact
+Expand-Archive -Force .\hmob-v1.9.1-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
 cd "$env:LOCALAPPDATA\Programs\hmob"
 .\hmob.exe add
 ```
@@ -139,12 +139,12 @@ On Windows (x86_64), download the zip and run these commands in a normal PowerSh
 
 If herdr runs in WSL (Windows Subsystem for Linux), read [the WSL section](https://hmob.app/install/#wsl) first, then use the macOS / Linux commands inside the WSL distribution instead.
 
-[Download the Windows zip](https://hmob.app/releases/v1.9.0/hmob-v1.9.0-windows-x86_64.zip)
+[Download the Windows zip](https://hmob.app/releases/v1.9.1/hmob-v1.9.1-windows-x86_64.zip)
 
 ```powershell
 cd ~\Downloads
-(Get-FileHash .\hmob-v1.9.0-windows-x86_64.zip).Hash -eq '3e7ee1d84808f8bd9ca741ac8b4f97e3461139391d831d62ecae3f7bd627affa'   # True: the file is intact
-Expand-Archive -Force .\hmob-v1.9.0-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
+(Get-FileHash .\hmob-v1.9.1-windows-x86_64.zip).Hash -eq '10e3c2271286c480bfd9bdca96c20bc7d13f5335f1562ae3840d1d84efd04b21'   # True: the file is intact
+Expand-Archive -Force .\hmob-v1.9.1-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
 cd "$env:LOCALAPPDATA\Programs\hmob"
 .\hmob.exe add
 ```
@@ -194,12 +194,12 @@ On Windows (x86_64), download the zip and run these commands in a normal PowerSh
 
 If herdr runs in WSL (Windows Subsystem for Linux), read [the WSL section](https://hmob.app/install/#wsl) first, then use the macOS / Linux commands inside the WSL distribution instead.
 
-[Download the Windows zip](https://hmob.app/releases/v1.9.0/hmob-v1.9.0-windows-x86_64.zip)
+[Download the Windows zip](https://hmob.app/releases/v1.9.1/hmob-v1.9.1-windows-x86_64.zip)
 
 ```powershell
 cd ~\Downloads
-(Get-FileHash .\hmob-v1.9.0-windows-x86_64.zip).Hash -eq '3e7ee1d84808f8bd9ca741ac8b4f97e3461139391d831d62ecae3f7bd627affa'   # True: the file is intact
-Expand-Archive -Force .\hmob-v1.9.0-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
+(Get-FileHash .\hmob-v1.9.1-windows-x86_64.zip).Hash -eq '10e3c2271286c480bfd9bdca96c20bc7d13f5335f1562ae3840d1d84efd04b21'   # True: the file is intact
+Expand-Archive -Force .\hmob-v1.9.1-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
 cd "$env:LOCALAPPDATA\Programs\hmob"
 .\hmob.exe add
 ```
