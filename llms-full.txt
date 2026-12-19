@@ -955,6 +955,50 @@ What each version of the hmob gateway added and fixed.
 
 Each release works with every version of the app: an older app keeps working as before, and a newer app hides what an older gateway cannot do. Upgrade with the install command, then run your `hmob install-service …` command again so the service restarts on the new binary (see [Upgrade and uninstall](/install/#upgrade-and-uninstall)). Every version is on the [download page](/download/#gateway). `hmob --version` prints the version on your host. The apps' own changes are in the [app release notes](/changelog/app/).
 
+## 1.9
+
+v1.9.1, 19 December 2026. 1.9.0 changes when the gateway announces that Claude Code has finished; 1.9.1 fixes the service commands on Linux.
+
+### New
+
+- **Claude Code is announced as finished only when it is done.** Claude Code can end a turn while its background shells, subagents or teammates are still working, and the gateway could announce such a turn as finished. With the gateway's Stop hook in Claude Code's settings, the notification waits for a turn that ends with nothing still running; idle teammates of an agent team do not count. A notification held back this way is still sent once if the pane stays at that stop for 30 minutes after Claude was last seen working (set `HMOB_CLAUDE_LATE_FINAL_MIN` for hmob's services, the gateway service and the relay service, to change the minutes, or to `0` to turn this off); a new turn or a look at the pane cancels it. A turn that ends on an API error, such as a rate limit, is announced too. Lock-screen notifications follow these rules with any version of the app; the notifications the open app shows itself follow them from Hmob 1.9 on iPhone and iPad and Hmob for Android 1.9.0. On macOS and Linux, turn this on by adding the hook to `~/.claude/settings.json`, next to any hooks you already have:
+
+  ```json
+  {
+    "hooks": {
+      "Stop": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "$HOME/.local/bin/hmob stop-snapshot --agent claude >/dev/null 2>&1 || true",
+              "timeout": 5
+            }
+          ]
+        }
+      ],
+      "StopFailure": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "$HOME/.local/bin/hmob stop-snapshot --agent claude >/dev/null 2>&1 || true",
+              "timeout": 5
+            }
+          ]
+        }
+      ]
+    }
+  }
+  ```
+
+  Once the hook is in the settings, the gateway goes by it alone: a stop that the hook did not record, such as a turn you interrupt, a slash command, a compaction or a failed run of the command, is not announced, so a wrong path turns off Claude Code's finished notifications. Without the hook, Claude Code's notifications work as before. While a phone is registered for notifications, the service's log has a line for each of these decisions, starting with `claude stop`, and one for each notification sent.
+
+### Fixes
+
+- **The service commands on Linux say when systemd did not do its part.** `hmob install-service` and `hmob add` said the service was installed, and exited with status 0, even when systemd had not reloaded, enabled or started it: in WSL without systemd, in a container, or under `sudo -u`, where your user's service manager is out of reach. The service then never ran, so after `hmob add` a phone could not connect with the QR code just shown. From 1.9.1 they exit with status 1 and say what to do on that host, and `install-service` puts the unit file back as it was, or removes the new one, when the reload or enable fails. On WSL, a successful install also says that WSL stops an idle distribution, and the service with it, and points to the [WSL steps](/install/#wsl).
+- **`hmob uninstall-service` checks systemd's answers too.** When your user's service manager is out of reach, it keeps the service and exits with status 1 and a hint, instead of reporting it removed. Where no service manager of yours runs, as without systemd, it removes the unit files directly, and with nothing installed it says so. With `--all` in a terminal opened from the phone, it now removes the other service first, then disables and stops the one that runs that terminal; if that closes the terminal, run the same command again from another terminal to remove what is left.
+
 ## 1.8
 
 v1.8.2, 17 December 2026. 1.8.2 fixes the relay service on every platform; the other fixes, from 1.8.0 and 1.8.1, are for Windows only.
