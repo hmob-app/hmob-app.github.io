@@ -1928,11 +1928,30 @@ What each version of Hmob for iPhone, iPad and Android added and fixed.
 
 Hmob for iPhone and iPad comes from the [App Store](https://apps.apple.com/app/id6839903081), Hmob for Android from the [download page](/download/#android). Both platforms usually get the same features under the same version number, but each is released on its own, so a number can exist on one platform only. Every version works with every version of the gateway: a feature that needs a newer gateway stays hidden until the host has it. The gateway's own changes are in the [gateway release notes](/changelog/).
 
+## 1.9
+
+### iPhone and iPad
+
+Version 1.9, 18 December 2026.
+
+- Claude Code's completion notification now comes when Claude has finished, not at every pause while its background shells, subagents or agent-team teammates are still working. Work that never ends is still announced once after 30 idle minutes, and a turn that ends on an API error, such as a rate limit, is announced at once
+- When a relay connection gives up, its reason no longer says it is reconnecting or retrying
+
+Notifying at Claude's final stop needs the hmob gateway 1.9.0 or later on the host, with hmob's Stop and StopFailure hooks in Claude Code's settings; without them, notifications work as before.
+
+### Android
+
+Version 1.9.0, 17 December 2026.
+
+- Claude Code's completion notification now comes when Claude has finished, not at every pause while its background shells, subagents or agent-team teammates are still working. Work that never ends is still announced once after 30 idle minutes, and a turn that ends on an API error, such as a rate limit, is announced at once
+
+Notifying at Claude's final stop needs the hmob gateway 1.9.0 or later on the host, with hmob's Stop and StopFailure hooks in Claude Code's settings; without them, notifications work as before.
+
 ## 1.8
 
 ### Android
 
-Version 1.8.0, 16 December 2026.
+Version 1.8.0, 16 December 2026. There was no iPhone version 1.8.
 
 - A long text you are writing on the native pane screen (**Write long text**) is kept when the app is closed
 - When a foldable's fold divides the screen, the key rows of full-screen herdr and of a plain shell split their keys either side of it
@@ -1993,12 +2012,31 @@ The new agent commands, long-poll updates and relay refusal messages need the hm
 
 Version 1.6.0, 11 December 2026.
 
-- Slash command suggestions for Pi, Kimi Code, Qoder CLI, Qwen Code, MiniMax Code and DeepSeek Harness, including the custom commands and skills set up for them on your host
+- Slash command suggestions for opencode, Kiro, Antigravity (agy), Pi, Kimi Code, Qoder CLI, Qwen Code, MiniMax Code and DeepSeek Harness, including the custom commands and skills set up for them on your host
 - Layout and conversation updates arrive sooner with long polling
-- Copy terminal output or a whole conversation, open files from a plain shell, and keep typing while an upload finishes
+- Copy terminal output or a whole conversation
 - Relay refusals are shown in your language, and outdated gateways are marked in the host list
+- Pick up to 10 photos, videos and files at once; videos are uploaded as files
+- The task list follows herdr's priority order: agents that need you first, then finished, working and idle
+- Going back to the task list, or for 5 minutes to the device list, keeps a host's relay connection, so opening it again does not reconnect
+- Turn off a host you are not using: the task list does not load or connect to it, and it still opens by hand
+- One Notifications switch in Settings; turn each host on or off
+- Sizing a pane to the phone and back no longer fills its history with Claude Code's redraws
 
-The new agent commands, long-poll updates and relay refusal messages need the hmob gateway 1.6.0 or later on the host.
+Custom slash commands for opencode, Kiro and agy, video upload, and keeping the relay connection when leaving herdr full screen or a plain shell need the hmob gateway 1.5 or later on the host; custom commands for Pi, Kimi Code, Qoder CLI, Qwen Code, MiniMax Code and DeepSeek Harness, long-poll updates and relay refusal messages need 1.6.0 or later.
+
+## 1.5
+
+### iPhone and iPad
+
+Version 1.5, 9 December 2026. There was no Android version 1.5; its changes came with 1.6.0.
+
+- Slash command suggestions for opencode, Kiro and Antigravity (agy), including the custom commands and skills set up for them on your host
+- Pick up to 10 photos, videos and files at once; videos are uploaded as files
+- The task list follows herdr's priority order: agents that need you first, then finished, working and idle
+- Going back from an agent to the list, or to the device list, keeps the connection, so the next one opens without reconnecting
+
+Custom slash commands for these agents, video upload and keeping the connection after herdr full screen need the hmob gateway 1.5 or later on the host.
 
 ## 1.4
 
