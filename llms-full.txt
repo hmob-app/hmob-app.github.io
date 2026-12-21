@@ -291,7 +291,7 @@ hmob claude-hook status      # shows the hook and whether the gateway goes by it
 hmob claude-hook uninstall   # removes only hmob's hook
 ```
 
-`install` adds the hook for Claude Code's `Stop` and `StopFailure` events, keeps your other settings and hooks, and saves a copy of the file next to it before changing it. On a host where Claude Code is set up without the hook, `hmob install-service` and `hmob add` offer to add it, once. Claude Code sessions started afterwards run it; restart the ones already open. On Windows, run `.\hmob.exe claude-hook install` in the gateway's folder; there the hook needs Claude Code 2.1.139 or later.
+`install` adds the hook for Claude Code's `Stop` and `StopFailure` events, keeps your other settings and hooks, and saves a copy of the file next to it before changing it. On a host where Claude Code is set up without the hook, `hmob install-service` and `hmob add` ask whether to add it. Claude Code sessions started afterwards run it; restart the ones already open. On Windows, run `.\hmob.exe claude-hook install` in the gateway's folder; there the hook needs Claude Code 2.1.139 or later.
 
 Once the gateway goes by the hook (`hmob claude-hook status` says so), it goes by the hook alone: a stop that the hook did not record, such as a turn you interrupt or a slash command, is not announced. Other agents, such as Codex, need no hook: they are announced when herdr sees them stop.
 
@@ -975,7 +975,7 @@ v1.10.0, 21 December 2026. One command sets up Claude Code's finished notificati
 
 ### New
 
-- **`hmob claude-hook` adds the Stop hook for you.** With 1.9 you added the gateway's Stop hook to Claude Code's settings by hand. `hmob claude-hook install` now adds it for the `Stop` and `StopFailure` events, keeps your other settings and hooks, and saves a copy of the file next to it before changing it. Run again, it changes nothing; a hook that runs another copy of `hmob` is pointed at this one. `hmob claude-hook status` shows the hook, the program it runs and whether the gateway goes by it, and `hmob claude-hook uninstall` removes only hmob's hook. All three take `--settings <file>` for another settings file, such as a project's `.claude/settings.json`. On a host where Claude Code is set up without the hook, `hmob install-service` and `hmob add` offer to add it, once; `--claude-hook` adds it without asking, and `install-service --no-claude-hook` skips the question. On Windows the hook starts `hmob.exe` without a shell, which needs Claude Code 2.1.139 or later. A hook you added by hand for 1.9 keeps working. See [Claude Code notifications](/install/#claude-code-notifications).
+- **`hmob claude-hook` adds the Stop hook for you.** With 1.9 you added the gateway's Stop hook to Claude Code's settings by hand. `hmob claude-hook install` now adds it for the `Stop` and `StopFailure` events, keeps your other settings and hooks, and saves a copy of the file next to it before changing it. Run again, it changes nothing; a hook that runs another copy of `hmob` is pointed at this one. `hmob claude-hook status` shows the hook, the program it runs and whether the gateway goes by it, and `hmob claude-hook uninstall` removes only hmob's hook. All three take `--settings <file>` for another settings file, such as a project's `.claude/settings.json`. On a host where Claude Code is set up without the hook, `hmob install-service` and `hmob add` ask whether to add it; `--claude-hook` adds it without asking, and `install-service --no-claude-hook` skips the question. On Windows the hook starts `hmob.exe` without a shell, which needs Claude Code 2.1.139 or later. A hook you added by hand for 1.9 keeps working. See [Claude Code notifications](/install/#claude-code-notifications).
 - **The gateway goes by the hook even where it cannot read Claude Code's settings.** The gateway looks for the hook in the Claude Code settings its own service sees. When Claude Code uses settings the gateway cannot read, such as a project's `.claude/settings.json` or another `CLAUDE_CONFIG_DIR`, the gateway now goes by the hook for a session from the turn after the hook first runs in it. Before, the gateway kept the old notifications for it unless `HMOB_CLAUDE_HOOK_INSTALLED=1` was set for the service.
 
 ### Changes
@@ -1336,7 +1336,7 @@ You start Claude Code on a cloud server in a [herdr](https://herdr.dev) pane, gi
 
 Hmob is built around that moment. This post shows how it knows an agent is waiting, how you see what the agent is asking, and how you answer it from an iPhone, an iPad or an Android phone. Codex works the same way.
 
-It describes the hmob gateway 1.3.0, Hmob 1.2 for iPhone and iPad, the Android beta 1.2.0 and herdr 0.9.5. The wording of the prompts comes from Claude Code and Codex and changes between their versions.
+It describes the hmob gateway 1.3.0, Hmob 1.2 for iPhone and iPad, Hmob 1.2.0 for Android and herdr 0.9.5. The wording of the prompts comes from Claude Code and Codex and changes between their versions.
 
 ## What you need
 
@@ -1354,7 +1354,7 @@ While the app is open and connected, it also notifies you: "needs you" with a so
 
 ## The inbox: read the question, answer it
 
-On iPhone and iPad, the bell in the terminal toolbar opens the inbox, and its badge counts the agents that need you. The inbox lists the blocked agents first, then the finished ones, then those still working. The Android beta has the same inbox and the same buttons.
+On iPhone and iPad, the bell in the terminal toolbar opens the inbox, and its badge counts the agents that need you. The inbox lists the blocked agents first, then the finished ones, then those still working. Hmob for Android has the same inbox and the same buttons.
 
 Each blocked agent gets a card with a live snapshot of its pane. That is the part that matters: you read the actual prompt, the command Claude Code wants to run or the file it wants to edit, before you answer. Under the snapshot are five buttons, each sent to the pane as keystrokes:
 
@@ -1392,9 +1392,9 @@ On an iPad, Split View keeps Hmob next to whatever else you are doing, so the in
 
 ## Nothing in between
 
-Your answers go from the phone to your own gateway and from there into the pane, as keystrokes through herdr. There is no Hmob account or Hmob server. A direct connection trusts only your gateway's certificate, which the app learned from the QR code; a relay you deploy yourself sees only end-to-end encrypted messages. No SSH server or SSH keys are involved.
+Your answers go from the phone to your own gateway and from there into the pane, as keystrokes through herdr. There is no Hmob account. A direct connection trusts only your gateway's certificate, which the app learned from the QR code; a relay, whether one you deploy yourself or, since gateway 1.6, the [Hmob relay](/blog/built-in-relay/), forwards end-to-end encrypted messages that it cannot read. No SSH server or SSH keys are involved.
 
-[Get Hmob on the App Store](https://apps.apple.com/app/id6839903081), [download the Android beta](/download/#android), or [try the demo](/support/#can-i-try-it-without-a-host) without a host: on the pairing screen, tap **Try the demo (no host needed)**.
+[Get Hmob on the App Store](https://apps.apple.com/app/id6839903081), [download Hmob for Android](/download/#android), or [try the demo](/support/#can-i-try-it-without-a-host) without a host: on the pairing screen, tap **No computer at hand? Try the demo**.
 
 ---
 
@@ -1522,51 +1522,42 @@ Send it, and the agent opens the file like any other file on the host. Uploads o
 1. On the host, run the install command again to get gateway 1.3, then restart the service with your `hmob install-service …` command (see [Upgrade and uninstall](/install/#upgrade-and-uninstall)).
 2. On the phone, update Hmob from the [App Store](https://apps.apple.com/app/id6839903081) to 1.2.
 
-The Android beta 1.2.0 has the file browser with text and images. Opening other files in an Android app and sending attachments are not in it yet.
+When this post came out, Hmob 1.2.0 for Android had only the file browser with text and images. Since Android 1.3 it also opens other files in Android apps and sends images and files to an agent.
 
-Everything here goes only between your phone and your own gateway. Through a relay you deploy yourself, files travel end-to-end encrypted, as everything else does. The [release notes](/changelog/) list the rest of gateway 1.3.
+Everything here goes only between your phone and your own gateway. Through a relay, the [Hmob relay](/blog/built-in-relay/) or one you deploy yourself, files travel end-to-end encrypted, as everything else does. The [release notes](/changelog/) list the rest of gateway 1.3.
 
 ---
 
-# Hmob for Android, now in beta
+# Hmob for Android: your herdr agents on your phone
 
 Source: https://hmob.app/blog/hmob-for-android-beta/
 
-Hmob now runs on Android 10 and later: a free beta APK that pairs with the same self-hosted gateway. What is in it, what is not yet, and how to install it.
+Hmob for Android 10 and later is a free APK, out of beta since 1.7.1, and pairs with the same gateway as the iPhone app. What it does and how to install it.
 
-Until now, answering your herdr agents from your phone meant an iPhone or an iPad. Today Hmob for Android 1.2.0 is out as a beta, for Android 10 and later. It is free, it is a signed APK on our [download page](/download/#android), and it talks to the same `hmob` gateway you may already run next to herdr. Nothing changes on the host: pair the Android phone the way you paired the iPhone, with `hmob pair` and a QR code.
+*Updated 21 December 2026: Hmob for Android has not been a beta since version 1.7.1, released on 15 December. This post now describes the app as it is today.*
+
+Until 3 December, answering your herdr agents from your phone meant an iPhone or an iPad. That day Hmob for Android 1.2.0 came out as a beta, for Android 10 and later, and since 1.7.1 it is a regular release. It is free, it is a signed APK on our [download page](/download/#android), and it talks to the same `hmob` gateway as the iPhone app, next to herdr on your Mac, Linux server or Windows PC. Nothing changes on the host: pair the Android phone the way you paired the iPhone, by scanning a QR code.
 
 It is a native app, written in Kotlin with Jetpack Compose. The terminal is the terminal component of [Termux](https://github.com/termux/termux-app), connected to a pane on your host instead of a local shell.
 
-## What is in the beta
+## What is in it
 
-- **A real terminal for each pane.** Wide characters line up correctly, and input methods compose text, Chinese included, before it is sent.
-- **A key bar for agent work.** Ctrl-C, Esc, sticky Ctrl and Alt, Tab, an arrow row with Shift, Home and End, and the herdr chords (`^B` then `c`, `w`, `g`, `z`, `x`, `q`).
-- **The inbox.** Agents waiting for approval are listed in one place; tap **Allow** or **Deny** without opening the pane.
-- **Jump.** A tree of your sessions, tabs and panes, with each agent's status, to go straight to the one you want. A single pane can fill the screen.
-- **Long prompts.** Write up to 32 KB of text in a compose field and send it to the pane in one go.
-- **Files.** Browse the project's directories on the host and preview text and images.
-- **Notifications** when an agent needs you or finishes, while the app is open and connected.
-- **Several hosts**, each paired by scanning, by typing the code, or by opening a pairing link (the app asks before it connects).
-- **Direct or relay.** A direct connection pins the gateway's certificate from the QR code. Through a relay you deploy yourself, the app uses the same end-to-end encryption as on iPhone, so the relay only ever sees ciphertext.
-- **The demo.** Tap **Try the demo (no host needed)** to see the whole flow with a pretend host and agents, on the phone, with no network.
+- **The agents that need you, first.** Set **Home screen shows** to **By task** in Settings, and one list holds the agents of every host, those that need you first, then finished, working and idle. In the inbox, tap **Allow** or **Deny** under a live snapshot of the pane, without opening it.
+- **herdr's panes on a native screen**, one terminal each, laid out as on your computer, with history, the conversation, the sidebar and swapping panes; or full-screen herdr, as herdr draws it. **Jump** goes straight to any session, tab or pane.
+- **A real terminal for each pane.** Wide characters line up, input methods compose text, Chinese included, before it is sent, and the terminal has its own monospaced font, so text lines up even on phones whose built-in monospaced font does not.
+- **A key bar for agent work.** Ctrl-C, Esc, sticky Ctrl and Alt, Tab, an arrow row with Shift, Home and End, and the herdr chords (`^B` then `c`, `w`, `g`, `z`, `x`, `q`). TalkBack names its toggles and says their state.
+- **Slash commands and new agents.** Type `/` to see an agent's commands, your own commands and skills on the host included, for Claude Code, Codex and nine other agents. Start a new agent on any host.
+- **Long prompts.** Write up to 32 KB in **Write long text** and send it to the pane in one go; the draft is kept if the app is closed.
+- **Files both ways.** Browse the project's files on the host, read Markdown and highlighted code, open PDFs, Office files and videos in other apps, and send up to 10 photos, videos and files to an agent at once.
+- **Lock-screen notifications** when an agent needs you or finishes, encrypted on your host for this phone.
+- **Several hosts**, each paired by scanning, by typing the code, or by opening a pairing link. Turn off a host you are not using.
+- **Tablets and foldables.** A tablet layout as on the iPad; on a half-open foldable, the rows of keys split either side of the fold.
+- **The demo.** Tap **No computer at hand? Try the demo** to see the whole flow with a pretend host and agents, on the phone, with no network.
 - **Ten languages**, the same as the iPhone app.
-
-## Not there yet
-
-*Update, 15 December 2026: since version 1.7.1 Hmob for Android is no longer a beta. Everything in this list has arrived on Android, except Wake-on-LAN, which the iPhone app never had either.*
-
-When this post came out, this list named these as missing on Android:
-
-- Notifications on the lock screen while the app is closed. (They arrived in Android 1.4: see [lock-screen notifications](/blog/lock-screen-notifications/).)
-- Sending a screenshot or photo to an agent. (Android 1.3.)
-- Slash-command suggestions as you type, and starting a new agent from the phone. (Android 1.3.)
-- herdr's native views of spaces and panes; Android showed each pane as a terminal instead. (Android 1.3.)
-- Wake-on-LAN. (The iPhone app does not have it either.)
 
 ## Install it
 
-1. On the phone, open the [download page](/download/#android) and tap **Download the APK** (about 5 MB).
+1. On the phone, open the [download page](/download/#android) and tap **Download the APK**.
 2. Open the file. The first time, Android asks you to allow your browser to install apps: tap **Settings**, turn on **Allow from this source**, then go back.
 3. Tap **Install**. Google Play Protect may not recognise the developer, because the app is not from Google Play; tap **More details**, then **Install anyway**.
 
@@ -1574,31 +1565,30 @@ Some phones add a step. Xiaomi, Redmi and POCO scan the file first; let the scan
 
 ## Pair it
 
-On the host, as the user who runs herdr:
-
-```sh
-hmob pair --direct --url https://<private address>:8443
-```
-
-Then tap **Scan pairing QR code** in the app. The phone reaches the gateway over Tailscale or WireGuard, exactly like an iPhone: install the [Tailscale](https://play.google.com/store/apps/details?id=com.tailscale.ipn) or [WireGuard](https://play.google.com/store/apps/details?id=com.wireguard.android) app on Android and follow the [setup guide](/install/) for your host. If you have not installed the gateway yet, it is one line:
+On the computer where herdr runs, as the user who runs herdr:
 
 ```sh
 curl -fsSL https://hmob.app/install.sh | sh
+hmob add
 ```
+
+If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/bin/hmob add` instead. On a Windows PC, the [start page](/start/) has the zip and the PowerShell commands instead; the last one is `.\hmob.exe add`. Then tap **Scan the QR code on your computer** in the app, point the camera at the code and confirm.
+
+On a computer where nothing is set up yet, `hmob add` connects it to the [Hmob relay](/blog/built-in-relay/), so the phone needs no VPN and the computer no open port. On a computer that already uses a relay, it adds the phone to that relay. If your iPhone already reaches the computer over Tailscale or WireGuard, pair the Android phone the same way, with `hmob pair --direct --url https://<private address>:8443`; the [install guide](/install/) has the steps for each host.
+
+A direct connection pins the gateway's certificate from the QR code. Through a relay, the Hmob relay or one you deploy yourself, the app uses the same end-to-end encryption as on iPhone, so the relay cannot read what passes through it.
 
 ## What stays on the phone
 
 - Pairing credentials are encrypted with a key in the Android Keystore that never leaves the phone. They are excluded from Android backups and from transfers to a new phone.
-- The app does not use Google Play services. QR codes are decoded on the phone from the camera frames, which are not stored or sent anywhere, and the camera is only used while you scan.
-- Notifications come from the app itself; no push service is involved and nothing about them leaves the phone.
-
-Since Android 1.4 that has changed for lock-screen notifications: on phones with Google Play services they come through the Hmob push service and Firebase Cloud Messaging, end-to-end encrypted. See [lock-screen notifications](/blog/lock-screen-notifications/).
+- QR codes are decoded on the phone from the camera frames, which are not stored or sent anywhere. Apart from scanning, the camera is used only when you take a photo to send to an agent.
+- Google Play services are used for one thing: lock-screen notifications. On a phone that has them, notifications come through the Hmob push service and Firebase Cloud Messaging, encrypted on your host for this phone, so neither the push service nor Google can read them. On a phone without them, everything else works, and notifications come only while the app is open.
 
 The [privacy policy](/privacy/) has the full picture for both apps.
 
-## Tell us what breaks
+## Report a problem
 
-It was a beta then, and some things did not work as they should on some phones. If you hit a problem, [open an issue](https://github.com/hmob-app/support/issues/new/choose) and pick **Android (APK)** as the app. Leave out host names, IP addresses, and above all any pairing QR code or link.
+If something does not work as it should on your phone, [open an issue](https://github.com/hmob-app/support/issues/new/choose) and pick **Android (APK)** as the app. Leave out host names, IP addresses, and above all any pairing QR code or link.
 
 ---
 
