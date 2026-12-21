@@ -1968,6 +1968,10 @@ Notifying at Claude's final stop needs the hmob gateway 1.9.0 or later on the ho
 
 ### Android
 
+Version 1.9.1, 21 December 2026.
+
+- On a phone held upright, or in a narrow split-screen window, **Switch to full-screen herdr** shows the conversation at full width, without herdr's spaces and agents sidebar, whatever the text size
+
 Version 1.9.0, 17 December 2026.
 
 - Claude Code's completion notification now comes when Claude has finished, not at every pause while its background shells, subagents or agent-team teammates are still working. Work that never ends is still announced once after 30 idle minutes, and a turn that ends on an API error, such as a rate limit, is announced at once
