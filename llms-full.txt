@@ -1533,6 +1533,95 @@ Everything here goes only between your phone and your own gateway. Through a rel
 
 ---
 
+# herdr on Windows: answer your agents from your phone
+
+Source: https://hmob.app/blog/herdr-on-windows/
+
+Hmob on a Windows PC: the gateway runs next to herdr for Windows or in WSL, and you answer Claude Code or Codex from your phone. No VPN, no open port.
+
+herdr runs natively on Windows, and since version 1.7 so does the hmob gateway. If your coding agents work on a Windows PC, Hmob puts them on your iPhone, iPad or Android phone the way it does for a Mac or a Linux server: the PC's spaces, panes and agents, the ones waiting for you first, and a tap to answer Claude Code or Codex when it stops at a prompt. There are two ways in, depending on where herdr runs: on Windows itself, or in WSL.
+
+## Windows or WSL
+
+The gateway runs where herdr runs:
+
+- **herdr on Windows**, with your agents in its panes on Windows itself: use the Windows build of the gateway, a zip with one program, `hmob.exe`.
+- **herdr in WSL** (Windows Subsystem for Linux), with your agents in a Linux distribution: install the Linux gateway in the same distribution, as on a Linux server.
+
+Either way, through the Hmob relay: the phone needs only the app and no VPN, and the PC opens no port.
+
+## On Windows: a zip and one command
+
+Install [herdr for Windows](https://herdr.dev/docs/install/) first. Then download the gateway and run these commands in a normal PowerShell, not as administrator:
+
+If herdr runs in WSL (Windows Subsystem for Linux), read [the WSL section](https://hmob.app/install/#wsl) first, then use the macOS / Linux commands inside the WSL distribution instead.
+
+[Download the Windows zip](https://hmob.app/releases/v1.10.1/hmob-v1.10.1-windows-x86_64.zip)
+
+```powershell
+cd ~\Downloads
+(Get-FileHash .\hmob-v1.10.1-windows-x86_64.zip).Hash -eq 'a0c3bbdee0db4bb1930e1d495482982d86264d8f6655535338f515c4017b059c'   # True: the file is intact
+Expand-Archive -Force .\hmob-v1.10.1-windows-x86_64.zip "$env:LOCALAPPDATA\Programs\hmob"
+cd "$env:LOCALAPPDATA\Programs\hmob"
+.\hmob.exe add
+```
+
+The commands start in your Downloads folder, check the zip against the release's checksum (the second line prints `True` when it matches), unpack it to `%LOCALAPPDATA%\Programs\hmob` and run `.\hmob.exe add`. On a PC where nothing is set up yet, `add` says that it is using the Hmob relay, a service we run for Hmob users, and what the relay sees. Then it:
+
+1. **Registers the PC** with the Hmob relay. The PC gets a credential of its own; there is no account to create.
+2. **Shows a QR code** in PowerShell.
+3. **Adds a Task Scheduler task**, `HmobRelay`, that keeps the PC connected to the relay. It starts the connection now and again each time you log on, as your own user.
+
+Open Hmob on the phone, tap **Scan the QR code on your computer**, point the camera at the code and confirm. The app then shows the PC's spaces and panes, and the status of every agent in them. Hmob is on the [App Store](https://apps.apple.com/app/id6839903081) for iPhone and iPad; for Android, download the [APK](/download/#android).
+
+The QR code holds the key to the pairing, and it stays valid after the first scan. Scan it yourself and don't share a screenshot of it. If someone else may have seen it, revoke that phone with `.\hmob.exe devices --revoke <id>` (`.\hmob.exe devices` lists the ids) and add the phone again. Every message between the phone and the PC is end-to-end encrypted, so the relay forwards ciphertext it cannot read; the [privacy policy](/privacy/#the-hmob-relay) says what it keeps.
+
+## How it runs on Windows
+
+- **A logon task, not a Windows service.** The gateway starts when you log on and runs as you, so it sees your herdr sessions and needs no administrator rights. Since 1.8 the task also starts on battery power and has no time limit.
+- **No window to close by mistake.** Since 1.10.1 the task shows no window on Windows 11 24H2 or later and on Windows Server 2025; on earlier versions its console window shows for a moment at start, then hides. Before, the task kept a console or Windows Terminal window open, and closing it stopped the gateway until the next logon. Where Windows Terminal is the default terminal on a version before Windows 11 24H2, the window stays open; the [1.10 release notes](/changelog/#110) say how to have it hide at start instead.
+- **Logged on and awake.** The PC reaches the relay only while you are logged on and it is awake. After a restart the gateway comes back at your next logon. Over Remote Desktop, close the window instead of signing out: signing out stops the gateway until you log on again.
+- **No port to open.** The connection to the relay goes out over HTTPS, so Windows Firewall needs no rule.
+- **herdr's own pipes.** The gateway talks to herdr over herdr's named pipes and runs terminals in ConPTY, the Windows pseudoconsole. A plain shell opened from the app is Command Prompt, or the shell your `COMSPEC` names.
+- **Settings for your user only.** Settings and pairings are kept in `%APPDATA%\herdr-mobile`, readable only by your user.
+
+To upgrade, stop the gateway with `Stop-Process -Name hmob`, unzip the new version over the old one with the same commands, and run `.\hmob.exe install-service --relay` instead of `add`, so the task restarts on the new version. A PC that still runs 1.7 needs one extra step, once: see the [1.8 release notes](/changelog/#18).
+
+## In WSL
+
+If herdr runs in WSL, run the same two commands as on Linux, inside the distribution:
+
+```sh
+curl -fsSL https://hmob.app/install.sh | sh
+hmob add
+```
+
+If the install script says `~/.local/bin` is not on your `PATH`, run `~/.local/bin/hmob add` instead.
+
+There the gateway runs as a systemd user service, and WSL needs three things to keep it running. The [WSL section](/install/#wsl) of the install guide has the steps:
+
+1. **systemd.** Ubuntu 24.04 and Debian 13 for WSL run it already.
+2. **No idle stop.** By default WSL stops a distribution 15 seconds after its last window closes, and the gateway with it. `instanceIdleTimeout=-1` under `[general]` in `%UserProfile%\.wslconfig`, then `wsl --shutdown`, keeps it running.
+3. **A start at logon.** Windows does not start a WSL distribution by itself; a small Task Scheduler task starts it each time you log on.
+
+Since gateway 1.9.1, `hmob add` says so when systemd is not running, instead of reporting a service that never starts, and a successful install in WSL reminds you of the idle stop.
+
+## Claude Code on Windows
+
+Claude Code can end a turn while its background shells, subagents or teammates are still working. With the gateway's Stop hook in Claude Code's settings, Hmob holds the finished notification until a turn ends with nothing still running. On a PC where Claude Code is set up without the hook, `.\hmob.exe add` and `.\hmob.exe install-service` ask whether to add it, and `.\hmob.exe claude-hook install` adds it at any time; restart the Claude Code sessions that are already open. On Windows the hook needs Claude Code 2.1.139 or later. [Claude Code notifications](/install/#claude-code-notifications) has the details and the exceptions; other agents, such as Codex, need no hook.
+
+## What to know first
+
+- **herdr comes first.** The gateway reads the herdr sessions on its PC, so the agents you want on the phone need to run in herdr panes.
+- **64-bit Windows on Intel or AMD.** The Windows build is for x86_64.
+- **Outgoing HTTPS only.** The PC needs to reach `relay.hmob.app`, and `push.hmob.app` for [lock-screen notifications](/blog/lock-screen-notifications/).
+- **Your own network works too.** With Tailscale or WireGuard on the PC and the phone, run the gateway on the PC's private address instead, as the [download page](/download/#windows) shows, and pair with `.\hmob.exe pair --direct --url https://<private address>:8443`.
+- **Free, with no account.** Nothing to sign up for, on the phone or on the PC.
+
+Start on the [start page](/start/), whose Windows tab has the same commands, or compare every setup in the [install guide](/install/).
+
+---
+
 # Hmob for Android: your herdr agents on your phone
 
 Source: https://hmob.app/blog/hmob-for-android-beta/

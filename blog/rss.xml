@@ -6,7 +6,14 @@
     <atom:link href="https://hmob.app/blog/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Notes on working with herdr and AI coding agents on remote hosts.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>herdr on Windows: answer your agents from your phone</title>
+      <link>https://hmob.app/blog/herdr-on-windows/</link>
+      <guid isPermaLink="true">https://hmob.app/blog/herdr-on-windows/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Hmob on a Windows PC: the gateway runs next to herdr for Windows or in WSL, and you answer Claude Code or Codex from your phone. No VPN, no open port.</description>
+    </item>
     <item>
       <title>The Hmob relay: herdr on your phone in two commands</title>
       <link>https://hmob.app/blog/built-in-relay/</link>
