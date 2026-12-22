@@ -971,7 +971,7 @@ Each release works with every version of the app: an older app keeps working as 
 
 ## 1.10
 
-v1.10.0, 21 December 2026. One command sets up Claude Code's finished notifications.
+v1.10.1, 22 December 2026. 1.10.0 sets up Claude Code's finished notifications with one command; 1.10.1 fixes the gateway's tasks on Windows.
 
 ### New
 
@@ -981,6 +981,11 @@ v1.10.0, 21 December 2026. One command sets up Claude Code's finished notificati
 ### Changes
 
 - **Only a hook under `Stop` turns this on.** A hook found only under `StopFailure` or `SubagentStop`, or the command mentioned anywhere else in the settings, no longer counts.
+
+### Fixes
+
+- **The Windows tasks run without a window.** The gateway and relay service tasks showed a window each time they started, after an install and at every logon: an empty console window, or a Windows Terminal window where Windows Terminal was the default terminal, as is usual on Windows 11. Closing it stopped them until the next logon. From 1.10.1 they show no window on Windows 11 24H2 or later and on Windows Server 2025; on earlier versions the window shows for a moment at start, then hides. Where Windows Terminal is the default terminal on a version before Windows 11 24H2, the window stays open; to have it hide at start instead, choose **Windows Console Host** for Default terminal application on the Startup page of Windows Terminal's settings.
+- **Running `install-service` again no longer leaves the gateway stopped.** When `hmob install-service` replaced a running gateway, Task Scheduler started the new one before the old one had let go of its port, and the new one could exit at once (`cannot listen on …`), so no gateway ran until the next logon. This happened most where Windows Terminal was the default terminal. From 1.10.1 the new gateway waits up to 5 seconds for its port, and `install-service` waits until it listens; when it does not listen within 30 seconds, `install-service` exits with status 1 and shows the last line of the gateway's log.
 
 ## 1.9
 
